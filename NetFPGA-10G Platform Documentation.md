@@ -25,11 +25,11 @@ to begin.
   * [Projects](/w/page/Projects)
   * [IP Library](/w/page/IP-Library)
   * [Standard IP Interfaces](/w/page/Standard-IP-Interfaces)
-  * Running [NetFPGA 10G Simulations](/w/page/45826696/NetFPGA%2010G%20Simulations)
+  * Running [NetFPGA 10G Simulations](NetFPGA%2010G%20Simulations)
   * [Licensing](/w/page/Licensing)
   * [NetFPGA-10G Board](/w/page/NetFPGA-10G+Board)
   * [Code Base Version Numbering](/w/page/Code-Base-Version-Numbering)
   * [EDK Tutorials](/w/page/EDK-Tutorials)
-  * Performance results: [NIC Benchmarks](/w/page/46866480/NIC's%20Benchmark)
+  * Performance results: [NIC Benchmarks](NIC's%20Benchmark)
   * [Release Notes](/Release-Notes)
 

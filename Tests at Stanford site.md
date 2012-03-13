@@ -6,7 +6,7 @@ Stanford site.
 ## Myricom Myri-10G NIC to/from Myricom Myri-10G NIC
 
 Omitted since only commodity parts involved. See results at [Tests at Dublin
-Site](/w/page/47082736/Tests%20at%20Dublin%20Site)
+Site](Tests%20at%20Dublin%20Site)
 
 ## Myricom Myri-10G NIC to/from NetFPGA-10G (10G Reference NIC)
 
@@ -81,7 +81,7 @@ finity.txt)
 ## RealTek RTL8111/8168B 1G NIC to/from RealTek RTL8111/8168B 1G NIC
 
 Omitted since only commodity parts involved. See results at [Tests at Dublin
-Site](/w/page/47082736/Tests%20at%20Dublin%20Site)
+Site](Tests%20at%20Dublin%20Site)
 
 ##
 

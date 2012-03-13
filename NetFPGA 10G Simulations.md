@@ -28,7 +28,7 @@ The workflow is illustrated in the following diagram:
 ![](10g%20-%20sim%20actual%20workflow.png)
 
 An end-user supplied script, make_pkts.py, writes out two sets of [AXI Stream
-files](/w/page/32284058/AXI%20transaction%20grammar): the stimuli, and the
+files](AXI%20transaction%20grammar): the stimuli, and the
 expected results. The project's MHS file is automatically translated into the
 subsystem simulation by means of the script nf10_sim_autosubst.py. The
 simulation is run, and the resulting log files are automatically reconciled
@@ -69,7 +69,7 @@ If present, overrides the source port field in .tuser. Integer.
 If present, overrides the destination port field in .tuser. Integer.
 
 See [Standard IP
-Interfaces](/w/page/38909000/Standard%20IP%20Interfaces#DataPathInterface) for
+Interfaces](Standard%20IP%20Interfaces#DataPathInterface) for
 the definition of .tuser, in particular the encodings of the source and
 destination ports. NB: for most designs, setting .tuser_dport is unlikely to
 have any effect.
@@ -166,7 +166,7 @@ synthesis, and is therefore safe to include in all designs permanently.
 ### Writing stimuli
 
 Its input file, written in the same [AXI
-grammar](/w/page/32284058/AXI%20transaction%20grammar) used for AXI4 Stream
+grammar](AXI%20transaction%20grammar) used for AXI4 Stream
 simulations, must be written manually. A brief summary of its features:
 
   * Blank lines are ignored, and comments may be included (demarcated by #)
@@ -175,7 +175,7 @@ simulations, must be written manually. A brief summary of its features:
   * The transactor can be asked to wait until an operation completes (indicated by a period [.], the usual case), or it may be allowed to proceed to the next transaction straight away (indicated by a comma [,]).
 
 Be sure to read the [AXI transaction grammar
-specification](/w/page/32284058/AXI%20transaction%20grammar) for the complete
+specification](AXI%20transaction%20grammar) for the complete
 details and limitations.
 
 #

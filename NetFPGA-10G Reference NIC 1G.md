@@ -9,10 +9,10 @@ projects/reference_nic_1g
 ## IP Cores
 
   * NetFPGA-10G Specific cores
-    * [nf10_1g_interface](/w/page/33329178/1G%20MAC%20Interface)
+    * [nf10_1g_interface](1G%20MAC%20Interface)
     * [nf10_mdio](/w/page/MDIO-Engine)
-    * [OpenCPI Endpoint for DMA](/w/page/32442244/OpenCPI%20Endpoint%20for%20DMA)
-    * [nf10_nic_output_port_lookup](/w/page/45283784/NIC%20Output%20Port%20Lookup)
+    * [OpenCPI Endpoint for DMA](OpenCPI%20Endpoint%20for%20DMA)
+    * [nf10_nic_output_port_lookup](NIC%20Output%20Port%20Lookup)
     * [nf10_bram_output_queues](/BRAM-Output-Queues)
     * [nf10_input_arbiter](/Input-Arbiter)
   * Xilinx AXI Peripheral
@@ -53,7 +53,7 @@ Rx Queue X are packets that have been sent by the software out of interface
 nf10cX.
 
 In the main datapath, the first module a packet passes through is the [Input
-Arbiter](/w/page/32502711/Input-Arbiter). The input arbiter decides which Rx
+Arbiter](Input-Arbiter). The input arbiter decides which Rx
 queue to service next, and pulls the packet from that Rx queue and hands it to
 the next module in the pipeline: The output port lookup module. The output
 port lookup module is responsible for deciding which port a packet goes out
@@ -90,17 +90,17 @@ equipped with NetFPGA and Machine B is equipped with a third-party 1G NIC.
 
 Download the reference_nic bitfile from
 projects/reference_nic/bitfiles/reference_nic.bit. (Refer to [Production Test
-Manual](/w/page/45026818/Production%20Test%20Manual) if you don't know how to
+Manual](Production%20Test%20Manual) if you don't know how to
 download the bitfile and/or not setup JTAG cable yet.)
 
 Connect Machine A and Machine B using a 1G cable (you will need a[ SFP-CAT5
-converter](/w/page/32378492/Verified%201G%20and%2010G%20cables) if you use
+converter](Verified%201G%20and%2010G%20cables) if you use
 regular CAT5/6 copper cable). Assume we use nf0 (the port nearest to the PCI
 Express) on Machine A and eth1 on Machine B.
 
 ### Build and Install the NetFPGA-10G NIC Driver
 
-Here is a [Quick Start](/w/page/43821768/NIC%20Driver%20Quick%20Start).
+Here is a [Quick Start](NIC%20Driver%20Quick%20Start).
 
 ### Setup IP address
 

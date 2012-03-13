@@ -7,7 +7,7 @@ netfpga-10g/projects/flash_configuration
 ## IP Cores
 
   * NetFPGA-10G Specific cores
-    * [OPED](/w/page/46899028/OPED)
+    * [OPED](OPED)
   * Xilinx AXI Peripheral
     * [axi_interconnect](http://www.xilinx.com/support/documentation/ip_documentation/ds768_axi_interconnect.pdf)
     * [axi_emc](http://www.xilinx.com/support/documentation/ip_documentation/axi_emc/v1_01_a/ds762_axi_emc.pdf)
@@ -64,7 +64,7 @@ Follow the instructions below to setup and use the configuration project.
 **Prepare the NetFPGA-10G Board**
 
 Follow the instructions in the _Server Mode_ section of the [Production Test
-Manual](/w/page/45026818/Production%20Test%20Manual) to install the board in
+Manual](Production%20Test%20Manual) to install the board in
 the host PC. **Before you install the board in the host PC**, set the DIP
 switch **SW3 **(mode pins) as follows: This enables slave selectmap
 configuration interface.
@@ -77,7 +77,7 @@ Manual. **SW3 **determines the source for FPGA configuration data.)
 
 **Build CPLD Bitstream**
 
-  1. If you haven't already, follow the instructions in [Getting Started Guide](/w/page/32176625/Getting%20Started%20Guide) to install the Xilinx ISE Design Suite and check out a copy of the NetFPGA-10G repository from github.
+  1. If you haven't already, follow the instructions in [Getting Started Guide](Getting%20Started%20Guide) to install the Xilinx ISE Design Suite and check out a copy of the NetFPGA-10G repository from github.
   2. In your local NetFPGA-10G tree, navigate to the CPLD subdirectory of the configuration project and launch Xilinx ISE:  
   
 cd netfpga-10g/projects/flash_configuration/cpld/
@@ -110,7 +110,7 @@ stored at "bitfiles/download.bit".
 
 ##
 
-  1. Connect a JTAG programming cable to the NetFPGA-10G board. (The instructions in the [Production Test Manual](/w/page/45026818/Production%20Test%20Manual) may be helpful if you're new to programming Xilinx FPGAs.)
+  1. Connect a JTAG programming cable to the NetFPGA-10G board. (The instructions in the [Production Test Manual](Production%20Test%20Manual) may be helpful if you're new to programming Xilinx FPGAs.)
   2. Program the CPLD with cpld.jed
   3. Program the FPGA with download.bit.
 
@@ -120,7 +120,7 @@ thereafter.
 
 **Build and install the Configuration utility**
 
-  1. Ensure that the NetFPGA-10G NIC [Driver](/w/page/43821768/NIC%20Driver%20Quick%20Start) and [Register Library](/w/page/43825940/NIC%20Driver%20Register%20Library) are installed.
+  1. Ensure that the NetFPGA-10G NIC [Driver](NIC%20Driver%20Quick%20Start) and [Register Library](NIC%20Driver%20Register%20Library) are installed.
   2. Navigate to the directory in which the nf10_configure tool is stored:  
   
 cd netfpga-10g/projects/flash_configuration/sw/host/nf10_configure
@@ -211,7 +211,7 @@ lsmod | grep nf10
   
 You should see a line beginning with nf10_eth_driver. If not, follow the
 instructions on the [Driver Quick
-Start](/w/page/43821768/NIC%20Driver%20Quick%20Start) page.
+Start](NIC%20Driver%20Quick%20Start) page.
 
   4. Navigate to the nf10_configure directory and write the FPGA bootstrap design into Flash A:  
   
@@ -283,7 +283,7 @@ FPGA re-initialized with flash 'b' image.
   
 **Note**: issuing "nf10_configure -i" has the same effect as pressing the NetFPGA-10G board's PROG pushbutton. Regardless of which way you initiate FPGA configuration from Flash B, you should observe the DONE and INIT LEDs go out for about 1 second and then re-illuminate after the new image is written to the device.
   10. Reboot your PC.
-  11. The FPGA should now be configured with the Production Test design. (You can verify this by following the steps outlined in the [Production Test Manual](/w/page/45026818/Production%20Test%20Manual) if desired.)
+  11. The FPGA should now be configured with the Production Test design. (You can verify this by following the steps outlined in the [Production Test Manual](Production%20Test%20Manual) if desired.)
 
   
 **Note**: because the Production Test design used here does not include Flash configuration logic, you won't be able to reconfigure the device from Flash a second time. You will need to power-cycle the board or re-program the FPGA manually using a JTAG programming cable. Ideally, user designs for NetFPGA-10G should incorporate the Flash configuration logic provided in the configuration reference design to overcome this limitation.

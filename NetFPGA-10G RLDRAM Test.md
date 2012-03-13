@@ -5,7 +5,7 @@ on the NetFPGA-10G board. A test sequence is written over the entire RLDRAM
 address space, read back and compared to a reference. The RLDRAM test results
 are reported continuously via the NetFPGA-10G's UART.
 
-**A Manual providing instructions to run the RLDRAM Test** is available [here](/w/page/45807486/RLDRAM%20Test%20Manual). It is advised that you run both the RLDRAM Test and the [Production Test](/w/page/32176235/NetFPGA-10G%20Production%20Test) to validate your board before attempting any development. As described in the manual, if the results of either test indicate a problem with your board, you should return it to [HiTech Global (HTG)](http://www.hitechglobal.com/) immediately.
+**A Manual providing instructions to run the RLDRAM Test** is available [here](RLDRAM%20Test%20Manual). It is advised that you run both the RLDRAM Test and the [Production Test](NetFPGA-10G%20Production%20Test) to validate your board before attempting any development. As described in the manual, if the results of either test indicate a problem with your board, you should return it to [HiTech Global (HTG)](http://www.hitechglobal.com/) immediately.
 
 ## Test Implementation
 

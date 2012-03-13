@@ -64,9 +64,9 @@ an average round trip latency of around **30us** was measured for the Myricom
 10G NIC.
 
 More detail on these measurements can be found in the [netperf test results
-for Xilinx (Dublin)](/w/page/47082736/Tests%20at%20Dublin%20Site).
+for Xilinx (Dublin)](Tests%20at%20Dublin%20Site).
 
-  * [Detailed netperf test results for Cambridge site](/w/page/47880293/Tests%20at%20Cambridge%20Site)
-  * [Detailed netperf test results for Stanford site](/w/page/46900181/Tests%20at%20Stanford%20site)
-  * [Detailed netperf test results for Xilinx (Dublin) site](/w/page/47082736/Tests%20at%20Dublin%20Site)
+  * [Detailed netperf test results for Cambridge site](Tests%20at%20Cambridge%20Site)
+  * [Detailed netperf test results for Stanford site](Tests%20at%20Stanford%20site)
+  * [Detailed netperf test results for Xilinx (Dublin) site](Tests%20at%20Dublin%20Site)
 
