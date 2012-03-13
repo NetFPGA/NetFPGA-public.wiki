@@ -8,4 +8,4 @@ For FPGA pinout (or UCF files), please refer to the board user manual or contact
 
 The schematic for the board may also be obtained from the manufacturer.
 
-For a table of which cables and SFP/SFP+ modules have been tested with the board, please see the [Verified 1G and 10G cables](/w/page/Verified-1G-and-10G-cables) page.
+For a table of which cables and SFP/SFP+ modules have been tested with the board, please see the [Verified 1G and 10G cables](Verified-1G-and-10G-cables) page.

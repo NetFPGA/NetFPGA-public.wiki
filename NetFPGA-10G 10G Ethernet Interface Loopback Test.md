@@ -9,9 +9,9 @@ projects/loopback_test
 ## IP Cores
 
   * NetFPGA-10G Specific cores
-    * [nf10_10g_interface](/w/page/10G-MAC-Interface)
-    * [nf10_mdio](/w/page/MDIO-Engine)
-    * [nf10_axis_gen_check](/w/page/AXI4-Stream+Generator+and+Checker)
+    * [nf10_10g_interface](10G-MAC-Interface)
+    * [nf10_mdio](MDIO-Engine)
+    * [nf10_axis_gen_check](AXI4-Stream+Generator+and+Checker)
   * Xilinx AXI Peripheral
     * [axi_interconnect](http://www.xilinx.com/support/documentation/ip_documentation/ds768_axi_interconnect.pdf)
     * [axi_uartlite](http://www.xilinx.com/support/documentation/ip_documentation/axi_uartlite_ds741.pdf)

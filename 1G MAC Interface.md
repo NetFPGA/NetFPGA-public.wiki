@@ -24,7 +24,7 @@ M_AXIS_0, M_AXIS_1:  Master AXI4-Stream (RX) bus, 8bit
 
 S_AXIS_0, S_AXIS_1:  Slave AXI4-Stream (TX) bus, 8bit
 
-M_AXIS_ERR_0, M_AXIS_ERR_1:  Master AXI4-Stream (ERR) bus, 0bit, [handshake only](/w/page/Standard-IP-Interfaces)
+M_AXIS_ERR_0, M_AXIS_ERR_1:  Master AXI4-Stream (ERR) bus, 0bit, [handshake only](Standard-IP-Interfaces)
 
 ## Parameters
 
@@ -42,7 +42,7 @@ This pcore is a combination of [Xilinx Vitex-5 Embedded Tri-mode Ethernet MAC](h
 
 The Virtex-5 Embedded Tri-mode Ethernet MAC is a dual-MAC hard IP. Hence, each pore has two independent groups of buses, corresponding to each MAC.
 
-There is one additional AXI4-Stream bus for transmitting bad_frame signal provided by Xilinx TEMAC. For more information about NetFPGA Standard IP Interfaces, please see [here](/w/page/Standard-IP-Interfaces).
+There is one additional AXI4-Stream bus for transmitting bad_frame signal provided by Xilinx TEMAC. For more information about NetFPGA Standard IP Interfaces, please see [here](Standard-IP-Interfaces).
 
 ## External references
 

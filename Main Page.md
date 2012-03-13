@@ -40,7 +40,7 @@ Hardware Features
 
 Hardware
 
-﻿![NetFPGA10G_front.jpg](http://netfpga.org/foswiki/pub/NetFPGA/TenGig/Netfpga10gInitInfoSite/NetFPGA10G_front_b.jpg)
+![NetFPGA10G_front.jpg](http://netfpga.org/foswiki/pub/NetFPGA/TenGig/Netfpga10gInitInfoSite/NetFPGA10G_front_b.jpg)
 
 FPGA Design
 
@@ -48,7 +48,7 @@ The current NetFPGA infrastructure release comes with reference designs that ope
 
 More Information
 
-For more information, visit NetFPGA website for the latest update – [http://www.netfpga.org](http://www.netfpga.org/), or if you haven’t already, sign up to netfpga-announce mailing list [https://mailman.stanford.edu/mailman/listinfo/netfpga-announce](https://mailman.stanford.edu/mailman/listinfo/netfpga-announce)
+For more information, visit NetFPGA website for the latest update - [http://www.netfpga.org](http://www.netfpga.org/), or if you haven't already, sign up to netfpga-announce mailing list [https://mailman.stanford.edu/mailman/listinfo/netfpga-announce](https://mailman.stanford.edu/mailman/listinfo/netfpga-announce)
 
 Core Developers
 

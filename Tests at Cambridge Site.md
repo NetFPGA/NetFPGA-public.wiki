@@ -33,19 +33,19 @@ Please see below.
 **Result **
 
 tcp_stream_script 192.168.0.1 CPU
-[cam_intel10G_to_intel10G_tcp_default.txt](/w/file/47003593/cam_intel10G_to_intel10G_tcp_default.txt)  
+[cam_intel10G_to_intel10G_tcp_default.txt](cam_intel10G_to_intel10G_tcp_default.txt)  
 
 
 udp_stream_script 192.168.0.1 CPU
-[cam_intel10G_to_intel10G_udp_default.txt](/w/file/47003597/cam_intel10G_to_intel10G_udp_default.txt)  
+[cam_intel10G_to_intel10G_udp_default.txt](cam_intel10G_to_intel10G_udp_default.txt)  
 
 
 tcp_stream_script 192.168.0.1 CPU -T1,1
-[cam_intel10G_to_intel10G_tcp_affinity.txt](/w/file/47003594/cam_intel10G_to_intel10G_tcp_affinity.txt)  
+[cam_intel10G_to_intel10G_tcp_affinity.txt](cam_intel10G_to_intel10G_tcp_affinity.txt)  
 
 
 udp_stream_script 1.1.1.2 CPU -T1,1
-[cam_intel10G_to_intel10G_udp_affinity.txt](/w/file/47003598/cam_intel10G_to_intel10G_udp_affinity.txt)  
+[cam_intel10G_to_intel10G_udp_affinity.txt](cam_intel10G_to_intel10G_udp_affinity.txt)  
 
 
 ## 
@@ -74,19 +74,19 @@ This test measures the performance of the NetFPGA-10G (10G Reference NIC) connec
 **Result **
 
 tcp_stream_script 192.168.0.2 CPU
-[cam_nf10_to_intel10G_tcp_default.txt](/w/file/47904648/cam_nf10_to_intel10G_tcp_default.txt)  
+[cam_nf10_to_intel10G_tcp_default.txt](cam_nf10_to_intel10G_tcp_default.txt)  
 
 
 udp_stream_script 192.168.0.2 CPU
-[cam_nf10_to_intel10G_udp_default.txt](/w/file/47904651/cam_nf10_to_intel10G_udp_default.txt)  
+[cam_nf10_to_intel10G_udp_default.txt](cam_nf10_to_intel10G_udp_default.txt)  
 
 
 tcp_stream_script 192.168.0.2 CPU -T1,1
-[cam_nf10_to_intel10G_tcp_affinity.txt](/w/file/47904647/cam_nf10_to_intel10G_tcp_affinity.txt)  
+[cam_nf10_to_intel10G_tcp_affinity.txt](cam_nf10_to_intel10G_tcp_affinity.txt)  
 
 
 udp_stream_script 192.168.0.2 CPU -T1,1
-[cam_nf10_to_intel10G_udp_affinity.txt](/w/file/47904650/cam_nf10_to_intel10G_udp_affinity.txt)  
+[cam_nf10_to_intel10G_udp_affinity.txt](cam_nf10_to_intel10G_udp_affinity.txt)  
 
 
 ### 
@@ -98,18 +98,18 @@ udp_stream_script 192.168.0.2 CPU -T1,1
 
 tcp_stream_script 192.168.0.1 CPU
 
-[cam_intel10G_to_nf10_tcp_default.txt](/w/file/47003595/cam_intel10G_to_nf10_tcp_default.txt)
+[cam_intel10G_to_nf10_tcp_default.txt](cam_intel10G_to_nf10_tcp_default.txt)
 
 udp_stream_script 192.168.0.1 CPU
-[c](/w/file/47003599/cam_intel10G_to_nf10_udp_default.txt)[am_intel10G_to_nf10_udp_default.txt](/w/file/47003599/cam_intel10G_to_nf10_udp_default.txt)  
+[c](cam_intel10G_to_nf10_udp_default.txt)[am_intel10G_to_nf10_udp_default.txt](cam_intel10G_to_nf10_udp_default.txt)  
 
 
 tcp_stream_script 192.168.0.1 CPU -T1,1
-[c](/w/file/47003596/cam_intel10G_to_nf10_tcp_affinity.txt)[am_intel10G_to_nf10_tcp_affinity.txt](/w/file/47003596/cam_intel10G_to_nf10_tcp_affinity.txt)  
+[c](cam_intel10G_to_nf10_tcp_affinity.txt)[am_intel10G_to_nf10_tcp_affinity.txt](cam_intel10G_to_nf10_tcp_affinity.txt)  
 
 
 udp_stream_script 192.168.0.1 CPU -T1,1
-[c](/w/file/47003600/cam_intel10G_to_nf10_udp_affinity.txt)[am_intel10G_to_nf10_udp_affinity.txt](/w/file/47003600/cam_intel10G_to_nf10_udp_affinity.txt)  
+[c](cam_intel10G_to_nf10_udp_affinity.txt)[am_intel10G_to_nf10_udp_affinity.txt](cam_intel10G_to_nf10_udp_affinity.txt)  
 
 
 ![](nicresultscam_10g_udp_throughput.png)
@@ -187,19 +187,19 @@ This test measures the performance of the NetFPGA-10G (1G Reference NIC) connect
 **Result **
 
 tcp_stream_script 192.168.0.2 CPU
-[cam_nf10_to_intel1G_tcp_default.txt](/w/file/47923782/cam_nf10_to_intel1G_tcp_default.txt)  
+[cam_nf10_to_intel1G_tcp_default.txt](cam_nf10_to_intel1G_tcp_default.txt)  
 
 
 udp_stream_script 192.168.0.2 CPU
-[cam_nf10_to_intel1G_udp_default.txt](/w/file/47923784/cam_nf10_to_intel1G_udp_default.txt)  
+[cam_nf10_to_intel1G_udp_default.txt](cam_nf10_to_intel1G_udp_default.txt)  
 
 
 tcp_stream_script 192.168.0.2 CPU -T1,1
-[cam_nf10_to_intel1G_tcp_affinity.txt](/w/file/47923781/cam_nf10_to_intel1G_tcp_affinity.txt)  
+[cam_nf10_to_intel1G_tcp_affinity.txt](cam_nf10_to_intel1G_tcp_affinity.txt)  
 
 
 udp_stream_script 192.168.0.2 CPU -T1,1
-[cam_nf10_to_intel1G_udp_affinity.txt](/w/file/47923783/cam_nf10_to_intel1G_udp_affinity.txt)  
+[cam_nf10_to_intel1G_udp_affinity.txt](cam_nf10_to_intel1G_udp_affinity.txt)  
 
 
 ### 
@@ -210,19 +210,19 @@ udp_stream_script 192.168.0.2 CPU -T1,1
 **Result **
 
 tcp_stream_script 192.168.0.1 CPU
-[cam_intel1G_to_nf10_tcp_default.txt](/w/file/47925884/cam_intel1G_to_nf10_tcp_default.txt)  
+[cam_intel1G_to_nf10_tcp_default.txt](cam_intel1G_to_nf10_tcp_default.txt)  
 
 
 udp_stream_script 192.168.0.1 CPU
-[cam_intel1G_to_nf10_udp_default.txt](/w/file/47925886/cam_intel1G_to_nf10_udp_default.txt)  
+[cam_intel1G_to_nf10_udp_default.txt](cam_intel1G_to_nf10_udp_default.txt)  
 
 
 tcp_stream_script 192.168.0.1 CPU -T1,1
-[cam_intel1G_to_nf10_tcp_affinity.txt](/w/file/47925883/cam_intel1G_to_nf10_tcp_affinity.txt)  
+[cam_intel1G_to_nf10_tcp_affinity.txt](cam_intel1G_to_nf10_tcp_affinity.txt)  
 
 
 udp_stream_script 192.168.0.1 CPU -T1,1
-[cam_intel1G_to_nf10_udp_affinity.txt](/w/file/47925885/cam_intel1G_to_nf10_udp_affinity.txt)  
+[cam_intel1G_to_nf10_udp_affinity.txt](cam_intel1G_to_nf10_udp_affinity.txt)  
 
 
 ![](nicresultscam_1g_udp.png)

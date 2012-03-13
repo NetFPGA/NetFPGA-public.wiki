@@ -64,7 +64,7 @@ $ export PATH=$PATH:~/netfpga-10g-dev/tools/scripts
 **  
 Q: Where can I locate mb-gcc? The Makefile throws out an error message when initializing the bitfile with embedded software.**
 
-A: $(XILINX_EDK)/gnu/microblaze/{Your OS}/bin/. Replace {Your OS} with lin or lin64. You may want to add it into your $(PATH). This is documented in [Getting Started Guide](/w/page/Getting-Started-Guide) - Section 3 Installation.
+A: $(XILINX_EDK)/gnu/microblaze/{Your OS}/bin/. Replace {Your OS} with lin or lin64. You may want to add it into your $(PATH). This is documented in [Getting Started Guide](Getting-Started-Guide) - Section 3 Installation.
 
 **  
 Q: When I try to build the embedded software, I get a message about a 'bad ELF interpreter'. I'm running a 64-bit operating system.  
@@ -74,7 +74,7 @@ A: The µBlaze binutils package is statically built, but still as 32-bit binarie
 
 **Q: At the last stage of building the bitfile of loopback_test project, bitgen throws out "ERROR:Bitgen:169" and won't let me go through.**
 
-A: It is likely that you do not have a valid 10G MAC license, or your license file is not installed correctly. A "Hardware Evaluation" or "Full" license will allow you to generate the bitfile, while "Design Linking" license (the default license that comes with ISE installation) only allows you to simulate the design. Please see [Licensing](/w/page/Licensing) page for how to obtain a valid license. Refer to [Xilinx answer record database](http://www.xilinx.com/support/answers/) and [support forum](http://forums.xilinx.com/) if you are not sure how to install a IP license.
+A: It is likely that you do not have a valid 10G MAC license, or your license file is not installed correctly. A "Hardware Evaluation" or "Full" license will allow you to generate the bitfile, while "Design Linking" license (the default license that comes with ISE installation) only allows you to simulate the design. Please see [Licensing](Licensing) page for how to obtain a valid license. Refer to [Xilinx answer record database](http://www.xilinx.com/support/answers/) and [support forum](http://forums.xilinx.com/) if you are not sure how to install a IP license.
 
 During installation, the make script will generate the NGC netlist with coregen and put it into the IP library, along with other patching jobs. This process is not repeatable nor reversible. Hence, please make sure you have the correct license **before** installation. Once you change the license settings, you will need to clean up IP library before running "make install" again. The following commands can do the job:
 

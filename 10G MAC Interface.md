@@ -24,7 +24,7 @@ M_AXIS:  Master AXI4-Stream (RX) bus, 64bit
 
 S_AXIS:  Slave AXI4-Stream (TX) bus, 64bit
 
-M_AXIS_ERR:  Master AXI4-Stream (ERR) bus, 0bit, [handshake only](/w/page/Standard-IP-Interfaces)
+M_AXIS_ERR:  Master AXI4-Stream (ERR) bus, 0bit, [handshake only](Standard-IP-Interfaces)
 
 ## Parameters
 
@@ -46,11 +46,11 @@ No registers are implemented for v1.00a.
 
 This pcore is a combination of Xilinx [XAUI](http://www.xilinx.com/products/ipcenter/XAUI.htm) and [10G MAC](http://www.xilinx.com/products/ipcenter/DO-DI-10GEMAC.htm) IP cores, in addition to an AXI4-Stream adapter. Incoming XAUI signals from AEL2005 are firstly transformed into XGMII signals by Xilinx XAUI core. The XGMII signals are read in by Xilinx 10G MAC and finally transformed into AXI4-Stream. The TX side follows the exact same path but in the opposite direction.
 
-There is one additional AXI4-Stream bus for transmitting bad_frame signal provided by Xilinx 10G MAC. For more information about NetFPGA Standard IP Interfaces, please see [here](/w/page/Standard-IP-Interfaces).
+There is one additional AXI4-Stream bus for transmitting bad_frame signal provided by Xilinx 10G MAC. For more information about NetFPGA Standard IP Interfaces, please see [here](Standard-IP-Interfaces).
 
 ## **Licenses**
 
-To build a bistream with this core included, the end-user must obtain a license for the Xilinx 10G MAC. Universities can usually obtain a free license through the Xilinx University Program. Please follow the procedure as described in [Licensing](/w/page/Licensing).
+To build a bistream with this core included, the end-user must obtain a license for the Xilinx 10G MAC. Universities can usually obtain a free license through the Xilinx University Program. Please follow the procedure as described in [Licensing](Licensing).
 
 ## External references
 
