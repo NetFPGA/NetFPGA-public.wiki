@@ -4,7 +4,7 @@ Skellig is an early release to the NetFPGA-10G alpha community. The designs in
 this projects are fully functional and tested, however we would like to point
 out the following issues:
 
-  * The reference NIC in 1G and 10G designs operate reliably however with a low throughput. Please check the following page for more details: [NIC's Benchmark](/w/page/46866480/NIC's%20Benchmark)
+  * The reference NIC in 1G and 10G designs operate reliably however with a low throughput. Please check the following page for more details: [NIC's Benchmark](NIC's%20Benchmark)
   * When running the system level simulation (make sim) for the reference_nic, we currently encounter a potential bug with isim which corrupts the outputs in the log file: nf10_oped_0_log.axi. If needed, use Modelsim until this bug is resolved.
   * Flash configuration is not contained in this release.
 

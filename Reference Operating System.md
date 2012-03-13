@@ -149,7 +149,7 @@ impact &
 
 If you plan to use the NetFPGA-10G card in hosted mode as an ethernet NIC, you
 will need to compile and install the included driver. Go to the [Driver
-Getting Started](/w/page/43821768/NIC%20Driver%20Quick%20Start) page for
+Getting Started](NIC%20Driver%20Quick%20Start) page for
 instructions.
 
 # Other Linux Distributions

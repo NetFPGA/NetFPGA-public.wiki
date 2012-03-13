@@ -4,13 +4,13 @@
 **
 
 A: Yes. Before you begin any development work, please read the [Reference
-Operating System](/w/page/46061470/Reference%20Operating%20System) page.
+Operating System](Reference%20Operating%20System) page.
 
 **Q: Are there any other things I should do before I begin?  
 **
 
 A: Please read the [Reference Operating
-System](/w/page/46061470/Reference%20Operating%20System) page, which provides
+System](Reference%20Operating%20System) page, which provides
 a guide to setting up a development machine and installing the tools in the
 Xilinx ISE Design Suite.
 

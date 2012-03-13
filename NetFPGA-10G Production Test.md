@@ -6,7 +6,7 @@ errors. The Production Test also reports the current test status via PCIe or
 UART to the host computer. Due to licensing issues the project comes only with
 a pre-built bitstream and associated test software.
 
-**A Manual providing instructions to run the Production Test** is available [here](/w/page/45026818/Production%20Test%20Manual). It is advised that you run both the Production Test and the separate [RLDRAM test](/w/page/45806747/NetFPGA-10G%20RLDRAM%20Test) to validate your board before attempting any development. As described in the manual, if the results of either test indicate a problem with your board, you should return it to [HiTech Global (HTG)](http://www.hitechglobal.com/) immediately.
+**A Manual providing instructions to run the Production Test** is available [here](Production%20Test%20Manual). It is advised that you run both the Production Test and the separate [RLDRAM test](NetFPGA-10G%20RLDRAM%20Test) to validate your board before attempting any development. As described in the manual, if the results of either test indicate a problem with your board, you should return it to [HiTech Global (HTG)](http://www.hitechglobal.com/) immediately.
 
 This document describes how the Production Test verifies the NetFPGA-10G on-
 board systems. The subsections which follow provide detailed descriptions of
@@ -40,7 +40,7 @@ over UART, PCIe and LED.
 This test sends and receives packets at close to 100% line rate in loopback
 mode. Interfaces need to be wired A-B and C-D with direct attach cables as
 described in the [Production Test
-Manual](/w/page/45026818/Production%20Test%20Manual). The test generates
+Manual](Production%20Test%20Manual). The test generates
 packets at line rate for each XAUI transmit interface and implements a checker
 on each XAUI receive interface. The test design logs tx and rx counts and rx
 error counts, verifies PMA, PCS and XAUI link status. Only if all results are
@@ -76,7 +76,7 @@ This test can only be conducted in server mode. The host CPU issues data
 transfers to and from the board over the PCIe and checks the returned values.
 The result of this test can only be seen on the output of the Production Test
 software executed on the host PC, as described in the Server Mode section of
-the [Production Test Manual](/w/page/45026818/Production%20Test%20Manual).
+the [Production Test Manual](Production%20Test%20Manual).
 
 ## UART test
 

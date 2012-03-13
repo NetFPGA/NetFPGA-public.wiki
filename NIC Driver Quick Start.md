@@ -2,7 +2,7 @@
 
 The NetFPGA-10G team develops on the Fedora 14 (x86_64) platform. The
 instructions in [Reference Operating
-System](/w/page/46061470/Reference%20Operating%20System) will help you to set
+System](Reference%20Operating%20System) will help you to set
 up a Fedora 14 (x86_64) development system.
 
 # Building the Driver

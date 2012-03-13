@@ -11,10 +11,10 @@ reference projects in the code base, along with the Production Test and RLDRAM
 Test:
 
   * [](/w/page/NetFPGA-10G+10G+Ethernet+Interface+Loopback+Test)[NetFPGA-10G Production Test](/w/page/NetFPGA-10G+Production+Test)
-  * [NetFPGA-10G RLDRAM Test](/w/page/45806747/NetFPGA-10G%20RLDRAM%20Test)
+  * [NetFPGA-10G RLDRAM Test](NetFPGA-10G%20RLDRAM%20Test)
   * [NetFPGA-10G 10G Ethernet Interface Loopback Test](/w/page/NetFPGA-10G+10G+Ethernet+Interface+Loopback+Test)
   * [NetFPGA-10G 1G Ethernet Interface Loopback Test](/w/page/NetFPGA-10G+1G+Ethernet+Interface+Loopback+Test)
-  * [NetFPGA-10G Reference NIC](/w/page/32283870/NetFPGA-10G+Reference+NIC)
-  * [NetFPGA-10G Reference NIC 1G ](/w/page/32283830/NetFPGA-10G+Reference+NIC+1G)
-  * [NetFPGA-10G Flash Configuration](/w/page/46412636/NetFPGA-10G%20Flash%20Configuration)
+  * [NetFPGA-10G Reference NIC](NetFPGA-10G+Reference+NIC)
+  * [NetFPGA-10G Reference NIC 1G ](NetFPGA-10G+Reference+NIC+1G)
+  * [NetFPGA-10G Flash Configuration](NetFPGA-10G%20Flash%20Configuration)
 

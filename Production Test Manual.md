@@ -12,7 +12,7 @@ This manual describes how to set up the NetFPGA-10G board and run the included
 Production Test software. The Production Test verifies that your board is
 working correctly. You should **run the Production Test before attempting any
 development** with NetFPGA-10G. You should also run the [RLDRAM
-Test](/w/page/45807486/RLDRAM%20Test%20Manual). If either test indicates a
+Test](RLDRAM%20Test%20Manual). If either test indicates a
 problem with your board, return it immediately to [HiTech Global
 (HTG)](http://www.hitechglobal.com/).
 
@@ -90,7 +90,7 @@ kernel versions 2.6.35.14-95.fc14.x86_64, 2.6.35.13-92.fc14.x86_64 and
 2.6.35.6-45.fc14.x86_64. The NetFPGA team has adopted Fedora 14 (x86_64) as
 the reference operating system for deployment. If you wish to use Fedora 14
 (x86_64) for your development work, follow the instructions on the [Reference
-Operating System](/w/page/46061470/Reference%20Operating%20System) page.
+Operating System](Reference%20Operating%20System) page.
 
   * Xilinx JTAG programming cable
 
@@ -113,7 +113,7 @@ which create loopbacks on the NetFPGA-10G’s expansion connector and 10GE
 ports. These are **optional**.
 
   * A high-speed twinax cable assembly for the Expansion Interface – part number HQDP-020-05.00-STL-SBR-2; available from [Samtec](http://www.samtec.com/)
-  * A pair of 10GE SFP+ cables – the following cables have so far been tested and verified: [Verified 1G and 10G cables](/w/page/32378492/Verified%201G%20and%2010G%20cables)   
+  * A pair of 10GE SFP+ cables – the following cables have so far been tested and verified: [Verified 1G and 10G cables](Verified%201G%20and%2010G%20cables)   
   
 
 Before running the Production Test, you need to set up your NetFPGA-10G board
@@ -313,7 +313,7 @@ create loopbacks on the NetFPGA-10G’s expansion connector and 10GE ports.
 These are **optional**.
 
   * A high-speed twinax cable assembly for the Expansion Interface – part number HQDP-020-05.00-STL-SBR-2; available from [Samtec](http://www.samtec.com/)
-  * A pair of 10GE SFP+ cables – the following cables have so far been tested and verified: [Verified 1G and 10G cables](/w/page/32378492/Verified%201G%20and%2010G%20cables)   
+  * A pair of 10GE SFP+ cables – the following cables have so far been tested and verified: [Verified 1G and 10G cables](Verified%201G%20and%2010G%20cables)   
 
 Before running the Production Test, follow these steps to set up your board:
 
@@ -401,11 +401,11 @@ Mode **does not test the NetFPGA-10G board's PCIe interface**.
 # More Information
 
 For more details on the various interface tests please refer to the [NetFPGA-
-10G Production Test](/w/page/32176235/NetFPGA-10G%20Production%20Test) project
+10G Production Test](NetFPGA-10G%20Production%20Test) project
 page. This page describes in detail how the Production Test exercises each of
 the major NetFPGA-10G system components. The page also lists some known
 shortcomings in the current version of the test design.
 
 Before you start development on the NetFPGA-10G board, remember to run the
-separate [RLDRAM Test](/w/page/45807486/RLDRAM%20Test%20Manual).
+separate [RLDRAM Test](RLDRAM%20Test%20Manual).
 

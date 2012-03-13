@@ -120,11 +120,11 @@ shown.
 
 # More Information
 
-The [RLDRAM Test](/w/page/45806747/NetFPGA-10G%20RLDRAM%20Test) project page
+The [RLDRAM Test](NetFPGA-10G%20RLDRAM%20Test) project page
 describes in detail how the test exercises the RLDRAM components and provides
 a list of result codes for the RLDRAMII tests.
 
 Before starting any development on the NetFPGA-10G platform, you should ensure
-both the [Production Test](/w/page/45026818/Production%20Test%20Manual) and
+both the [Production Test](Production%20Test%20Manual) and
 RLDRAM Test run successfully.
 

@@ -16,10 +16,10 @@ device](/w/page/Port+an+AXI+IP+to+Virtex-5+device)".
   * [1G MAC Interface](/w/page/1G-MAC-Interface)
   * [AXI4-Stream Packet Generator/Checker](/w/page/AXI4-Stream+Generator+and+Checker)
   * [MDIO Engine](/w/page/MDIO-Engine)
-  * [Input Arbiter](/w/page/32502711/Input-Arbiter)
+  * [Input Arbiter](Input-Arbiter)
   * [BRAM Ouput Queues](/BRAM-Output-Queues)
-  * [NIC Output Port Lookup](/w/page/45283784/NIC%20Output%20Port%20Lookup)
-  * [OPED](/w/page/46899028/OPED)
+  * [NIC Output Port Lookup](NIC%20Output%20Port%20Lookup)
+  * [OPED](OPED)
   * [AXI Stream Converter](/AXI-Stream-Width-Converter)
 
 Here is some information that may be useful for IP development

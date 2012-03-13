@@ -12,7 +12,7 @@ projects/loopback_test_1g
     * [nf10_1g_interface](/w/page/1G-MAC-Interface)
     * [nf10_mdio](/w/page/MDIO-Engine)
     * [nf10_axis_gen_check](/w/page/AXI4-Stream+Generator+and+Checker)
-    * [OPED](/w/page/46899028/OPED)
+    * [OPED](OPED)
   * Xilinx AXI Peripheral
     * [axi_interconnect](http://www.xilinx.com/support/documentation/ip_documentation/ds768_axi_interconnect.pdf)
     * [axi_uartlite](http://www.xilinx.com/support/documentation/ip_documentation/axi_uartlite_ds741.pdf)
@@ -41,7 +41,7 @@ packet generator/checkers and output them through the UART interface.
 ## Usage
 
   1. Build the bitfile. Please read the README under projects/loopback_test_1g/ for detailed instructions. This process will take up to an hour. However, you may skip this step if you have a pre-built bitfile available.
-  2. Connect Port 0 to Port 1, and Port 2 and Port 3 on the NetFPGA-10G board using CAT-5/CAT-6 Ethernet cables. You will need a SFP-CAT5 converter. A list of converters we tested is [here](/w/page/32378492/Verified%201G%20and%2010G%20cables).
+  2. Connect Port 0 to Port 1, and Port 2 and Port 3 on the NetFPGA-10G board using CAT-5/CAT-6 Ethernet cables. You will need a SFP-CAT5 converter. A list of converters we tested is [here](Verified%201G%20and%2010G%20cables).
   3. Connect UART to the serial port (RS232) on your PC. Open a terminal (PuTTY on Windows or minicom/gtkterm on Linux) and listen to your serial port.
   4. Download the bitfile to the FPGA and follow the instructions on the terminal (see the screenshot below).
 
