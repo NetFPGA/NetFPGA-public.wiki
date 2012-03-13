@@ -27,16 +27,11 @@ projects/loopback_test_1g
   * Other
     * [diff_input_buf](http://www.xilinx.com/support/answers/19539.htm)
 
-##
+## 
 
 ## Description
 
-This example project shows the usage of the 1G Ethernet interface on NetFPGA-
-10G board. Outside the FPGA, the interfaces are paired up using CAT-5/CAT-6
-Ethernet cables. Inside the FPGA, two packet generator/checkers are connected
-to two out of the four 1G interfaces while the remaining two interfaces are
-looped back together. MicroBlaze subsystem will poll the statistics out of the
-packet generator/checkers and output them through the UART interface.
+This example project shows the usage of the 1G Ethernet interface on NetFPGA-10G board. Outside the FPGA, the interfaces are paired up using CAT-5/CAT-6 Ethernet cables. Inside the FPGA, two packet generator/checkers are connected to two out of the four 1G interfaces while the remaining two interfaces are looped back together. MicroBlaze subsystem will poll the statistics out of the packet generator/checkers and output them through the UART interface.
 
 ## Usage
 
@@ -53,4 +48,3 @@ packet generator/checkers and output them through the UART interface.
 
 **![](loopback_test_1g.png)  
 **
-

@@ -28,13 +28,7 @@ projects/loopback_test
 
 ## Description
 
-This example project shows the usage of the 10G Ethernet interface on NetFPGA-
-10G board. Outside the FPGA, the interfaces are paired up using either Direct
-Attach cable or 10GBASE-R optical fiber. Inside the FPGA, Two packet
-generator/checkers are connected to two out of the four 10G interfaces while
-the rest two are looped back together. MicroBlaze subsystem will poll the
-statistics out of the packet generator/checkers and output them through the
-UART interface.
+This example project shows the usage of the 10G Ethernet interface on NetFPGA-10G board. Outside the FPGA, the interfaces are paired up using either Direct Attach cable or 10GBASE-R optical fiber. Inside the FPGA, Two packet generator/checkers are connected to two out of the four 10G interfaces while the rest two are looped back together. MicroBlaze subsystem will poll the statistics out of the packet generator/checkers and output them through the UART interface.
 
 ## Usage
 
@@ -49,4 +43,3 @@ UART interface.
 
 **![](loopback_test.png)  
 **
-
