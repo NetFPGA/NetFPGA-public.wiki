@@ -1,6 +1,6 @@
 Welcome to the NetFPGA-10G-live wiki!
 
-<b>HTML Bold</b>
+**HTML Bold**
 
-== markdown header ==
+## markdown header
 
