@@ -1,8 +1,6 @@
 # NetFPGA 10G v4.1 (Skellig) Release Notes
 
-Skellig is an early release to the NetFPGA-10G alpha community. The designs in
-this projects are fully functional and tested, however we would like to point
-out the following issues:
+Skellig is an early release to the NetFPGA-10G alpha community. The designs in this projects are fully functional and tested, however we would like to point out the following issues:
 
   * The reference NIC in 1G and 10G designs operate reliably however with a low throughput. Please check the following page for more details: [NIC's Benchmark](NIC's%20Benchmark)
   * When running the system level simulation (make sim) for the reference_nic, we currently encounter a potential bug with isim which corrupts the outputs in the log file: nf10_oped_0_log.axi. If needed, use Modelsim until this bug is resolved.
@@ -10,14 +8,10 @@ out the following issues:
 
 # NetFPGA 10G v4.2 (Isle of Man) Release Notes
 
-Isle of Man is another early release to the NetFPGA-10G alpha community. It
-contains a new feature of flash configuration. The projects are fully
-functional and tested, but there are few additional limitations listed below:
+Isle of Man is another early release to the NetFPGA-10G alpha community. It contains a new feature of flash configuration. The projects are fully functional and tested, but there are few additional limitations listed below:
 
   * Programming each Flash IC takes around 30 mins.
   * The nf10_configure utility will enter an indefinite held state if the NF10 driver is not installed.
   * FPGA only boots from flash if the written image (bitstream) is created using start-up clock (CCLK) during the bitgen process. In EDK, this process is hidden but you can verify this in the <project>/hw/implementation/bitgen.ut file. The '-g StartUpClk:' option should be set to CCLK for proper working.
 
-The golden images (bitstreams) will not be present in the later releases. They
-will be provided as a separate link to reduce the overall size of the release.
-
+The golden images (bitstreams) will not be present in the later releases. They will be provided as a separate link to reduce the overall size of the release.
