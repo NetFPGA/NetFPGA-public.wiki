@@ -12,8 +12,8 @@ This [webpage](http://www.xilinx.com/products/ipcenter/ipaccess_fee.htm) explain
 
 ### Xilinx XAUI
 
-Xilinx XAUI core is included in Xilinx ISE installation at no additional charge. The "make cores" script handles the core generation automatically. Please refer to "Installation" section of [Getting Started Guide](/w/page/Getting-Started-Guide).
+Xilinx XAUI core is included in Xilinx ISE installation at no additional charge. The "make cores" script handles the core generation automatically. Please refer to "Installation" section of [Getting Started Guide](Getting-Started-Guide).
 
 ### **Other Xilinx EDK cores**
 
-### ** ** Xilinx EDK cores are included in Xilinx ISE installation at no additional charge.  The "make cores" script copies those cores to NetFPGA-10G library automatically. Please refer to "Installation" section of [Getting Started Guide](/w/page/Getting-Started-Guide).
+### ** ** Xilinx EDK cores are included in Xilinx ISE installation at no additional charge.  The "make cores" script copies those cores to NetFPGA-10G library automatically. Please refer to "Installation" section of [Getting Started Guide](Getting-Started-Guide).

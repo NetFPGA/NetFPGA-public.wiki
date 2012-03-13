@@ -10,7 +10,7 @@ projects/reference_nic_1g
 
   * NetFPGA-10G Specific cores
     * [nf10_1g_interface](1G%20MAC%20Interface)
-    * [nf10_mdio](/w/page/MDIO-Engine)
+    * [nf10_mdio](MDIO-Engine)
     * [OpenCPI Endpoint for DMA](OpenCPI%20Endpoint%20for%20DMA)
     * [nf10_nic_output_port_lookup](NIC%20Output%20Port%20Lookup)
     * [nf10_bram_output_queues](/BRAM-Output-Queues)

@@ -68,4 +68,4 @@ value = Xil_In32(XPAR_NF10_AXIS_GEN_CHECK_0_BASEADDR+0x0);
 
 Xil_Out32(XPAR_NF10_AXIS_GEN_CHECK_0_BASEADDR+0x3, 0x1);
 
-For complete examples, please refer to the embedded software of the [loopback_test](/w/page/NetFPGA-10G+10G+Ethernet+Interface+Loopback+Test) project.
+For complete examples, please refer to the embedded software of the [loopback_test](NetFPGA-10G+10G+Ethernet+Interface+Loopback+Test) project.

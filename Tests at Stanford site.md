@@ -28,19 +28,19 @@ This test measures the performance of the NetFPGA-10G (10G Reference NIC) connec
 **Result **
 
 tcp_stream_script 192.168.3.2 CPU
-[stanford_tcp_nicto10g.txt](/w/file/47926503/stanford_tcp_nicto10g.txt)   
+[stanford_tcp_nicto10g.txt](stanford_tcp_nicto10g.txt)   
 
 
 udp_stream_script 192.168.3.2 CPU
-[stanford_udp_nicto10g.txt](/w/file/47926505/stanford_udp_nicto10g.txt)   
+[stanford_udp_nicto10g.txt](stanford_udp_nicto10g.txt)   
 
 
 tcp_stream_script 192.168.3.2 CPU -T1,1
-[stanford_tcp_nicto10g_affinity.txt](/w/file/47926504/stanford_tcp_nicto10g_affinity.txt)   
+[stanford_tcp_nicto10g_affinity.txt](stanford_tcp_nicto10g_affinity.txt)   
 
 
 udp_stream_script 192.168.3.2 CPU -T1,1
-[stanford_udp_nicto10g_affinity.txt](/w/file/47926506/stanford_udp_nicto10g_affinity.txt)   
+[stanford_udp_nicto10g_affinity.txt](stanford_udp_nicto10g_affinity.txt)   
 
 
 ### Traffic from Host B (NetFPGA-10G 10G Reference NIC) to Host A (Myricom 10G NIC)
@@ -49,22 +49,22 @@ udp_stream_script 192.168.3.2 CPU -T1,1
 **Result **
 
 tcp_stream_script 192.168.3.1 CPU
-[stanford_tcp_10gtonic.txt](/w/file/47926534/stanford_tcp_10gtonic.txt)   
+[stanford_tcp_10gtonic.txt](stanford_tcp_10gtonic.txt)   
 
 
 udp_stream_script 192.168.3.1 CPU
-[stanford_udp_10gtonic.txt](/w/file/47926538/stanford_udp_10gtonic.txt)   
+[stanford_udp_10gtonic.txt](stanford_udp_10gtonic.txt)   
 
 
 tcp_stream_script 192.168.3.1 CPU -T1,1
-[stanford_tcp_10gtonic_affinity.txt](/w/file/47926535/stanford_tcp_10gtonic_affinity.txt)   
+[stanford_tcp_10gtonic_affinity.txt](stanford_tcp_10gtonic_affinity.txt)   
 
 
 udp_stream_script 192.168.3.1 CPU -T1,1
-[stanford_udp_10gtonic_affinity.txt](/w/file/47926540/stanford_udp_10gtonic_affinity.txt)   
+[stanford_udp_10gtonic_affinity.txt](stanford_udp_10gtonic_affinity.txt)   
 
 
-# ![](http://netfpga10g.pbworks.com/f/Stanford_UDP_10G.png)
+# ![](Stanford_UDP_10G.png)
 
 # Performance Results - 1G NIC
 
@@ -96,19 +96,19 @@ This test measures the performance of the NetFPGA-10G (1G Reference NIC) connect
 **Result **
 
 tcp_stream_script 192.168.3.2 CPU
-[stanford_tcp_nicto1g.txt](/w/file/48156939/stanford_tcp_nicto1g.txt)   
+[stanford_tcp_nicto1g.txt](stanford_tcp_nicto1g.txt)   
 
 
 udp_stream_script 192.168.3.2 CPU
-[stanford_udp_nicto1g.txt](/w/file/48156947/stanford_udp_nicto1g.txt)   
+[stanford_udp_nicto1g.txt](stanford_udp_nicto1g.txt)   
 
 
 tcp_stream_script 192.168.3.2 CPU -T1,1
-[stanford_tcp_nicto1g_affinity.txt](/w/file/48156943/stanford_tcp_nicto1g_affinity.txt)   
+[stanford_tcp_nicto1g_affinity.txt](stanford_tcp_nicto1g_affinity.txt)   
 
 
 udp_stream_script 192.168.3.2 CPU -T1,1
-[stanford_udp_nicto1g_affinity.txt](/w/file/48156949/stanford_udp_nicto1g_affinity.txt)   
+[stanford_udp_nicto1g_affinity.txt](stanford_udp_nicto1g_affinity.txt)   
 
 
 ### Traffic from Host B (NetFPGA-10G 1G Reference NIC) to Host A (RealTek 1G NIC)
@@ -117,19 +117,19 @@ udp_stream_script 192.168.3.2 CPU -T1,1
 **Result **
 
 tcp_stream_script 192.168.3.1 CPU
-[stanford_tcp_1gtonic.txt](/w/file/48156937/stanford_tcp_1gtonic.txt)   
+[stanford_tcp_1gtonic.txt](stanford_tcp_1gtonic.txt)   
 
 
 udp_stream_script 192.168.3.1 CPU
-[stanford_udp_1gtonic.txt](/w/file/48156944/stanford_udp_1gtonic.txt)   
+[stanford_udp_1gtonic.txt](stanford_udp_1gtonic.txt)   
 
 
 tcp_stream_script 192.168.3.1 CPU -T1,1
-[stanford_tcp_1gtonic_affinity.txt](/w/file/48156938/stanford_tcp_1gtonic_affinity.txt)   
+[stanford_tcp_1gtonic_affinity.txt](stanford_tcp_1gtonic_affinity.txt)   
 
 
 udp_stream_script 192.168.3.1 CPU -T1,1
-[stanford_udp_1gtonic_affinity.txt](/w/file/48156946/stanford_udp_1gtonic_affinity.txt)   
+[stanford_udp_1gtonic_affinity.txt](stanford_udp_1gtonic_affinity.txt)   
 
 
-![](http://netfpga10g.pbworks.com/f/Stanford_UDP_1G.png)
+![](Stanford_UDP_1G.png)

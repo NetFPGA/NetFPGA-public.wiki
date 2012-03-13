@@ -12,11 +12,11 @@ Scripts presume netperf is installed in /usr/local/bin
 
   * tcp_stream_script
 
-_Download:_ [tcp_stream_script.sh](/w/file/50970275/tcp_stream_script.sh)
+_Download:_ [tcp_stream_script.sh](tcp_stream_script.sh)
 
   * udp_stream_script
 
-_Download:_ [udp_stream_script.sh](/w/file/50970276/udp_stream_script.sh)
+_Download:_ [udp_stream_script.sh](udp_stream_script.sh)
 
 # Usage
 
