@@ -1,0 +1,300 @@
+
+------------------------------------
+
+/usr/local/bin/netperf -l 5 -H 192.168.3.2 -t TCP_STREAM -c 100 -C 100 -i 10,2 -I 99,5 -- -m 4096 -s 128K -S 128K
+
+MIGRATED TCP STREAM TEST from 0.0.0.0 (0.0.0.0) port 0 AF_INET to 192.168.3.2 (192.168.3.2) port 0 AF_INET : +/-2.500% @ 99% conf. 
+!!! WARNING
+!!! Desired confidence was not achieved within the specified iterations.
+!!! This implies that there was variability in the test environment that
+!!! must be investigated before going further.
+!!! Confidence intervals: Throughput      : 0.096%
+!!!                       Local CPU util  : 108.950%
+!!!                       Remote CPU util : 118.798%
+
+Recv   Send    Send                          Utilization       Service Demand
+Socket Socket  Message  Elapsed              Send     Recv     Send    Recv
+Size   Size    Size     Time     Throughput  local    remote   local   remote
+bytes  bytes   bytes    secs.    10^6bits/s  % S      % S      us/KB   us/KB
+
+262142 262142   4096    5.00        933.04   5.66     0.19     0.994   1.018  
+
+------------------------------------
+
+/usr/local/bin/netperf -l 5 -H 192.168.3.2 -t TCP_STREAM -c 100 -C 100 -i 10,2 -I 99,5 -- -m 8192 -s 128K -S 128K
+
+MIGRATED TCP STREAM TEST from 0.0.0.0 (0.0.0.0) port 0 AF_INET to 192.168.3.2 (192.168.3.2) port 0 AF_INET : +/-2.500% @ 99% conf. 
+!!! WARNING
+!!! Desired confidence was not achieved within the specified iterations.
+!!! This implies that there was variability in the test environment that
+!!! must be investigated before going further.
+!!! Confidence intervals: Throughput      : 0.093%
+!!!                       Local CPU util  : 103.586%
+!!!                       Remote CPU util : 177.607%
+
+Recv   Send    Send                          Utilization       Service Demand
+Socket Socket  Message  Elapsed              Send     Recv     Send    Recv
+Size   Size    Size     Time     Throughput  local    remote   local   remote
+bytes  bytes   bytes    secs.    10^6bits/s  % S      % S      us/KB   us/KB
+
+262142 262142   8192    5.00        933.01   4.68     0.25     0.821   0.175  
+
+------------------------------------
+
+/usr/local/bin/netperf -l 5 -H 192.168.3.2 -t TCP_STREAM -c 100 -C 100 -i 10,2 -I 99,5 -- -m 32768 -s 128K -S 128K
+
+MIGRATED TCP STREAM TEST from 0.0.0.0 (0.0.0.0) port 0 AF_INET to 192.168.3.2 (192.168.3.2) port 0 AF_INET : +/-2.500% @ 99% conf. 
+!!! WARNING
+!!! Desired confidence was not achieved within the specified iterations.
+!!! This implies that there was variability in the test environment that
+!!! must be investigated before going further.
+!!! Confidence intervals: Throughput      : 0.084%
+!!!                       Local CPU util  : 163.700%
+!!!                       Remote CPU util : 161.411%
+
+Recv   Send    Send                          Utilization       Service Demand
+Socket Socket  Message  Elapsed              Send     Recv     Send    Recv
+Size   Size    Size     Time     Throughput  local    remote   local   remote
+bytes  bytes   bytes    secs.    10^6bits/s  % S      % S      us/KB   us/KB
+
+262142 262142  32768    5.00        929.91   3.65     0.22     0.643   0.152  
+
+------------------------------------
+
+/usr/local/bin/netperf -l 5 -H 192.168.3.2 -t TCP_STREAM -c 100 -C 100 -i 10,2 -I 99,5 -- -m 4096 -s 57344 -S 57344
+
+MIGRATED TCP STREAM TEST from 0.0.0.0 (0.0.0.0) port 0 AF_INET to 192.168.3.2 (192.168.3.2) port 0 AF_INET : +/-2.500% @ 99% conf. 
+!!! WARNING
+!!! Desired confidence was not achieved within the specified iterations.
+!!! This implies that there was variability in the test environment that
+!!! must be investigated before going further.
+!!! Confidence intervals: Throughput      : 0.515%
+!!!                       Local CPU util  : 160.980%
+!!!                       Remote CPU util : 96.398%
+
+Recv   Send    Send                          Utilization       Service Demand
+Socket Socket  Message  Elapsed              Send     Recv     Send    Recv
+Size   Size    Size     Time     Throughput  local    remote   local   remote
+bytes  bytes   bytes    secs.    10^6bits/s  % S      % S      us/KB   us/KB
+
+114688 114688   4096    5.00        652.58   3.19     0.16     0.801   0.157  
+
+------------------------------------
+
+/usr/local/bin/netperf -l 5 -H 192.168.3.2 -t TCP_STREAM -c 100 -C 100 -i 10,2 -I 99,5 -- -m 8192 -s 57344 -S 57344
+
+MIGRATED TCP STREAM TEST from 0.0.0.0 (0.0.0.0) port 0 AF_INET to 192.168.3.2 (192.168.3.2) port 0 AF_INET : +/-2.500% @ 99% conf. 
+!!! WARNING
+!!! Desired confidence was not achieved within the specified iterations.
+!!! This implies that there was variability in the test environment that
+!!! must be investigated before going further.
+!!! Confidence intervals: Throughput      : 0.215%
+!!!                       Local CPU util  : 139.253%
+!!!                       Remote CPU util : 136.148%
+
+Recv   Send    Send                          Utilization       Service Demand
+Socket Socket  Message  Elapsed              Send     Recv     Send    Recv
+Size   Size    Size     Time     Throughput  local    remote   local   remote
+bytes  bytes   bytes    secs.    10^6bits/s  % S      % S      us/KB   us/KB
+
+114688 114688   8192    5.00        652.91   2.89     0.17     0.724   0.169  
+
+------------------------------------
+
+/usr/local/bin/netperf -l 5 -H 192.168.3.2 -t TCP_STREAM -c 100 -C 100 -i 10,2 -I 99,5 -- -m 32768 -s 57344 -S 57344
+
+MIGRATED TCP STREAM TEST from 0.0.0.0 (0.0.0.0) port 0 AF_INET to 192.168.3.2 (192.168.3.2) port 0 AF_INET : +/-2.500% @ 99% conf. 
+!!! WARNING
+!!! Desired confidence was not achieved within the specified iterations.
+!!! This implies that there was variability in the test environment that
+!!! must be investigated before going further.
+!!! Confidence intervals: Throughput      : 0.256%
+!!!                       Local CPU util  : 127.674%
+!!!                       Remote CPU util : 128.761%
+
+Recv   Send    Send                          Utilization       Service Demand
+Socket Socket  Message  Elapsed              Send     Recv     Send    Recv
+Size   Size    Size     Time     Throughput  local    remote   local   remote
+bytes  bytes   bytes    secs.    10^6bits/s  % S      % S      us/KB   us/KB
+
+114688 114688  32768    5.00        652.52   2.92     0.20     0.733   0.204  
+
+------------------------------------
+
+/usr/local/bin/netperf -l 5 -H 192.168.3.2 -t TCP_STREAM -c 100 -C 100 -i 10,2 -I 99,5 -- -m 4096 -s 32768 -S 32768
+
+MIGRATED TCP STREAM TEST from 0.0.0.0 (0.0.0.0) port 0 AF_INET to 192.168.3.2 (192.168.3.2) port 0 AF_INET : +/-2.500% @ 99% conf. 
+!!! WARNING
+!!! Desired confidence was not achieved within the specified iterations.
+!!! This implies that there was variability in the test environment that
+!!! must be investigated before going further.
+!!! Confidence intervals: Throughput      : 0.092%
+!!!                       Local CPU util  : 78.412%
+!!!                       Remote CPU util : 115.585%
+
+Recv   Send    Send                          Utilization       Service Demand
+Socket Socket  Message  Elapsed              Send     Recv     Send    Recv
+Size   Size    Size     Time     Throughput  local    remote   local   remote
+bytes  bytes   bytes    secs.    10^6bits/s  % S      % S      us/KB   us/KB
+
+ 65536  65536   4096    5.00        358.77   3.67     0.14     1.677   0.253  
+
+------------------------------------
+
+/usr/local/bin/netperf -l 5 -H 192.168.3.2 -t TCP_STREAM -c 100 -C 100 -i 10,2 -I 99,5 -- -m 8192 -s 32768 -S 32768
+
+MIGRATED TCP STREAM TEST from 0.0.0.0 (0.0.0.0) port 0 AF_INET to 192.168.3.2 (192.168.3.2) port 0 AF_INET : +/-2.500% @ 99% conf. 
+!!! WARNING
+!!! Desired confidence was not achieved within the specified iterations.
+!!! This implies that there was variability in the test environment that
+!!! must be investigated before going further.
+!!! Confidence intervals: Throughput      : 0.172%
+!!!                       Local CPU util  : 149.375%
+!!!                       Remote CPU util : 108.467%
+
+Recv   Send    Send                          Utilization       Service Demand
+Socket Socket  Message  Elapsed              Send     Recv     Send    Recv
+Size   Size    Size     Time     Throughput  local    remote   local   remote
+bytes  bytes   bytes    secs.    10^6bits/s  % S      % S      us/KB   us/KB
+
+ 65536  65536   8192    5.00        365.02   3.77     0.16     1.693   0.503  
+
+------------------------------------
+
+/usr/local/bin/netperf -l 5 -H 192.168.3.2 -t TCP_STREAM -c 100 -C 100 -i 10,2 -I 99,5 -- -m 32768 -s 32768 -S 32768
+
+MIGRATED TCP STREAM TEST from 0.0.0.0 (0.0.0.0) port 0 AF_INET to 192.168.3.2 (192.168.3.2) port 0 AF_INET : +/-2.500% @ 99% conf. 
+!!! WARNING
+!!! Desired confidence was not achieved within the specified iterations.
+!!! This implies that there was variability in the test environment that
+!!! must be investigated before going further.
+!!! Confidence intervals: Throughput      : 2.758%
+!!!                       Local CPU util  : 163.127%
+!!!                       Remote CPU util : 127.265%
+
+Recv   Send    Send                          Utilization       Service Demand
+Socket Socket  Message  Elapsed              Send     Recv     Send    Recv
+Size   Size    Size     Time     Throughput  local    remote   local   remote
+bytes  bytes   bytes    secs.    10^6bits/s  % S      % S      us/KB   us/KB
+
+ 65536  65536  32768    5.00        364.83   2.83     0.11     1.269   0.205  
+
+------------------------------------
+
+/usr/local/bin/netperf -l 5 -H 192.168.3.2 -t TCP_STREAM -c 100 -C 100 -i 10,2 -I 99,5 -- -m 4096 -s 8192 -S 8192
+
+MIGRATED TCP STREAM TEST from 0.0.0.0 (0.0.0.0) port 0 AF_INET to 192.168.3.2 (192.168.3.2) port 0 AF_INET : +/-2.500% @ 99% conf. 
+!!! WARNING
+!!! Desired confidence was not achieved within the specified iterations.
+!!! This implies that there was variability in the test environment that
+!!! must be investigated before going further.
+!!! Confidence intervals: Throughput      : 0.056%
+!!!                       Local CPU util  : 157.076%
+!!!                       Remote CPU util : 109.401%
+
+Recv   Send    Send                          Utilization       Service Demand
+Socket Socket  Message  Elapsed              Send     Recv     Send    Recv
+Size   Size    Size     Time     Throughput  local    remote   local   remote
+bytes  bytes   bytes    secs.    10^6bits/s  % S      % S      us/KB   us/KB
+
+ 16384  16384   4096    5.00         65.50   1.09     0.10     2.728   1.013  
+
+------------------------------------
+
+/usr/local/bin/netperf -l 5 -H 192.168.3.2 -t TCP_STREAM -c 100 -C 100 -i 10,2 -I 99,5 -- -m 8192 -s 8192 -S 8192
+
+MIGRATED TCP STREAM TEST from 0.0.0.0 (0.0.0.0) port 0 AF_INET to 192.168.3.2 (192.168.3.2) port 0 AF_INET : +/-2.500% @ 99% conf. 
+!!! WARNING
+!!! Desired confidence was not achieved within the specified iterations.
+!!! This implies that there was variability in the test environment that
+!!! must be investigated before going further.
+!!! Confidence intervals: Throughput      : 0.079%
+!!!                       Local CPU util  : 197.797%
+!!!                       Remote CPU util : 115.189%
+
+Recv   Send    Send                          Utilization       Service Demand
+Socket Socket  Message  Elapsed              Send     Recv     Send    Recv
+Size   Size    Size     Time     Throughput  local    remote   local   remote
+bytes  bytes   bytes    secs.    10^6bits/s  % S      % S      us/KB   us/KB
+
+ 16384  16384   8192    5.00         65.51   1.30     0.12     3.252   1.180  
+
+------------------------------------
+
+/usr/local/bin/netperf -l 5 -H 192.168.3.2 -t TCP_STREAM -c 100 -C 100 -i 10,2 -I 99,5 -- -m 32768 -s 8192 -S 8192
+
+MIGRATED TCP STREAM TEST from 0.0.0.0 (0.0.0.0) port 0 AF_INET to 192.168.3.2 (192.168.3.2) port 0 AF_INET : +/-2.500% @ 99% conf. 
+!!! WARNING
+!!! Desired confidence was not achieved within the specified iterations.
+!!! This implies that there was variability in the test environment that
+!!! must be investigated before going further.
+!!! Confidence intervals: Throughput      : 0.059%
+!!!                       Local CPU util  : 93.837%
+!!!                       Remote CPU util : 75.957%
+
+Recv   Send    Send                          Utilization       Service Demand
+Socket Socket  Message  Elapsed              Send     Recv     Send    Recv
+Size   Size    Size     Time     Throughput  local    remote   local   remote
+bytes  bytes   bytes    secs.    10^6bits/s  % S      % S      us/KB   us/KB
+
+ 16384  16384  32768    5.00         69.84   1.05     0.12     2.461   1.103  
+
+------------------------------------
+
+/usr/local/bin/netperf -l 5 -H 192.168.3.2 -t TCP_STREAM -c 100 -C 100 -i 10,2 -I 99,5 -- -m 4096 -s 4M -S 4M
+
+MIGRATED TCP STREAM TEST from 0.0.0.0 (0.0.0.0) port 0 AF_INET to 192.168.3.2 (192.168.3.2) port 0 AF_INET : +/-2.500% @ 99% conf. 
+!!! WARNING
+!!! Desired confidence was not achieved within the specified iterations.
+!!! This implies that there was variability in the test environment that
+!!! must be investigated before going further.
+!!! Confidence intervals: Throughput      : 2.594%
+!!!                       Local CPU util  : 149.273%
+!!!                       Remote CPU util : 108.505%
+
+Recv   Send    Send                          Utilization       Service Demand
+Socket Socket  Message  Elapsed              Send     Recv     Send    Recv
+Size   Size    Size     Time     Throughput  local    remote   local   remote
+bytes  bytes   bytes    secs.    10^6bits/s  % S      % S      us/KB   us/KB
+
+262142 262142   4096    5.00        925.78   7.08     0.16     1.248   0.115  
+
+------------------------------------
+
+/usr/local/bin/netperf -l 5 -H 192.168.3.2 -t TCP_STREAM -c 100 -C 100 -i 10,2 -I 99,5 -- -m 8192 -s 4M -S 4M
+
+MIGRATED TCP STREAM TEST from 0.0.0.0 (0.0.0.0) port 0 AF_INET to 192.168.3.2 (192.168.3.2) port 0 AF_INET : +/-2.500% @ 99% conf. 
+!!! WARNING
+!!! Desired confidence was not achieved within the specified iterations.
+!!! This implies that there was variability in the test environment that
+!!! must be investigated before going further.
+!!! Confidence intervals: Throughput      : 0.063%
+!!!                       Local CPU util  : 156.043%
+!!!                       Remote CPU util : 78.910%
+
+Recv   Send    Send                          Utilization       Service Demand
+Socket Socket  Message  Elapsed              Send     Recv     Send    Recv
+Size   Size    Size     Time     Throughput  local    remote   local   remote
+bytes  bytes   bytes    secs.    10^6bits/s  % S      % S      us/KB   us/KB
+
+262142 262142   8192    5.00        929.71   5.67     0.14     0.999   0.101  
+
+------------------------------------
+
+/usr/local/bin/netperf -l 5 -H 192.168.3.2 -t TCP_STREAM -c 100 -C 100 -i 10,2 -I 99,5 -- -m 32768 -s 4M -S 4M
+
+MIGRATED TCP STREAM TEST from 0.0.0.0 (0.0.0.0) port 0 AF_INET to 192.168.3.2 (192.168.3.2) port 0 AF_INET : +/-2.500% @ 99% conf. 
+!!! WARNING
+!!! Desired confidence was not achieved within the specified iterations.
+!!! This implies that there was variability in the test environment that
+!!! must be investigated before going further.
+!!! Confidence intervals: Throughput      : 0.176%
+!!!                       Local CPU util  : 158.113%
+!!!                       Remote CPU util : 127.074%
+
+Recv   Send    Send                          Utilization       Service Demand
+Socket Socket  Message  Elapsed              Send     Recv     Send    Recv
+Size   Size    Size     Time     Throughput  local    remote   local   remote
+bytes  bytes   bytes    secs.    10^6bits/s  % S      % S      us/KB   us/KB
+
+262142 262142  32768    5.00        926.07   4.32     0.16     0.764   0.114  

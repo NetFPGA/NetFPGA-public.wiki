@@ -1,0 +1,105 @@
+
+------------------------------------------------------
+Testing with the following command line:
+/usr/local/bin/netperf -l 5 -H 192.168.3.1 -i 10,2 -I 99,10 -c 100 -C 100 -t UDP_STREAM -- -m 64 -s 32768 -S 32768 -T1,1
+MIGRATED UDP STREAM TEST from 0.0.0.0 (0.0.0.0) port 0 AF_INET to 192.168.3.1 (192.168.3.1) port 0 AF_INET : +/-5.000% @ 99% conf. 
+Socket  Message  Elapsed      Messages                   CPU      Service
+Size    Size     Time         Okay Errors   Throughput   Util     Demand
+bytes   bytes    secs            #      #   10^6bits/sec % SS     us/KB
+
+ 65536      64   5.00      2299167      0      235.4     12.63    35.101
+ 65536           5.00      1602164             164.0     8.69     24.149
+
+
+------------------------------------------------------
+Testing with the following command line:
+/usr/local/bin/netperf -l 5 -H 192.168.3.1 -i 10,2 -I 99,10 -c 100 -C 100 -t UDP_STREAM -- -m 1024 -s 32768 -S 32768 -T1,1
+MIGRATED UDP STREAM TEST from 0.0.0.0 (0.0.0.0) port 0 AF_INET to 192.168.3.1 (192.168.3.1) port 0 AF_INET : +/-5.000% @ 99% conf. 
+!!! WARNING
+!!! Desired confidence was not achieved within the specified iterations.
+!!! This implies that there was variability in the test environment that
+!!! must be investigated before going further.
+!!! Confidence intervals: Throughput      : 0.708%
+!!!                       Local CPU util  : 0.896%
+!!!                       Remote CPU util : 23.362%
+
+Socket  Message  Elapsed      Messages                   CPU      Service
+Size    Size     Time         Okay Errors   Throughput   Util     Demand
+bytes   bytes    secs            #      #   10^6bits/sec % SS     us/KB
+
+ 65536    1024   5.00      2239399      0     3668.7     12.64    2.257 
+ 65536           5.00       693196            1135.6     6.29     1.123 
+
+
+------------------------------------------------------
+Testing with the following command line:
+/usr/local/bin/netperf -l 5 -H 192.168.3.1 -i 10,2 -I 99,10 -c 100 -C 100 -t UDP_STREAM -- -m 1472 -s 32768 -S 32768 -T1,1
+MIGRATED UDP STREAM TEST from 0.0.0.0 (0.0.0.0) port 0 AF_INET to 192.168.3.1 (192.168.3.1) port 0 AF_INET : +/-5.000% @ 99% conf. 
+!!! WARNING
+!!! Desired confidence was not achieved within the specified iterations.
+!!! This implies that there was variability in the test environment that
+!!! must be investigated before going further.
+!!! Confidence intervals: Throughput      : 0.569%
+!!!                       Local CPU util  : 1.176%
+!!!                       Remote CPU util : 12.310%
+
+Socket  Message  Elapsed      Messages                   CPU      Service
+Size    Size     Time         Okay Errors   Throughput   Util     Demand
+bytes   bytes    secs            #      #   10^6bits/sec % SS     us/KB
+
+ 65536    1472   5.00      2180278      0     5134.4     12.66    1.612 
+ 65536           5.00       632243            1488.9     5.70     0.726 
+
+
+------------------------------------------------------
+Testing with the following command line:
+/usr/local/bin/netperf -l 5 -H 192.168.3.1 -i 10,2 -I 99,10 -c 100 -C 100 -t UDP_STREAM -- -m 64 -s 4M -S 4M -T1,1
+MIGRATED UDP STREAM TEST from 0.0.0.0 (0.0.0.0) port 0 AF_INET to 192.168.3.1 (192.168.3.1) port 0 AF_INET : +/-5.000% @ 99% conf. 
+Socket  Message  Elapsed      Messages                   CPU      Service
+Size    Size     Time         Okay Errors   Throughput   Util     Demand
+bytes   bytes    secs            #      #   10^6bits/sec % SS     us/KB
+
+262142      64   5.00      2304889      0      236.0     12.67    35.092
+262142           5.00      1605025             164.3     8.82     24.421
+
+
+------------------------------------------------------
+Testing with the following command line:
+/usr/local/bin/netperf -l 5 -H 192.168.3.1 -i 10,2 -I 99,10 -c 100 -C 100 -t UDP_STREAM -- -m 1024 -s 4M -S 4M -T1,1
+MIGRATED UDP STREAM TEST from 0.0.0.0 (0.0.0.0) port 0 AF_INET to 192.168.3.1 (192.168.3.1) port 0 AF_INET : +/-5.000% @ 99% conf. 
+!!! WARNING
+!!! Desired confidence was not achieved within the specified iterations.
+!!! This implies that there was variability in the test environment that
+!!! must be investigated before going further.
+!!! Confidence intervals: Throughput      : 2.861%
+!!!                       Local CPU util  : 77.866%
+!!!                       Remote CPU util : 106.316%
+
+Socket  Message  Elapsed      Messages                   CPU      Service
+Size    Size     Time         Okay Errors   Throughput   Util     Demand
+bytes   bytes    secs            #      #   10^6bits/sec % SS     us/KB
+
+262142    1024   5.00      2219177      0     3635.5     17.40    3.377 
+262142           5.00       693588            1136.3     9.29     1.824 
+
+
+------------------------------------------------------
+Testing with the following command line:
+/usr/local/bin/netperf -l 5 -H 192.168.3.1 -i 10,2 -I 99,10 -c 100 -C 100 -t UDP_STREAM -- -m 1472 -s 4M -S 4M -T1,1
+MIGRATED UDP STREAM TEST from 0.0.0.0 (0.0.0.0) port 0 AF_INET to 192.168.3.1 (192.168.3.1) port 0 AF_INET : +/-5.000% @ 99% conf. 
+!!! WARNING
+!!! Desired confidence was not achieved within the specified iterations.
+!!! This implies that there was variability in the test environment that
+!!! must be investigated before going further.
+!!! Confidence intervals: Throughput      : 0.555%
+!!!                       Local CPU util  : 1.522%
+!!!                       Remote CPU util : 24.776%
+
+Socket  Message  Elapsed      Messages                   CPU      Service
+Size    Size     Time         Okay Errors   Throughput   Util     Demand
+bytes   bytes    secs            #      #   10^6bits/sec % SS     us/KB
+
+262142    1472   5.00      2150880      0     5065.2     12.75    1.646 
+262142           5.00       634388            1494.0     6.42     0.830 
+
+

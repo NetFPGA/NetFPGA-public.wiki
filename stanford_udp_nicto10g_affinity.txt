@@ -1,0 +1,121 @@
+
+------------------------------------------------------
+Testing with the following command line:
+/usr/local/bin/netperf -l 5 -H 192.168.3.2 -i 10,2 -I 99,10 -c 100 -C 100 -t UDP_STREAM -- -m 64 -s 32768 -S 32768 -T1,1
+MIGRATED UDP STREAM TEST from 0.0.0.0 (0.0.0.0) port 0 AF_INET to 192.168.3.2 (192.168.3.2) port 0 AF_INET : +/-5.000% @ 99% conf. 
+!!! WARNING
+!!! Desired confidence was not achieved within the specified iterations.
+!!! This implies that there was variability in the test environment that
+!!! must be investigated before going further.
+!!! Confidence intervals: Throughput      : 16.740%
+!!!                       Local CPU util  : 31.176%
+!!!                       Remote CPU util : 41.946%
+
+Socket  Message  Elapsed      Messages                   CPU      Service
+Size    Size     Time         Okay Errors   Throughput   Util     Demand
+bytes   bytes    secs            #      #   10^6bits/sec % SS     us/KB
+
+ 65536      64   5.00      3017223      0      309.0     13.97    28.963
+ 65536           5.00      2357590             241.4     19.74    40.894
+
+
+------------------------------------------------------
+Testing with the following command line:
+/usr/local/bin/netperf -l 5 -H 192.168.3.2 -i 10,2 -I 99,10 -c 100 -C 100 -t UDP_STREAM -- -m 1024 -s 32768 -S 32768 -T1,1
+MIGRATED UDP STREAM TEST from 0.0.0.0 (0.0.0.0) port 0 AF_INET to 192.168.3.2 (192.168.3.2) port 0 AF_INET : +/-5.000% @ 99% conf. 
+!!! WARNING
+!!! Desired confidence was not achieved within the specified iterations.
+!!! This implies that there was variability in the test environment that
+!!! must be investigated before going further.
+!!! Confidence intervals: Throughput      : 30.274%
+!!!                       Local CPU util  : 0.287%
+!!!                       Remote CPU util : 27.275%
+
+Socket  Message  Elapsed      Messages                   CPU      Service
+Size    Size     Time         Okay Errors   Throughput   Util     Demand
+bytes   bytes    secs            #      #   10^6bits/sec % SS     us/KB
+
+ 65536    1024   5.00      2828034      0     4633.3     12.51    1.772 
+ 65536           5.00       169870             278.3     5.32     0.753 
+
+
+------------------------------------------------------
+Testing with the following command line:
+/usr/local/bin/netperf -l 5 -H 192.168.3.2 -i 10,2 -I 99,10 -c 100 -C 100 -t UDP_STREAM -- -m 1472 -s 32768 -S 32768 -T1,1
+MIGRATED UDP STREAM TEST from 0.0.0.0 (0.0.0.0) port 0 AF_INET to 192.168.3.2 (192.168.3.2) port 0 AF_INET : +/-5.000% @ 99% conf. 
+!!! WARNING
+!!! Desired confidence was not achieved within the specified iterations.
+!!! This implies that there was variability in the test environment that
+!!! must be investigated before going further.
+!!! Confidence intervals: Throughput      : 15.562%
+!!!                       Local CPU util  : 5.194%
+!!!                       Remote CPU util : 81.026%
+
+Socket  Message  Elapsed      Messages                   CPU      Service
+Size    Size     Time         Okay Errors   Throughput   Util     Demand
+bytes   bytes    secs            #      #   10^6bits/sec % SS     us/KB
+
+ 65536    1472   5.00      2765351      0     6512.8     12.62    1.261 
+ 65536           5.00       202792             477.6     0.81     0.081 
+
+
+------------------------------------------------------
+Testing with the following command line:
+/usr/local/bin/netperf -l 5 -H 192.168.3.2 -i 10,2 -I 99,10 -c 100 -C 100 -t UDP_STREAM -- -m 64 -s 4M -S 4M -T1,1
+MIGRATED UDP STREAM TEST from 0.0.0.0 (0.0.0.0) port 0 AF_INET to 192.168.3.2 (192.168.3.2) port 0 AF_INET : +/-5.000% @ 99% conf. 
+!!! WARNING
+!!! Desired confidence was not achieved within the specified iterations.
+!!! This implies that there was variability in the test environment that
+!!! must be investigated before going further.
+!!! Confidence intervals: Throughput      : 17.189%
+!!!                       Local CPU util  : 2.196%
+!!!                       Remote CPU util : 12.075%
+
+Socket  Message  Elapsed      Messages                   CPU      Service
+Size    Size     Time         Okay Errors   Throughput   Util     Demand
+bytes   bytes    secs            #      #   10^6bits/sec % SS     us/KB
+
+262142      64   5.00      3029984      0      310.3     12.61    26.740
+262142           5.00      2351890             240.8     17.81    37.768
+
+
+------------------------------------------------------
+Testing with the following command line:
+/usr/local/bin/netperf -l 5 -H 192.168.3.2 -i 10,2 -I 99,10 -c 100 -C 100 -t UDP_STREAM -- -m 1024 -s 4M -S 4M -T1,1
+MIGRATED UDP STREAM TEST from 0.0.0.0 (0.0.0.0) port 0 AF_INET to 192.168.3.2 (192.168.3.2) port 0 AF_INET : +/-5.000% @ 99% conf. 
+!!! WARNING
+!!! Desired confidence was not achieved within the specified iterations.
+!!! This implies that there was variability in the test environment that
+!!! must be investigated before going further.
+!!! Confidence intervals: Throughput      : 13.735%
+!!!                       Local CPU util  : 0.657%
+!!!                       Remote CPU util : 18.127%
+
+Socket  Message  Elapsed      Messages                   CPU      Service
+Size    Size     Time         Okay Errors   Throughput   Util     Demand
+bytes   bytes    secs            #      #   10^6bits/sec % SS     us/KB
+
+262142    1024   5.00      2804820      0     4595.3     12.53    1.790 
+262142           5.00       515739             845.0     6.38     0.912 
+
+
+------------------------------------------------------
+Testing with the following command line:
+/usr/local/bin/netperf -l 5 -H 192.168.3.2 -i 10,2 -I 99,10 -c 100 -C 100 -t UDP_STREAM -- -m 1472 -s 4M -S 4M -T1,1
+MIGRATED UDP STREAM TEST from 0.0.0.0 (0.0.0.0) port 0 AF_INET to 192.168.3.2 (192.168.3.2) port 0 AF_INET : +/-5.000% @ 99% conf. 
+!!! WARNING
+!!! Desired confidence was not achieved within the specified iterations.
+!!! This implies that there was variability in the test environment that
+!!! must be investigated before going further.
+!!! Confidence intervals: Throughput      : 6.084%
+!!!                       Local CPU util  : 0.407%
+!!!                       Remote CPU util : 94.693%
+
+Socket  Message  Elapsed      Messages                   CPU      Service
+Size    Size     Time         Okay Errors   Throughput   Util     Demand
+bytes   bytes    secs            #      #   10^6bits/sec % SS     us/KB
+
+262142    1472   5.00      2708150      0     6378.1     12.52    1.285 
+262142           5.00       712212            1677.4     0.74     0.076 
+
+
