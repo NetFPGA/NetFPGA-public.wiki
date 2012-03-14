@@ -1,8 +1,6 @@
-![](Production+Test-image-9.png)
+![](Production Test-image-9.png)
 
 ![](rldramtest_board.png)
-
-![](/plugin_helper.php?plugin=toc&depth=2)
 
 # Introduction
 
