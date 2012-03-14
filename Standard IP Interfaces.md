@@ -7,10 +7,7 @@ Version: 0.6
 # Reference Documentation
 
 AMBA 4 AXI4-Stream Protocol Specification v 1.0
-
 UG761 AXI Reference Guide
-
-![](/plugin_helper.php?plugin=toc&depth=3)
 
 # Background
 
