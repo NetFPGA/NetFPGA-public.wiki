@@ -1,0 +1,303 @@
+<!-- page=Production Test Manual -->
+<!-- time=1325775098 -->
+<!-- content-type=text/html -->
+<!-- ip=128.232.110.160 -->
+<!-- uid=f52b3a006532fdc81d8d039b8e1d95b97f733f18 -->
+<!-- convert-server=sf27 -->
+<!-- convert-original-document=NetFPGA10G_production_test.docx -->
+<!-- convert-id=05d242c35095ac9d839b8ddcf3940dec2d888ffc_1314979525 -->
+<!-- name=Muhammad Shahbaz -->
+<!-- email=ms2035@cam.ac.uk -->
+<p align="justify"><img src="Production+Test-image-9.png" border="0" alt="" width="212" height="64" align="bottom" /></p>
+<p>&nbsp;</p>
+<p align="center"><img src="Production+Test-image-3.jpg" border="0" alt="" width="475" height="253" align="bottom" /></p>
+<p><img class="pluginslug" src="/plugin_helper.php?plugin=toc&amp;depth=2" alt="" /></p>
+<p>&nbsp;</p>
+<h1><span style="font-family:Arial, serif;">Introduction</span></h1>
+<h1><span style="font-family:Arial, serif;">&nbsp;</span></h1>
+<p align="justify"><span style="line-height:15px;font-family:Arial;">This manual describes how to set up the NetFPGA-10G board and run the included Production Test software. The Production Test verifies that your board is working correctly. You should <strong>run the Production Test before attempting any development</strong> with NetFPGA-10G. You should also run the <a href="/w/page/45807486/RLDRAM%20Test%20Manual">RLDRAM Test</a>. If either test indicates a problem with your board, return it immediately to <a href="http://www.hitechglobal.com/">HiTech Global (HTG)</a>.</span></p>
+<p>&nbsp;</p>
+<p align="justify"><span style="line-height:15px;font-family:Arial;">The Production Test is performed by the NetFPGA-10G’s Virtex5 FPGA. The FPGA design simultaneously exercises all of the board-level interfaces, with the exception of the RLDRAM. The status of the tests is displayed on the board’s LEDs and can also be read back either via PCIe or serially using the UART. A bitstream containing the Production Test FPGA design (along with supporting software) is provided in the NetFPGA-10G github repository in the <span style="font-family:'Courier New';">projects/production_test/</span>&nbsp;sub</span><span style="font-family:Arial;line-height:15px;">directory.</span></p>
+<p>&nbsp;</p>
+<h1>Xilinx Software Installation</h1>
+<p>&nbsp;</p>
+<p><span style="font-family:Arial;">In order to download bitstreams to the FPGA and CPLD devices on the NetFPGA-10G board, you will need to install the Xilinx ISE software and the associated JTAG programming cable drivers. ISE can be downloaded from Xilinx's Download site at&nbsp;</span><a href="http://www.xilinx.com/support/downloads/"><span style="font-family:Arial;">www.xilinx.com/support/downloads</span></a><span style="font-family:Arial;">. Installation instructions for supported Windows and Linux platforms can be found at Xilinx's Product Support &amp; Documentation site, </span><a href="http://www.xilinx.com/support/"><span style="font-family:Arial;">www.xilinx.com/support</span></a><span style="font-family:Arial;">.</span></p>
+<p>&nbsp;</p>
+<h1>Running the Production Test</h1>
+<p>&nbsp;</p>
+<p><span style="font-family:Arial;">The NetFPGA-10G Production Test can be run in one of two modes.&nbsp;In <em>Server Mode</em>, the&nbsp;NetFPGA-10G board is installed as PCIe expansion card in a host PC, allowing&nbsp;most major on-board systems to be verified. In <em>Standalone Mode</em>, the board operates without a PCIe host. In this mode, <span style="text-decoration:underline;"><strong>the PCIe interface is not tested</strong></span>.</span></p>
+<p>&nbsp;</p>
+<p><span style="font-family:Arial;">It is <strong>highly recommended</strong> that the Production Test be run in <strong>Server Mode</strong>.</span></p>
+<p>&nbsp;</p>
+<h2>Server Mode</h2>
+<p>&nbsp;</p>
+<p style="line-height:150%;" align="justify"><span style="font-family:Arial, serif;line-height:15px;">The following items are required to conduct the test:</span></p>
+<p>&nbsp;</p>
+<ul>
+<li>
+<p align="justify"><span style="font-family:Arial, serif;">NetFPGA-10G board <span style="font-family:Arial, serif;">–</span>&nbsp;revision 4 or higher</span><span style="font-family:Arial, serif;line-height:15px;">&nbsp;</span></p>
+</li>
+<li>
+<p align="justify"><span style="font-family:Arial, serif;">Production Test project <span style="font-family:Arial, serif;">– </span>stored in the <span style="font-family:'Courier New';">projects/production_test/</span>&nbsp;subdirectory of the NetFPGA-10G git repository</span></p>
+</li>
+<li>
+<p align="justify"><span style="font-family:Arial, serif;">Linux host PC:<br /><br /></span><span style="font-family:Arial, serif;">The NetFPGA-10G board has been tested successfully in host PCs with the following hardware configurations</span><span style="font-family:Arial, serif;"><strong>:</strong></span></p>
+</li>
+</ul>
+<p align="justify"><span style="font-family:Arial, serif;"><strong>&nbsp;</strong></span></p>
+<table style="width:100%;" border="0">
+<tbody>
+<tr>
+<td style="text-align:right;border-color:#000000;"><strong><span style="font-family:Arial;">Processor</span></strong><br /></td>
+<td style="border-color:#000000;"><span style="font-family:Arial;">Intel Core i7 920 or Intel Core i7 960</span><span style="font-family:Arial;">&nbsp;</span></td>
+</tr>
+<tr>
+<td style="text-align:right;border-color:#000000;"><strong><span style="font-family:Arial;">Motherboard</span></strong><br /></td>
+<td style="border-color:#000000;"><span style="font-family:Arial;"><span style="font-family:Arial;"><a href="http://www.evga.com/">eVGA</a>&nbsp;X58 141-BL-E758&nbsp;or eVGA 132-GT-E768</span></span></td>
+</tr>
+<tr>
+<td style="text-align:right;border-color:#000000;"><strong><span style="font-family:Arial;">Memory</span></strong></td>
+<td style="border-color:#000000;"><span style="font-family:Arial;"><span style="font-family:Arial;">6GB (3x2GB) DDR3 modules from&nbsp;<a href="http://www.corsair.com/">Corsair</a>&nbsp;</span></span></td>
+</tr>
+<tr>
+<td style="text-align:right;border-color:#000000;"><strong><span style="font-family:Arial;">Power Supply</span></strong></td>
+<td style="border-color:#000000;">
+<p><span style="font-family:Arial;"><span style="font-family:Arial;">500W PSU from&nbsp;<a href="http://www.antec.com/">Antec</a></span></span></p>
+</td>
+</tr>
+</tbody>
+</table>
+<p>&nbsp;</p>
+<p style="margin-left:40px;"><span style="font-family:Arial;"><span style="font-family:Arial;">A NetFPGA-10G Prebuilt Desktop 10G configuration can be ordered from&nbsp;<a href="http://www.accenttechnologyinc.com/">Accent Technology</a>.<br /></span><br />Note: The NetFPGA-10G board is <strong>not compatible</strong> with the Intel DX58S02 motherboard.<br /><br /></span></p>
+<p style="margin-left:40px;"><span style="font-family:Arial;"><span style="line-height:15px;">The Production Test has been run successfully on Fedora 14 (x86_64) with Linux kernel versions&nbsp;2.6.35.14-95.fc14.x86_64, 2.6.35.13-92.fc14.x86_64 and 2.6.35.6-45.fc14.x86_64. The NetFPGA team has adopted Fedora 14 (x86_64) as the reference operating system for deployment.&nbsp;<span style="font-family:Arial;">If you wish to use Fedora 14 (x86_64) for your development work, follow the instructions on the&nbsp;<a href="/w/page/46061470/Reference%20Operating%20System">Reference Operating System</a>&nbsp;page.</span></span></span></p>
+<p>&nbsp;</p>
+<ul>
+<li>
+<p align="justify"><span style="font-family:Arial, serif;">Xilinx JTAG programming cable</span></p>
+</li>
+<li>
+<p align="justify"><span style="font-family:Arial, serif;">An RS232 serial (null-modem) cable</span></p>
+</li>
+<li>
+<p align="justify"><span style="font-family:Arial, serif;">Serial Terminal Emulation software to communicate with the NetFPGA-10G board over the RS232 interface:<br /><br />For Windows, there are a number of freely-available Terminal Emulators, including <em><a href="http://www.chiark.greenend.org.uk/~sgtatham/putty/download.html">PuTTY</a></em>. On Linux, use <em>minicom</em>. <span style="font-family:Arial, serif;">Fedora's built-in package manager should allow you to install minicom from the GUI using Add/Remove Software.<span style="font-family:Arial, serif;">&nbsp;If not, RPMs for&nbsp;<a href="http://pkgs.org/fedora-14/fedora-updates-x86_64/minicom-2.5-3.fc14.x86_64.rpm.html">minicom</a>&nbsp;(and <span style="font-family:Arial, serif;"><a href="http://pkgs.org/fedora-14/fedora-x86_64/lrzsz-0.12.20-27.fc12.x86_64.rpm.html">lrzsz</a>, on which it depends)&nbsp;</span>can be found at&nbsp;<a href="http://pkgs.org/">pkgs.org</a>.</span></span></span></p>
+</li>
+</ul>
+<p>&nbsp;</p>
+<p>&nbsp;</p>
+<p align="justify"><span style="font-family:Arial, sans-serif;line-height:15px;">To test the 10GE and Expansion Interfaces, you will also need these cables which create loopbacks on the NetFPGA-10G’s expansion connector and 10GE ports. These are <strong>optional</strong>.</span></p>
+<p style="margin-left:40px;" align="justify"><span style="font-family:Arial, serif;line-height:15px;">&nbsp;</span><span style="font-family:Arial, serif;line-height:15px;">&nbsp;</span></p>
+<ul>
+<li><span style="font-family:Arial, sans-serif;" lang="en-us" xml:lang="en-us">A high-speed twinax cable assembly for the Expansion Interface <span style="font-family:Arial, serif;">–</span>&nbsp;part number&nbsp;<span style="font-family:Arial, sans-serif;font-size:100%;" lang="en-gb" xml:lang="en-gb">HQDP-020-05.00-STL-SBR-2; available from <a href="http://www.samtec.com/">Samtec</a></span></span></li>
+<li><span style="font-family:Arial, sans-serif;" lang="en-gb" xml:lang="en-gb">A pair of 10GE SFP+ cables <span style="font-family:Arial, serif;">–</span>&nbsp;t</span><span style="font-family:Arial, serif;line-height:15px;">he following cables have so far been tested and verified: <a href="/w/page/32378492/Verified%201G%20and%2010G%20cables">Verified 1G and 10G cables</a>&nbsp;<br /><br /></span>&nbsp;</li>
+</ul>
+<p align="justify"><span style="font-family:Arial, serif;line-height:15px;">Before running the Production Test, you need to set up your NetFPGA-10G board and install it in the host PC.It is <strong>CRITICAL</strong> you follow the directions closely; in particular you must provide a power source on the ATX connector regardless of the test.&nbsp; The board requires power from the <strong>ATX</strong> power source at all times.</span><span style="font-family:Arial, serif;line-height:15px;"> Follow these steps:</span></p>
+<p>&nbsp;</p>
+<ul>
+<li>
+<p align="justify"><span style="font-family:Arial, serif;"><span style="line-height:15px;"><span style="font-family:Arial, sans-serif;font-size:100%;" lang="en-us" xml:lang="en-us">Ensure Jumper<span style="color:#000000;"> <em>J16</em> </span>is not populated. This jumper is located at the top left corner of the board, underneath the RS232 DB-9 connector, as shown below.<br /><img id="pbImage901950" src="productiontest_j16zi.png" alt="" /></span></span></span></p>
+</li>
+<li>
+<p align="justify"><span style="font-family:Arial, serif;"><span style="font-family:Arial, sans-serif;font-size:100%;" lang="en-us" xml:lang="en-us">Set switch <em>SW9</em> to <em>PCI&nbsp;</em>to power the board from the PCIe supply. Make sure the switch is set fully in the <em>PCI</em> position as shown below.</span><br />&nbsp;<img id="pbImage982012" src="productiontest_sw9zi_pcimode.png" alt="" /></span></p>
+</li>
+<li>
+<p align="justify"><span style="font-family:Arial, serif;line-height:15px;">Ensure the DIP switches <em>SW1</em>, <em>SW3</em>, <em>SW6 </em>and <em>SW10 </em>are set correctly, matching the figure below.<br /><br /></span><span style="font-family:Arial, serif;line-height:15px;"><strong>SW1</strong>: SEL0, SEL1, M2, M1, M0, N2, N1, N0 are set to off, off, off, on, on, on, off, off<br /></span><span style="font-family:Arial, serif;line-height:15px;"><strong>SW6</strong>: SEL0, SEL1, M2, M1, M0, N2, N1, N0 are set to off, off, off, on, off on, off, on<br /></span><span style="font-family:Arial, serif;line-height:15px;"><strong>SW3</strong>: M0, M1, M2 is set to on, on, on<br /></span><span style="font-family:Arial, serif;line-height:15px;"><strong>SW10</strong>: SEL0, SEL1, SEL2 are set to on, off, off<br /></span><span style="font-family:Arial, serif;line-height:15px;"><img id="pbImage536837" src="productiontest_dipswzi.png" alt="" /></span></p>
+</li>
+<li>
+<p align="justify"><span style="font-family:Arial, serif;">Power down the host PC and install the NetFPGA-10G card securely in a free PCIe slot&nbsp;</span></p>
+</li>
+<li>
+<p align="justify"><span style="font-family:Arial, serif;">Connect one of the host PC's available ATX power cables to the ATX supply connector on the NetFPGA-10G board.<br />&nbsp;<img id="pbImage585615" src="productiontest_atxconnector.png" alt="" /></span></p>
+</li>
+<li><span style="font-family:Arial;">If you plan to test the NetFPGA-10G board Expansion Interface, connect a Samtec twinax cable to the Expansion Interface to form a loop, as shown below:<br /><img id="pbImage133744" src="productiontest_samtecloop.png" alt="" />&nbsp;</span></li>
+<li><span style="font-family:Arial;">If you plan to test the 10GE interface, connect a pair of 10GE SFP+ cables to the board's 10GE interface. Each cable interconnects two adjacent 10GE ports, forming loops as shown below:<br /><img id="pbImage896818" src="productiontest_10geloop.png" alt="" />&nbsp;</span></li>
+<li><span style="font-family:Arial;">Connect an RS232 serial cable to the RS232 port on the NetFPGA-10G board. Connect the other end to your PC's COM (Serial) port, or to a suitable adapter.<br /><img id="pbImage98190" src="productiontest_rs232port.png" alt="" />&nbsp;</span></li>
+<li><span style="font-family:Arial;">Connect a Xilinx JTAG programming cable to the JTAG connector on the NetFPGA-10G board. Connect the programming cable's USB or parallel port cable to the computer which will be used to program the on-board devices.<br /><img id="pbImage463268" src="productiontest_jtagconnector.png" alt="" />&nbsp;</span></li>
+</ul>
+<p>&nbsp;</p>
+<p><span style="font-family:Arial;line-height:15px;">Your board should now be installed in the host PC and connected as shown in the diagram below.</span></p>
+<p><span style="font-family:Arial;"><img id="pbImage843923" style="width:514px;height:251px;" src="productiontest_svrmodeovw.png" alt="" /><br /></span></p>
+<p>&nbsp;</p>
+<p align="justify"><span style="font-family:Arial, serif;line-height:15px;">The photograph below shows a NetFPGA-10G card installed in Server Mode within a host PC.</span></p>
+<p align="justify"><span style="font-family:Arial, serif;"><img id="pbImage439868" style="width:506px;height:396px;" src="productiontest_svrmodepic1.png" alt="" /><br /></span></p>
+<p>&nbsp;</p>
+<p>&nbsp;</p>
+<p align="justify"><span style="font-family:Arial, serif;">To run the Production Test on the host PC, follow these steps:</span></p>
+<ol>
+<li>
+<p align="justify"><span style="font-family:Arial, serif;">Boot the host PC. As root, open the file&nbsp;<span style="font-family:'Courier New';">/boot/grub/grub.conf<span style="font-family:Arial;"> in a text editor and follow these instructions:</span></span></span></p>
+</li>
+<ol type="a">
+<li>
+<p align="justify"><span style="font-family:Arial, serif;line-height:15px;">Locate the entry for your particular kernel (the <span style="font-family:'Courier New';">default=N</span>&nbsp;says that your default kernel is the Nth entry).</span></p>
+</li>
+<li>
+<p align="justify"><span style="font-family:Arial, serif;">Find the line starting with <span style="font-family:'Courier New';">kernel</span>.</span></p>
+</li>
+<li>
+<p align="justify"><span style="font-family:Arial, serif;">Append <span style="font-family:'Courier New';">memmap=256M$0x5f700000</span>&nbsp;to the end of that line, so that your grub.conf file now looks similar to the example shown below. The&nbsp;<span style="font-family:Arial, serif;"><span style="font-family:'Courier New';">memmap=256M$0x5f700000</span> parameter is passed to the kernel at boot time. It requests that a 256MB region of memory starting at the address 0x5f700000 be reserved. This block will be used later in the NetFPGA-10G PCIe DMA test.<br /><br /><img id="pbImage283668" src="production%20Test-image-17.png" alt="" /><br />&nbsp;</span></span></p>
+</li>
+<li>
+<p align="justify"><span style="font-family:Arial, serif;line-height:15px;">Save <span style="font-family:'Courier New';">grub.conf</span>.</span></p>
+</li>
+</ol>
+<li>
+<p align="justify"><span style="font-family:Arial, serif;"><span style="font-family:Arial, serif;">Start Xilinx iMPACT. If necessary, create a new project. Connect to the JTAG programming cable. You should see the Virtex5 FPGA and the CPLD on the programming cable's JTAG chain, as shown below.<br /><span style="font-family:Arial, serif;"><img id="pbImage565402" src="productiontest_jtagchain.png" alt="" /><br />Program the CPLD with the design located at <span style="font-family:'Courier New';">production_test/bitfiles/cpld.jed</span>.&nbsp;</span>Program the FPGA with the bitstream located at <span style="font-family:'Courier New';">production_test/bitfiles/prod_test_no_rldram.bit</span>.&nbsp;<span style="font-family:Arial, serif;">iMPACT may ask for attaching a PROM device, select 'no'.</span>&nbsp;Programming the devices takes a few seconds. (For instructions on how to install and configure the Xilinx software tools and a driver for the JTAG programming cable, please refer to&nbsp;</span>"Xilinx Software Installation" earlier in this document.)</span></p>
+</li>
+<li>
+<p align="justify"><span style="font-family:Arial, serif;">Reboot the host PC.&nbsp;</span></p>
+</li>
+<li>
+<p align="justify"><span style="font-family:Arial, serif;">Verify that the DMA memory block has been reserved correctly by following these steps:</span></p>
+</li>
+<ol type="a">
+<li>
+<p align="justify"><span style="font-family:Arial, serif;">From a shell, query the kernel's boot command line using:<br /><br /><span style="font-family:'Courier New';">cat /proc/cmdline<br /><br /></span></span></p>
+</li>
+<li>
+<p align="justify"><span style="font-family:Arial, serif;">You should see something like:<br /><img id="pbImage407049" style="width:967px;height:26px;" src="productiontest_kerncmdline.png" alt="" /><br /></span><span style="font-family:Arial, serif;line-height:15px;"><span style="font-family:Arial, serif;">If you don't see&nbsp;<span style="font-family:'Courier New';">memmap=256M$0x5f700000</span>&nbsp;at the end of these parameters, go back to step 1 to ensure you correctly edited&nbsp;<span style="font-family:'Courier New';">grub.conf</span></span></span></p>
+</li>
+</ol>
+<li><span style="font-family:Arial, serif;line-height:15px;">Verify that the NetFPGA-10G board is installed correctly by following these steps:</span></li>
+<ol type="a">
+<li>
+<p align="justify"><span style="font-family:Arial, serif;">From a shell, search for the NetFPGA-10G board on the host PC's PCIe bus using:<br /><br /><span style="font-family:'Courier New';">lspci –vxx | grep Xilinx –A3<br /></span></span><span style="font-family:Arial, serif;line-height:15px;"><br />(If the <span style="font-family:'Courier New';">lspci&nbsp;</span>command is not found, then it may not be in your path. Try <span style="font-family:'Courier New';">/sbin/lspci</span>)</span></p>
+</li>
+<li>
+<p align="justify"><span style="font-family:Arial, serif;">You should see something like the screenshot below (although the memory addresses and IRQ may differ):<br /><br /><span style="font-family:'Segoe UI', 'Lucida Grande', Arial;line-height:19px;"><img id="pbImage501499" style="font-size:13px;" src="production%20Test-image-19.png" alt="" /></span><br /><span style="font-family:Arial, serif;"><br />If not, please check that the board is properly installed and connected to the host PC's ATX power supply. Ensure that the on-board FPGA and CPLD have been correctly programmed.</span></span></p>
+</li>
+</ol>
+<li><span style="font-family:Arial, serif;">Check the status LEDs on the NetFPGA-10G board by following these steps:</span></li>
+<ol>
+<li><span style="font-family:Arial, serif;line-height:15px;">The POWER LEDs should all be illuminated, as shown here:<br /></span><span style="font-family:Arial, serif;line-height:15px;"><img id="pbImage7464" src="productiontest_powerleds.png" alt="" />&nbsp;</span></li>
+<li>
+<p align="justify"><span style="font-family:Arial, serif;">FPGA LED0 is a heartbeat signal derived from the system clock. If this LED is not flashing, then there is no need to continue any further as it is highly unlikely that the test will run. Go back to Step 1.</span></p>
+</li>
+<li>
+<p align="justify"><span style="font-family:Arial, serif;">FPGA LED1 illuminates to indicate that the Expansion Interface loopback test has passed. (This requires the samtec cable to be fitted.)</span></p>
+</li>
+<li>
+<p align="justify"><span style="font-family:Arial, serif;line-height:15px;">FPGA LED2 illuminates to indicate that all tests, with the exception of the Expansion Interface test, have passed. This includes tests on the SRAM, all 10GE interfaces, the CPLD and platform flash interface, power supplies and clocks. The PCIe and RS232 interfaces must be tested separately (see below).</span></p>
+</li>
+<li>
+<p align="justify"><span style="font-family:Arial, serif;line-height:15px;">CPLD LEDs 0 and 2 should be illuminated to indicate that the PCI reset and flash device are functional. CPLD LED1 illuminates to indicate that the FPGA is successfully programmed. Finally, CPLD LED3 flashes when the clock to the CPLD is active and all power levels are correct.<br /><img id="pbImage386876" src="productiontest_cpldfpgaleds.png" alt="" />&nbsp;</span></p>
+</li>
+</ol>
+<li>
+<p align="justify"><span style="font-family:Arial, serif;line-height:15px;">On the host PC, run the Production Test by following these steps:</span></p>
+</li>
+<ol>
+<li>
+<p align="justify"><span style="font-family:Arial, serif;line-height:15px;">In a shell, go to the root of your NetFPGA-10G repository. Enter the Production Test project <span style="font-family:'Courier New';">sw/</span> subdirectory using:<br /><br /><span style="font-family:'Courier New';">cd projects/production_test/sw/</span><br /></span></p>
+</li>
+<li>
+<p align="justify"><span style="font-family:Arial, serif;"><span style="line-height:15px;">Build the test using:<br /><br /><span style="font-family:'Courier New';">make</span><br />&nbsp;</span></span></p>
+</li>
+<li>
+<p align="justify"><span style="font-family:Arial, serif;">Enter the <span style="font-family:'Courier New';">scripts </span>subdirectory and run the Production Test software using:<br /><br /><span style="font-family:'Courier New';">cd scripts</span><br /><span style="font-family:'Courier New';">sudo ./production_test.py&nbsp;</span></span></p>
+</li>
+</ol>
+<li>
+<p align="justify"><span style="font-family:Arial, serif;">&nbsp;</span><span style="font-family:Arial, serif;">&nbsp;</span><span style="font-family:Arial, serif;line-height:15px;">The Production Test output should look something like this:<br /></span><span style="font-family:Arial, serif;line-height:15px;"><img id="pbImage459223" src="productiontest_svrmoderesults.png" alt="" /><br />If you would like the test to generate a report in the&nbsp;<span style="font-family:'Courier New';">output/reports/</span>&nbsp;directory, you can provide the test script with a filename argument:<br /></span><span style="font-family:'Courier New';line-height:15px;"><br />sudo ./production_test.py report001.txt<br /></span><span style="font-family:Arial, serif;line-height:15px;"><br />(Note that you will not see test output on stdout in this case.)</span></p>
+</li>
+</ol>
+<p>&nbsp;</p>
+<p align="justify"><span style="font-family:Arial, serif;line-height:15px;">The RS232/UART Interface Test results indicate that the host successfully communicated with the NetFPGA-10G board over the UART. The host PC handshakes with the MicroBlaze processor on the FPGA via the UART using a predetermined test sequence.&nbsp;</span><span style="font-family:Arial, serif;line-height:15px;">The PCIe DMA test checks communication with the board over the PCIe interface using the block of memory reserved earlier. Data is streamed over PCIe to the FPGA, which then returns the data to the host for checking. The DMA test reports the total volume of data transferred over the PCIe interface during a ten-second period.&nbsp;</span><span style="font-family:Arial, serif;line-height:15px;">Finally, the FPGA System Report shows the results of tests on the other major on-board systems, excluding the RLDRAM. Test results are read from registers in the FPGA design and compared to reference results to determine PASS or FAIL. Tests on the 10GE and Expansion (Samtec) Interface can be expected to fail if you have not connected the optional cables to these ports. Failures on these tests do not affect any other system test results.</span></p>
+<p>&nbsp;</p>
+<p align="justify"><span style="font-family:Arial, serif;line-height:15px;">Note that if the 10GE interface test fails (because of a missing cable, for example), this FAIL result will persist until the board is reset or re-programmed, even if the cable is later reconnected.</span></p>
+<p>&nbsp;</p>
+<h2><span style="font-family:Arial, serif;">Standalone Mode</span></h2>
+<p>&nbsp;</p>
+<p align="justify"><span style="font-family:Arial, serif;">The following items are required to conduct the test:</span></p>
+<p>&nbsp;</p>
+<ul>
+<li>
+<p align="justify"><span style="font-family:Arial, serif;">NetFPGA-10G board&nbsp;–&nbsp;revision 4 or higher</span></p>
+</li>
+<li>
+<p align="justify"><span style="font-family:Arial, serif;">Production Test project&nbsp;–&nbsp;stored in the&nbsp;<span style="font-family:'Courier New';">projects/production_test/</span>&nbsp;subdirectory of the NetFPGA-10G git repository</span></p>
+</li>
+<li>
+<p align="justify"><span style="font-family:Arial, serif;">ATX PC power supply (or equivalent)</span></p>
+</li>
+<li>
+<p align="justify"><span style="font-family:Arial, serif;">Xilinx JTAG programming cable</span></p>
+</li>
+<li>
+<p align="justify"><span style="font-family:Arial, serif;">An RS232 serial (null-modem) cable</span></p>
+</li>
+<li>
+<p align="justify"><span style="font-family:Arial, serif;">Serial Terminal Emulation software to communicate with the NetFPGA-10G board over the RS232 interface:<br /><br />For Windows, there are a number of freely-available Terminal Emulators, including&nbsp;<em><a href="http://www.chiark.greenend.org.uk/~sgtatham/putty/download.html">PuTTY</a></em>. On Linux, use&nbsp;<em>minicom</em>.&nbsp;Fedora's built-in package manager should allow you to install minicom from the GUI using Add/Remove Software.&nbsp;If not, RPMs for&nbsp;<a href="http://pkgs.org/fedora-14/fedora-updates-x86_64/minicom-2.5-3.fc14.x86_64.rpm.html">minicom</a>&nbsp;(and&nbsp;<a href="http://pkgs.org/fedora-14/fedora-x86_64/lrzsz-0.12.20-27.fc12.x86_64.rpm.html">lrzsz</a>, on which it depends)&nbsp;can be found at&nbsp;<a href="http://pkgs.org/">pkgs.org</a>.</span></p>
+</li>
+</ul>
+<p>&nbsp;</p>
+<p align="justify"><span style="font-family:Arial, sans-serif;">To test the 10GE and Expansion Interfaces, you will also need these cables to create loopbacks on the NetFPGA-10G’s expansion connector and 10GE ports. These are&nbsp;<strong>optional</strong>.</span></p>
+<p>&nbsp;</p>
+<ul>
+<li><span style="font-family:Arial, sans-serif;" lang="en-us" xml:lang="en-us">A high-speed twinax cable assembly for the Expansion Interface&nbsp;<span style="font-family:Arial, serif;">–</span>&nbsp;part number&nbsp;HQDP-020-05.00-STL-SBR-2; available from&nbsp;<a href="http://www.samtec.com/">Samtec</a></span></li>
+<li><span style="font-family:Arial, sans-serif;" lang="en-gb" xml:lang="en-gb">A pair of 10GE SFP+ cables&nbsp;<span style="font-family:Arial, serif;">–</span>&nbsp;t</span><span style="font-family:Arial, serif;">he following cables have so far been tested and verified: <a href="/w/page/32378492/Verified%201G%20and%2010G%20cables">Verified 1G and 10G cables</a>&nbsp;<br /></span>&nbsp;</li>
+</ul>
+<p>&nbsp;</p>
+<p align="justify"><span style="font-family:Arial, serif;">Before running the Production Test, follow these steps to set up your board:</span></p>
+<p>&nbsp;</p>
+<ul>
+<li>
+<p align="justify"><span style="font-family:Arial, serif;"><span style="font-family:Arial, sans-serif;" lang="en-us" xml:lang="en-us">Place the board on a flat surface and disconnect all attached connections.&nbsp;</span></span></p>
+</li>
+<li>
+<p align="justify"><span style="font-family:Arial, serif;"><span style="font-family:Arial, sans-serif;" lang="en-us" xml:lang="en-us">Ensure Jumper<span style="color:#000000;">&nbsp;<em>J16</em>&nbsp;</span>is not populated. This jumper is located at the top left corner of the board, underneath the RS232 DB-9 connector, as shown below.<br /><img src="productiontest_j16zi.png" alt="" /></span></span></p>
+</li>
+<li>
+<p align="justify"><span style="font-family:Arial, serif;"><span style="font-family:Arial, sans-serif;" lang="en-us" xml:lang="en-us">Set switch&nbsp;<em>SW9</em>&nbsp;to&nbsp;<em>ATX&nbsp;</em>to power the board from an external supply. Make sure the switch is set fully in the <em>ATX&nbsp;</em>position as shown below.</span><br /><img id="pbImage416537" src="productiontest_sw9zi_atxmode.png" alt="" /><br /></span></p>
+</li>
+<li>
+<p align="justify"><span style="font-family:Arial, serif;">Ensure the DIP switches&nbsp;<em>SW1</em>,&nbsp;<em>SW3</em>,&nbsp;<em>SW6&nbsp;</em>and&nbsp;<em>SW10&nbsp;</em>are set correctly, matching the figure below.<br /><br /></span><span style="font-family:Arial, serif;"><strong>SW1</strong>: SEL0, SEL1, M2, M1, M0, N2, N1, N0 are set to off, off, off, on, on, on, off, off<br /></span><span style="font-family:Arial, serif;"><strong>SW6</strong>: SEL0, SEL1, M2, M1, M0, N2, N1, N0 are set to off, off, off, on, off on, off, on<br /></span><span style="font-family:Arial, serif;"><strong>SW3</strong>: M0, M1, M2 is set to on, on, on<br /></span><span style="font-family:Arial, serif;"><strong>SW10</strong>: SEL0, SEL1, SEL2 are set to on, off, off<br /></span><span style="font-family:Arial, serif;"><img src="productiontest_dipswzi.png" alt="" /></span></p>
+</li>
+<li>
+<p align="justify"><span style="font-family:Arial, serif;line-height:15px;">Connect an ATX power cable to the ATX supply connector on the NetFPGA-10G board.<br /></span><span style="font-family:Arial, serif;line-height:15px;">&nbsp;<img src="productiontest_atxconnector.png" alt="" /></span></p>
+</li>
+<li><span style="font-family:Arial;">If you plan to test the NetFPGA-10G board Expansion Interface, connect a Samtec twinax cable to the Expansion Interface to form a loop, as shown below:<br /><img src="productiontest_samtecloop.png" alt="" />&nbsp;</span></li>
+<li><span style="font-family:Arial;">If you plan to test the 10GE interface, connect a pair of 10GE SFP+ cables to the board's 10GE interface. Each cable interconnects two adjacent 10GE ports, forming loops as shown below:<br /><img src="productiontest_10geloop.png" alt="" />&nbsp;</span></li>
+<li><span style="font-family:Arial;">Connect an RS232 serial cable to the RS232 port on the NetFPGA-10G board. Connect the other end to your PC's COM (Serial) port, or to a suitable adapter.<br /><img src="productiontest_rs232port.png" alt="" />&nbsp;</span></li>
+<li><span style="font-family:Arial;">Connect a Xilinx JTAG programming cable to the JTAG connector on the NetFPGA-10G board. Connect the programming cable's USB or parallel port cable to the computer which will be used to program the on-board devices.<br /><img src="productiontest_jtagconnector.png" alt="" />&nbsp;</span></li>
+</ul>
+<p>&nbsp;</p>
+<p><span style="font-family:Arial;">Your board is now ready for testing and should be connected as shown in the diagram below.</span></p>
+<p><img id="pbImage108311" src="productiontest_stdalonemodeovw.png" alt="" />&nbsp;</p>
+<p>&nbsp;</p>
+<p align="justify"><span style="font-family:Arial, serif;">To run the Production Test, follow these steps:</span></p>
+<ol>
+<li><span style="font-family:Arial, serif;line-height:15px;">Apply power to the board and use the POWER LEDs to check the board's power rails. All power LEDs should be illuminated steadily and equally as shown below.<br /></span><br /><img id="pbImage77024" src="productiontest_powerleds.png" alt="" /></li>
+<li><span style="color:#000000;font-family:Arial, serif;line-height:15px;"><span style="font-family:Arial, serif;">Start Xilinx iMPACT. If necessary, create a new project. Connect to the JTAG programming cable. You should see the Virtex5 FPGA and the CPLD on the programming cable's JTAG chain, as shown below.<br /><img src="productiontest_jtagchain.png" alt="" /><br /></span></span><span style="font-family:Arial, serif;line-height:15px;"><span style="font-family:Arial, serif;">Program the CPLD with the design located at&nbsp;</span></span><span style="font-family:Arial, serif;line-height:15px;"><span style="font-family:Arial, serif;"><span style="font-family:'Courier New';">production_test/bitfiles/cpld.jed</span>.&nbsp;Program the FPGA with the bitstream located at&nbsp;<span style="font-family:'Courier New';">production_test/bitfiles/prod_test_no_rldram.bit</span>. <span style="font-family:Arial, serif;">iMPACT may ask for attaching a PROM device, select 'no'.&nbsp;</span>Programming the devices takes a few seconds. (For instructions on how to install and configure the Xilinx software tools and a driver for the JTAG programming cable, please refer to&nbsp;"Xilinx Software Installation" earlier in this document.)</span></span></li>
+<li><span style="font-family:Arial, serif;">Check the CPLD and FPGA status LEDs on the NetFPGA-10G board by </span><span style="font-family:Arial, serif;">following </span><span style="font-family:Arial, serif;">these steps:</span></li>
+<ol>
+<li>
+<p align="justify"><span style="font-family:Arial, serif;">FPGA LED0 is a heartbeat signal derived from the system clock. If this LED is not flashing, then there is no need to continue any further as it is highly unlikely that the test will run. Go back to Step 1.</span></p>
+</li>
+<li>
+<p align="justify"><span style="font-family:Arial, serif;">FPGA LED1 illuminates to indicate that the Expansion Interface loopback test has passed. Note that this requires the samtec cable to be fitted</span><span style="font-family:Arial, serif;">.</span></p>
+</li>
+<li>
+<p align="justify"><span style="font-family:Arial, serif;">FPGA LED2 illuminates to indicate that all tests, with the exception of the Expansion Interface test, have passed. This includes tests on the SRAM, all 10GE interfaces, the CPLD and platform flash interface, power supplies and clocks. The PCIe and RS232 interfaces must be tested separately (see below).</span></p>
+</li>
+<li>
+<p align="justify"><span style="font-family:Arial, serif;">CPLD LEDs 0 and 2 should be illuminated to indicate that the PCI reset and flash device are functional. CPLD LED1 illuminates to indicate that the FPGA is successfully programmed. Finally, CPLD LED3 flashes when the clock to the CPLD is active and all power levels are correct.<br /><img src="productiontest_cpldfpgaleds.png" alt="" />&nbsp;</span></p>
+</li>
+</ol>
+<li><span style="font-family:Arial, serif;line-height:15px;">Start a serial terminal session on the PC using <em>PuTTY</em>, <em>minicom </em>or equivalent. Connect to the NetFPGA-10G board at 9600bps with 8 data bits, no parity bit, 1 stop bit and no flow control. Connecting to the board via the&nbsp;</span><span style="font-family:Arial, serif;line-height:15px;">UART provides more detailed test results than those shown on the CPLD and FPGA LEDs. It also allows the user to control the tests interactively.</span>&nbsp;</li>
+<li><span style="font-family:Arial, serif;line-height:15px;">Check your serial terminal window. You may need to press a key before you see the NetFPGA-10G Test prompt (highlighted in the screenshot below). Follow these steps:</span></li>
+<ol>
+<li><span style="font-family:Arial, serif;line-height:15px;">Press "i" to initialize the test. <span style="font-family:Arial, serif;">This resets all test structures inside the FPGA, along with peripheral devices and the 10G PHYs.</span></span></li>
+<li><span style="font-family:Arial, serif;line-height:15px;"><span style="font-family:Arial, serif;">&nbsp;</span>When the prompt returns, press "s" to start the test. After a few seconds, your serial terminal should look like this:<br /></span><span style="font-family:Arial, serif;"><span style="line-height:15px;"><img id="pbImage803020" src="productiontest_stdalonemoderesults.png" alt="" /><br /></span></span></li>
+</ol></ol>
+<p>&nbsp;</p>
+<p align="justify"><span style="font-family:Arial, serif;line-height:15px;">The screenshot above shows the results of tests on almost all of the major on-board systems, excluding the RLDRAM. Test results are read from registers in the FPGA design and compared to reference results to determine PASS ("OK") or FAIL. Tests on the 10GE and Expansion Interfaces can be expected to fail if you have not connected the optional cables to these ports. Failures on these tests do not affect any other system test results.</span></p>
+<p>&nbsp;</p>
+<p align="justify"><span style="font-family:Arial, serif;">Note that if the 10GE interface test fails (because of a missing cable, for example), this FAIL result will persist until the board is reset or re-programmed, even if the cable is later reconnected. Note also that Standalone Mode <strong>does not test the NetFPGA-10G board's PCIe interface</strong>.</span></p>
+<p>&nbsp;</p>
+<h1>More Information</h1>
+<p>&nbsp;</p>
+<p><span style="font-family:Arial, serif;line-height:15px;">For more details on the various interface tests please refer to the&nbsp;<a href="/w/page/32176235/NetFPGA-10G%20Production%20Test" search_id="undefined">NetFPGA-10G Production Test</a>&nbsp;project page. This page describes in detail how the Production Test exercises each of the major NetFPGA-10G system components. The page also lists some known shortcomings in the current version of the test design.</span></p>
+<p>&nbsp;</p>
+<p><span style="font-family:Arial, serif;"><span style="line-height:15px;">Before you start development on the NetFPGA-10G board, remember to run the separate <a href="/w/page/45807486/RLDRAM%20Test%20Manual">RLDRAM Test</a>.</span></span></p>
+<p>&nbsp;</p>
+<!-- pbraw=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 -->
