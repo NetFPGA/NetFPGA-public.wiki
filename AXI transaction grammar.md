@@ -2,63 +2,41 @@
 
 In BNF, the generic AXI grammar is as follows:
 
-**<AXI4_Stream>** ::= ( <AXI4_Stream_data> | <delay_spec> "\n" )+  
+    **<AXI4_Stream>** ::= ( <AXI4_Stream_data> | <delay_spec> "\n" )+  
 
+    **<AXI4_Lite> ** ::= ( <AXI4_Lite_data> | <delay_spec> "\n" )+  
 
-**<AXI4_Lite> ** ::= ( <AXI4_Lite_data> | <delay_spec> "\n" )+  
+    **<delay_spec> ** ::= "@" <integer> ; absolute time spec (nanoseconds)
+                        | "+" <integer> ; relative time spec (nanoseconds)
+                        | "*" <integer> ; relative time spec (cycle)    
 
+    **<AXI4_Stream_data>** ::= <hex_integer> "," ; TDATA value
+                               <hex_integer> "," ; TSTRB value
+                               <hex_integer> ; TUSER value  
+                               <terminal> ; TLAST value
 
-**<delay_spec> ** ::= "@" <integer> ; absolute time spec (nanoseconds)
+    **<AXI4_Lite_data>** ::= <write_trans> "," ; Write transaction data  
+                             <read_trans> ; Read transaction data  
+                             <terminal> ; Wait flag
 
-| "+" <integer> ; relative time spec (nanoseconds)
+    <write_trans> ::= "-, -, -"  ; No-op; XOR...  
+                    | ( <hex_integer> "," ; Write address (AWADDR)  
+                        <hex_integer> "," ; Write data (WDATA)  
+                        <hex_integer> )  ; Write enables (WSTRB)
 
-| "*" <integer> ; relative time spec (cycle)   
+    <read_trans> ::= "-" ; No-op; XOR...   
+                   | <hex_integer> ; Read address (ARADDR)  
 
+    <terminal> ::= ","  ; !eop (AXI4 Stream), !wait (AXI4 Lite)  
+                 | "." ; eop (AXI4 Stream), wait (AXI4 Lite)  
 
-**<AXI4_Stream_data>** ::= <hex_integer> "," ; TDATA value
+    <integer> ::= <digit>+
 
-<hex_integer> "," ; TSTRB value
+    <hex_integer> ::= <hex_digit>+  
 
-<hex_integer> ; TUSER value  
+    <digit> ::= "0" | "1" | "2" | "3" | "4" | "5" | "6" | "7" | "8" | "9"
 
-
-<terminal> ; TLAST value
-
-**<AXI4_Lite_data>** ::= <write_trans> "," ; Write transaction data  
-
-
-<read_trans> ; Read transaction data  
-
-
-<terminal> ; Wait flag
-
-<write_trans> ::= "-, -, -"  ; No-op; XOR...  
-| ( <hex_integer> "," ; Write address (AWADDR)  
-
-
-<hex_integer> "," ; Write data (WDATA)  
-
-
-<hex_integer> )  ; Write enables (WSTRB)
-
-<read_trans> ::= "-" ; No-op; XOR...  
-| <hex_integer> ; Read address (ARADDR)  
-
-
-<terminal> ::= ","  ; !eop (AXI4 Stream), !wait (AXI4 Lite)  
-
-
-| "." ; eop (AXI4 Stream), wait (AXI4 Lite)  
-
-
-<integer> ::= <digit>+
-
-<hex_integer> ::= <hex_digit>+  
-
-
-<digit> ::= "0" | "1" | "2" | "3" | "4" | "5" | "6" | "7" | "8" | "9"
-
-<hex_digit> ::= <digit> | "a" | "b" | "c" | "d" | "e" | "f"
+    <hex_digit> ::= <digit> | "a" | "b" | "c" | "d" | "e" | "f"
 
 ## General notes:
 
