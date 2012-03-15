@@ -6,29 +6,29 @@ In BNF, the generic AXI grammar is as follows:
 
     **<AXI4_Lite> ** ::= ( <AXI4_Lite_data> | <delay_spec> "\n" )+  
 
-    **<delay_spec> ** ::= "@" <integer> ; absolute time spec (nanoseconds)
-                        | "+" <integer> ; relative time spec (nanoseconds)
-                        | "*" <integer> ; relative time spec (cycle)    
+    **<delay_spec> ** ::= "@" <integer>                 ; absolute time spec (nanoseconds)
+                        | "+" <integer>                 ; relative time spec (nanoseconds)
+                        | "*" <integer>                 ; relative time spec (cycle)    
 
-    **<AXI4_Stream_data>** ::= <hex_integer> "," ; TDATA value
-                               <hex_integer> "," ; TSTRB value
-                               <hex_integer> ; TUSER value  
-                               <terminal> ; TLAST value
+    **<AXI4_Stream_data>**   ::= <hex_integer> ","      ; TDATA value
+                                 <hex_integer> ","      ; TSTRB value
+                                 <hex_integer>          ; TUSER value  
+                                 <terminal>             ; TLAST value
 
-    **<AXI4_Lite_data>** ::= <write_trans> "," ; Write transaction data  
-                             <read_trans> ; Read transaction data  
-                             <terminal> ; Wait flag
+    **<AXI4_Lite_data>**     ::= <write_trans> ","      ; Write transaction data  
+                                 <read_trans>           ; Read transaction data  
+                                 <terminal>             ; Wait flag
 
-    <write_trans> ::= "-, -, -"  ; No-op; XOR...  
-                    | ( <hex_integer> "," ; Write address (AWADDR)  
-                        <hex_integer> "," ; Write data (WDATA)  
-                        <hex_integer> )  ; Write enables (WSTRB)
+    <write_trans>            ::= "-, -, -"              ; No-op; XOR...  
+                               | ( <hex_integer> ","    ; Write address (AWADDR)  
+                                   <hex_integer> ","    ; Write data (WDATA)  
+                                   <hex_integer> )      ; Write enables (WSTRB)
 
-    <read_trans> ::= "-" ; No-op; XOR...   
-                   | <hex_integer> ; Read address (ARADDR)  
+    <read_trans>             ::= "-"                    ; No-op; XOR...   
+                               | <hex_integer>          ; Read address (ARADDR)  
 
-    <terminal> ::= ","  ; !eop (AXI4 Stream), !wait (AXI4 Lite)  
-                 | "." ; eop (AXI4 Stream), wait (AXI4 Lite)  
+    <terminal>               ::= ","                    ; !eop (AXI4 Stream), !wait (AXI4 Lite)  
+                               | "."                    ; eop (AXI4 Stream), wait (AXI4 Lite)  
 
     <integer> ::= <digit>+
 
@@ -56,14 +56,14 @@ In BNF, the generic AXI grammar is as follows:
   * Data are typically little-endian (as described in the 10GMac datasheet, [ds201](http://www.xilinx.com/support/documentation/ip_documentation/ten_gig_eth_mac_ds201.pdf)).
   * Example packet:
 
-2211ccbbaa998877, ff, 0000000000000000000000000000003c,  
-0045000866554433, ff, 00000000000000000000000000000000,  
-0640000001002e00, ff, 00000000000000000000000000000000,  
-a8c00101a8c075f7, ff, 00000000000000000000000000000000,  
-0000500014000201, ff, 00000000000000000000000000000000,  
-0250000000000000, ff, 00000000000000000000000000000000,  
-00000000250c0020, ff, 00000000000000000000000000000000,  
-0000000000000000, 0f, 00000000000000000000000000000000.
+    2211ccbbaa998877, ff, 0000000000000000000000000000003c,  
+    0045000866554433, ff, 00000000000000000000000000000000,  
+    0640000001002e00, ff, 00000000000000000000000000000000,  
+    a8c00101a8c075f7, ff, 00000000000000000000000000000000,  
+    0000500014000201, ff, 00000000000000000000000000000000,  
+    0250000000000000, ff, 00000000000000000000000000000000,  
+    00000000250c0020, ff, 00000000000000000000000000000000,  
+    0000000000000000, 0f, 00000000000000000000000000000000.
 
 ## AXI4-Lite specific notes:
 
@@ -72,7 +72,5 @@ a8c00101a8c075f7, ff, 00000000000000000000000000000000,
   * When the terminal character specifies a wait, the transactor module will wait until it sees the write acknowledgement and/or data read returned by the AXI interconnect for _this_ transaction, as indicated by the address fields of _this_ transaction. This means that if you write to addresses **A**, B, C, D, **A**, with a wait only on the **fifth **write operation, the transactor will probably proceed onto the next line of transaction data when the write acknowledgement arrives for the **first** transaction (because it has the same address as the fifth) — _i.e._, not wait at all.
   * Example transactions:
 
-80000000, deadc0de, f, - . # write to 0xdeadc0de to 0x80000000  
-
-
--, -,  -, 80000000. # read from same address, after write completes.
+    80000000, deadc0de, f, - . # write to 0xdeadc0de to 0x80000000  
+    -, -,  -, 80000000. # read from same address, after write completes.
