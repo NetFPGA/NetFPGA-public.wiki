@@ -4,10 +4,10 @@ Aside from the hardware modules and embedded software in the IP library that a r
 
 The following is a list of links to the documentation for each of the reference projects in the code base, along with the Production Test and RLDRAM Test:
 
-  * [](NetFPGA-10G+10G+Ethernet+Interface+Loopback+Test)[NetFPGA-10G Production Test](NetFPGA-10G+Production+Test)
+  * [](NetFPGA-10G+10G+Ethernet+Interface+Loopback+Test)[NetFPGA-10G Production Test](NetFPGA-10G-Production-Test)
   * [NetFPGA-10G RLDRAM Test](NetFPGA-10G%20RLDRAM%20Test)
-  * [NetFPGA-10G 10G Ethernet Interface Loopback Test](NetFPGA-10G+10G+Ethernet+Interface+Loopback+Test)
-  * [NetFPGA-10G 1G Ethernet Interface Loopback Test](NetFPGA-10G+1G+Ethernet+Interface+Loopback+Test)
-  * [NetFPGA-10G Reference NIC](NetFPGA-10G+Reference+NIC)
-  * [NetFPGA-10G Reference NIC 1G ](NetFPGA-10G+Reference+NIC+1G)
+  * [NetFPGA-10G 10G Ethernet Interface Loopback Test](NetFPGA-10G-10G-Ethernet-Interface-Loopback-Test)
+  * [NetFPGA-10G 1G Ethernet Interface Loopback Test](NetFPGA-10G-1G-Ethernet-Interface-Loopback-Test)
+  * [NetFPGA-10G Reference NIC](NetFPGA-10G-Reference-NIC)
+  * [NetFPGA-10G Reference NIC 1G ](NetFPGA-10G-Reference-NIC-1G)
   * [NetFPGA-10G Flash Configuration](NetFPGA-10G%20Flash%20Configuration)
