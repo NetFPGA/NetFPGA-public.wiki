@@ -72,5 +72,5 @@ In BNF, the generic AXI grammar is as follows:
   * When the terminal character specifies a wait, the transactor module will wait until it sees the write acknowledgement and/or data read returned by the AXI interconnect for _this_ transaction, as indicated by the address fields of _this_ transaction. This means that if you write to addresses **A**, B, C, D, **A**, with a wait only on the **fifth **write operation, the transactor will probably proceed onto the next line of transaction data when the write acknowledgement arrives for the **first** transaction (because it has the same address as the fifth) — _i.e._, not wait at all.
   * Example transactions:
 
-    80000000, deadc0de, f, - . # write to 0xdeadc0de to 0x80000000  
-    -, -,  -, 80000000. # read from same address, after write completes.
+    80000000, deadc0de, f, -       . # write to 0xdeadc0de to 0x80000000  
+    -,        -,        -, 80000000. # read from same address, after write completes.
