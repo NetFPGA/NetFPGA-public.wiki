@@ -76,6 +76,6 @@ For information on individual IP cores in the library, please see the [IP Librar
 
 For information on the interface standards for NetFPGA-10G IP, please see the [Standard IP Interfaces](Standard-IP-Interfaces) section.
 
-For detailed information on the NetFPGA-10G board, please see the [NetFPGA-10G Board](NetFPGA-10G+Board) section.
+For detailed information on the NetFPGA-10G board, please see the [NetFPGA-10G Board](NetFPGA-10G-Board) section.
 
-And for all other information on the platform, please browse the [NetFPGA-10G Platform Documentation](NetFPGA-10G+Platform+Documentation).
+And for all other information on the platform, please browse the [NetFPGA-10G Platform Documentation](NetFPGA-10G-Platform-Documentation).
