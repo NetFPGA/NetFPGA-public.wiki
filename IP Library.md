@@ -15,4 +15,4 @@ IP cores with a "nf10_" prefix were developed by the NetFPGA team, while those w
 Here is some information that may be useful for IP development
 
   * [How to Create a Custom AXI IP](How-to-Create-a-Custom-AXI-IP)
-  * [Port an AXI IP to Virtex-5 device](Port+an+AXI+IP+to+Virtex-5+device)
+  * [Port an AXI IP to Virtex-5 device](Port-an-AXI-IP-to-Virtex-5-device)
