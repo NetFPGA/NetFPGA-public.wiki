@@ -10,6 +10,6 @@ Revision - This number is for bug fixes. It is reset to zero when either the maj
 
 In the git repository, each release of the code base is tagged with its version number as:
 
-release_<major>.<minor>.<revision>
+release_\<major\>.\<minor\>.\<revision\>
 
 This allows you to easily visit each of the releases after cloning the code base.
