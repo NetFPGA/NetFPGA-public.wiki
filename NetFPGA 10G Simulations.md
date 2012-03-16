@@ -41,8 +41,7 @@ See [Standard IP Interfaces](Standard%20IP%20Interfaces#DataPathInterface) for t
 
 An appropriate sequence of packets should each be written out to a suitably named text file using the function axitools.axis_dump():
 
-def axis_dump( packets, f, bus_width, period, tuser_width = 128 ):  
-
+    def axis_dump( packets, f, bus_width, period, tuser_width = 128 ):  
 
 where packets is a list of scapy packets, f is an open, writable file handle, bus_width is the width (in bits) of the design's internal data path (32 and 256 for 1G and 10G interfaces respectively), and period is the period (in seconds) of the datapath clock. The clock period is used to determine how long each packet takes to clock through, and thereby what the inter-frame gap should be. tuser_width should be omitted (left at its default of 128 bits), unless your design uses a different width for TUSER.
 
@@ -56,10 +55,10 @@ For the sake of performance — rather than simulate the complete design, includ
 
 In principle, nf10_sim_autosubst.py may be run without command-line arguments, but most projects will require additional information that can't be inferred automatically:
 
-  * Where a clock or reset for a given pcore is ambiguous (or can't be inferred by name), the correct net can be forced using the --clock (-c) or --reset (-r) flags. Overrides may be specified by pcore (all instances), or specific instances by instance name.
-  * The --xlate flag can be used to rename whole nets (_i.e._ everywhere in the MHS file), which may be useful where a pcore sources a clock, which would otherwise be sourceless after it is replaced.
-  * When an output filename is not specified, nf10_sim_autosubst.py will rewrite the input MHS file in-place. The --undo flag will revert the changes back to the synthesizable design.
-  * By default, the pcores replaced are nf10_{10g,1g}_interface and nf10_oped. You can specify additional target pcores for replacement on the command line, optionally suppressing the default targets with the --no-default-targets flag.
+* Where a clock or reset for a given pcore is ambiguous (or can't be inferred by name), the correct net can be forced using the --clock (-c) or --reset (-r) flags. Overrides may be specified by pcore (all instances), or specific instances by instance name.
+* The --xlate flag can be used to rename whole nets (_i.e._ everywhere in the MHS file), which may be useful where a pcore sources a clock, which would otherwise be sourceless after it is replaced.
+* When an output filename is not specified, nf10_sim_autosubst.py will rewrite the input MHS file in-place. The --undo flag will revert the changes back to the synthesizable design.
+* By default, the pcores replaced are nf10_{10g,1g}_interface and nf10_oped. You can specify additional target pcores for replacement on the command line, optionally suppressing the default targets with the --no-default-targets flag.
 
 TDATA width is automatically inferred (and set on simulation pcore instances) by looking at the pcore instances on both ends of each AXI Stream link for the parameters C_[MS]_AXIS_DATA_WIDTH (as appropriate). If none are found, then no width parameter is specified for the simulation pcore. All the standard pcores supplied in the base package share a default of 256 bits. As long as your pcores also use the same default width, or at least always explicitly specify TDATA width, there should be no mismatches.
 
@@ -71,8 +70,8 @@ NB: The python module mhstools, upon which nf10_sim_autosubst.py depends for par
 
 The convention established by the Reference NIC project includes two simulation targets:
 
-  * make sim will run a non-interactive simulation, controlled by hw/nf10/noninteractive_sim.tcl, with results checked automatically by nf10_sim_reconcile_axi_logs.py.
-  * make simgui will start an interactive session under the control and inspection of the user. nf10_sim_reconcile_axi_logs.py is still run, but not until after the GUI closes. The user may, of course, manually run this script before then.
+* make sim will run a non-interactive simulation, controlled by hw/nf10/noninteractive_sim.tcl, with results checked automatically by nf10_sim_reconcile_axi_logs.py.
+* make simgui will start an interactive session under the control and inspection of the user. nf10_sim_reconcile_axi_logs.py is still run, but not until after the GUI closes. The user may, of course, manually run this script before then.
 
 ### Automatic reconciliation of simulation results: nf10_sim_reconcile_axi_logs.py
 
@@ -89,41 +88,40 @@ The pcore nf10_axi_sim_transactor is provided for performing simple register rea
 
 Its input file, written in the same [AXI grammar](AXI%20transaction%20grammar) used for AXI4 Stream simulations, must be written manually. A brief summary of its features:
 
-  * Blank lines are ignored, and comments may be included (demarcated by #)
-  * Each line represents a single AXI4 Lite transaction. The exact number of cycles required depends on the configuration of the AXI interconnect and how quickly AXI4 Lite slaves respond to requests.
-  * Since it is technically possible to commit a read and a write operation in the same cycle, the grammar reflects this. Whether this is actually possible or not depends on how the AXI Interconnect component is configured. The more usual case is that one or the other (read or write) will be a NO-OP (represented by dashes [-]).
-  * The transactor can be asked to wait until an operation completes (indicated by a period [.], the usual case), or it may be allowed to proceed to the next transaction straight away (indicated by a comma [,]).
+* Blank lines are ignored, and comments may be included (demarcated by #)
+* Each line represents a single AXI4 Lite transaction. The exact number of cycles required depends on the configuration of the AXI interconnect and how quickly AXI4 Lite slaves respond to requests.
+* Since it is technically possible to commit a read and a write operation in the same cycle, the grammar reflects this. Whether this is actually possible or not depends on how the AXI Interconnect component is configured. The more usual case is that one or the other (read or write) will be a NO-OP (represented by dashes [-]).
+* The transactor can be asked to wait until an operation completes (indicated by a period [.], the usual case), or it may be allowed to proceed to the next transaction straight away (indicated by a comma [,]).
 
 Be sure to read the [AXI transaction grammar specification](AXI%20transaction%20grammar) for the complete details and limitations.
 
-#  
-# Example AXI4-Lite stimuli  
-#  
+    #  
+    # Example AXI4-Lite stimuli  
+    #  
   
-# Four DWORD writes to MDIO (MAC) interface. Each waits for completion.  
-77600000, deadc0de, f, -.  
-77600004, acce55ed, f, -.  
-77600008, add1c7ed, f, -.  
-7760000c, cafebabe, f, -.
+    # Four DWORD writes to MDIO (MAC) interface. Each waits for completion.  
+    77600000, deadc0de, f, -.  
+    77600004, acce55ed, f, -.  
+    77600008, add1c7ed, f, -.  
+    7760000c, cafebabe, f, -.
 
-# Four DWORD quick reads from the MDIO interface (without waits.)  
--, -, -, 77600000,  
--, -, -, 77600004,  
--, -, -, 77600008,  
--, -, -, 7760000c. # Never wrap addresses until after WAIT flag!
+    # Four DWORD quick reads from the MDIO interface (without waits.)  
+    -, -, -, 77600000,  
+    -, -, -, 77600004,  
+    -, -, -, 77600008,  
+    -, -, -, 7760000c. # Never wrap addresses until after WAIT flag!
 
 ### Transaction results
 
 A log file is written by the transactor, which may be inspected visually, or parsed and checked by a script.
 
-7A000000 <- DEADC0DE (OKAY) # 1325 ns  
-7A000004 <- ACCE55ED (OKAY) # 1385 ns  
-7A000008 <- ADD1C7ED (OKAY) # 1445 ns  
-7A00000C <- CAFEBABE (OKAY) # 1505 ns  
-7A000000 -> 00000000 (OKAY) # 1575 ns  
-7A000004 -> 00000000 (OKAY) # 1635 ns  
-7A000008 -> 00000000 (OKAY) # 1695 ns  
-7A00000C -> 00000000 (OKAY) # 1755 ns  
-
+    7A000000 <- DEADC0DE (OKAY) # 1325 ns  
+    7A000004 <- ACCE55ED (OKAY) # 1385 ns  
+    7A000008 <- ADD1C7ED (OKAY) # 1445 ns  
+    7A00000C <- CAFEBABE (OKAY) # 1505 ns  
+    7A000000 -> 00000000 (OKAY) # 1575 ns  
+    7A000004 -> 00000000 (OKAY) # 1635 ns  
+    7A000008 -> 00000000 (OKAY) # 1695 ns  
+    7A00000C -> 00000000 (OKAY) # 1755 ns  
 
 The fields are: _address_, _direction_ (<- and -> for write and read respectively), _data_, (_result_), and the moment in simulation time when the read or write result is returned is noted as a comment.
