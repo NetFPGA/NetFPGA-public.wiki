@@ -29,21 +29,10 @@ Packets may be read from a pcap trace using scapy's scapy.utils.rdpcap() functio
 
 Each packet has several attributes which may be used to control how and when the packet is processed. All are optional.
 
-.time
-Time (in seconds) at which packet should be injected  
-
-
-.tuser
-If present, sets the 128-bit TUSER field. Should be a list of 128-bit integers, one for each cycle of the packet. Padded with zeros if shorter.  
-
-
-.tuser_sport
-If present, overrides the source port field in .tuser. Integer.  
-
-
-.tuser_dport
-If present, overrides the destination port field in .tuser. Integer.  
-
+||.time|Time (in seconds) at which packet should be injected|
+||.tuser|If present, sets the 128-bit TUSER field. Should be a list of 128-bit integers, one for each cycle of the packet. Padded with zeros if shorter.| 
+||.tuser_sport|If present, overrides the source port field in .tuser. Integer.|
+||.tuser_dport|If present, overrides the destination port field in .tuser. Integer.|
 
 See [Standard IP Interfaces](Standard%20IP%20Interfaces#DataPathInterface) for the definition of .tuser, in particular the encodings of the source and destination ports. NB: for most designs, setting .tuser_dport is unlikely to have any effect.
 
