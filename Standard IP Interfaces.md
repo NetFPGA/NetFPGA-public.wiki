@@ -35,149 +35,49 @@ We use an AXI4 lite protocol which is a simple read/write interface, single beat
 
 **AXI lite interface signals:**
 
-**Channel**
-**Signal **
-**Status **
-**Description **
-
-write address
-AWADDR
-required
-write address - see AXI spec.
-
-AWVALID
-required
-write address valid - see AXI spec.
-
-AWREADY
-required  
-
-write address flow control - see AXI spec
-
-write data
-WDATA
-required
-write data - see AXI spec
-
-WSTRB
-required
-write data byte strobe - see AXI spec
-
-WVALID
-required
-write data valid - see AXI spec
-
-WREADY
-required
-write data flow control - see AXI spec
-
-write response
-BRESP
-required
-write response - see AXI spec
-
-BVALID
-required
-write response valid - see AXI spec
-
-BREADY
-required
-write response flow control - see AXI spec
-
-read address
-ARADDR
-required
-read address - see AXI spec
-
-ARVALID
-required
-read address valid - see AXI spec
-
-ARREADY
-required
-read address flow control - see AXI spec
-
-read data
-RDATA
-required
-read data - see AXI spec
-
-RRESP
-required
-read response - see AXI spec
-
-RVALID
-required
-read data valid - see AXI spec
-
-RREADY
-required
-read data flow control - see AXI spec
-
-clock/reset
-ACLK
-required
-clock - see AXI spec., can be shared between multiple interfaces on the same components
-
-ARESETN
-required
-low active reset - see AXI spec, can be shared between multiple interfaces on the same components
+|**Channel**|**Signal**|**Status**|**Description**|
+|:----------|:----------|:----------|:---------------|
+|write address|AWADDR|required|write address - see AXI spec.|
+||AWVALID|required|write address valid - see AXI spec.|
+||AWREADY|required|write address flow control - see AXI spec|
+|||||
+|write data|WDATA|required|write data - see AXI spec|
+||WSTRB|required|write data byte strobe - see AXI spec|
+||WVALID|required|write data valid - see AXI spec|
+||WREADY|required|write data flow control - see AXI spec|
+|||||
+|write response|BRESP|required|write response - see AXI spec|
+||BVALID|required|write response valid - see AXI spec|
+||BREADY|required|write response flow control - see AXI spec|
+|||||
+|read address|ARADDR|required|read address - see AXI spec|
+||ARVALID|required|read address valid - see AXI spec|
+||ARREADY|required|read address flow control - see AXI spec|
+|||||
+|read data|RDATA|required|read data - see AXI spec|
+||RRESP|required|read response - see AXI spec|
+||RVALID|required|read data valid - see AXI spec|
+||RREADY|required|read data flow control - see AXI spec|
+|||||
+|clock/reset|ACLK|required|clock - see AXI spec., can be shared between multiple interfaces on the same components|
+||ARESETN|required|low active reset - see AXI spec, can be shared between multiple interfaces on the same components|
 
 The interface can be parameterized in the following way:
 
-**Parameter name **
-**Description **
-**Default**
-**Type**
-
-C_BASEADDR
-AXI Base Address  
-
--  
-
-integer
-
-C_HIGHADDR  
-
-AXI High Address  
-
--  
-
-integer  
-
-
-C_AXI_ADDR_WIDTH   
-
-AXI address bus width  
-
-32  
-
-integer  
-
-
-C_AXI_DATA_WIDTH
-AXI data bus width
-32
-integer  
-
-
-C_AXI_PROTOCOL
-AXI flavour
-AXI4LITE
-string
+|**Parameter name**|**Description**|**Default**|**Type**|
+|:-----------------|:--------------|:----------|:-------|
+|C_BASEADDR|AXI Base Address|-|integer|
+|C_HIGHADDR|AXI High Address|-|integer|
+|C_AXI_ADDR_WIDTH|AXI address bus width|32|integer|
+|C_AXI_DATA_WIDTH|AXI data bus width|32|integer|
+|C_AXI_PROTOCOL|AXI flavour|AXI4LITE|string|
 
 The following table summarizes the naming conventions: (<signal name> refers to the names in the table above)
 
-**AXI Type **
-**Direction **
-**Signal name **
-
-AXI Lite
-Master
-M_AXI_<signal name>
-
-Slave
-S_AXI_<signal name>
+|**AXI Type**|**Direction**|**Signal name**|
+|:-----------|:------------|:--------------|
+|AXI Lite|Master|M\_AXI\_\<signal name\>|
+||Slave|S\_AXI\_\<signal name\>|
 
 ## **Data Path Interface**
 
@@ -187,75 +87,33 @@ The following is a specification for the data path interface: first we show a co
 
 **Required Signals:**
 
-**Signal **
-**Status **
-**Description **
+|**Signal**|**Status**|**Description**|
+|:---------|:---------|:--------------|
+|ACLK|required|clock - see AXI spec., can be shared between multiple interfaces on the same components|
+|ARESETN|required|active low reset - see AXI spec., can be shared between multiple interfaces on the same components|
 
-ACLK
-required
-clock - see AXI spec., can be shared between multiple interfaces on the same components
-
-ARESETN
-required
-active low reset - see AXI spec., can be shared between multiple interfaces on the same components
-
-**Signal**
-Bit Width
-**Description **
-
-TVALID
-1
-master to slave flow control signal - see AXI spec.
-
-TDATA
-C_DAT_DATA_WIDTH
-data signal - see AXI spec.
-
-TREADY
-1
-slave to master flow control signal - see AXI spec.
-
-TSTRB
-C_DAT_DATA_WIDTH/8
-byte enable signal - see AXI spec.
-
-TLAST
-1
-
-indicates end of packet - see AXI spec.
-
-TUSER
-fixed to 128
-carries meta data in the first data beat of the packet
+|**Signal**|**Bit Width**|**Description**|
+|:---------|:------------|:--------------|
+|TVALID|1|master to slave flow control signal - see AXI spec.|
+|TDATA|C_DAT_DATA_WIDTH|data signal - see AXI spec.|
+|TREADY|1|slave to master flow control signal - see AXI spec.|
+|TSTRB|C_DAT_DATA_WIDTH/8|byte enable signal - see AXI spec.|
+|TLAST|1|indicates end of packet - see AXI spec.|
+|TUSER|fixed to 128|carries meta data in the first data beat of the packet|
 
 **Parameters:**
 
-**Parameter name **
-**Description **
-**Details**
-**Type**
-**Default(s)**
-
-C_[MS]_AXIS_DATA_WIDTH  
-
-bit width of TDATA (see AXI spec)
-must be a multiple of 8
-integer  
-
-8,32,64,256
-
-C_[MS]_AXIS_TUSER_WIDTH
-bit width of TUSER (see AXI spec)
-fixed width
-integer
-128
+|**Parameter name**|**Description**|**Details**|**Type**|**Default(s)**|
+|:-----------------|:--------------|:----------|:-------|:-------------|
+|C\_[MS]\_AXIS\_DATA\_WIDTH|bit width of TDATA (see AXI spec)|must be a multiple of 8|integer|8,32,64,256|
+|C\_[MS]\_AXIS\_TUSER\_WIDTH|bit width of TUSER (see AXI spec)|fixed width|integer|128|
 
 Notes:
 
-    * TSTRB is an "aligned strobe" (see Xilinx AXI spec.). Translation: Within a packet transfer, invalid bytes (indicated by TSTRB LOW) may ONLY be sent contiguously together at the tail end of a packet.
-    * Byte order is defined in ARM AXI Stream Spec, _i.e._ the first byte appears in TDATA[7:0], and TSTRB[0] is always a '1'. **Note**: This is **opposite to** what is adopted in NetFPGA-1G.
-    * C_[MS]_AXIS_DATA_WIDTH is 8 for 1Gbps transport, 32 for 4Gbps transport, 64 for 10Gbps transport, 256 and 40Gbps transport.
-    * There should be a C_M_AXIS_DATA_WIDTH parameter if an AXI4 Slave master interface is present, and a separate C_S_AXIS_DATA_WIDTH for any AXI4 Slave interface — even if both constants have the same value (as would usually be the case).
+* TSTRB is an "aligned strobe" (see Xilinx AXI spec.). Translation: Within a packet transfer, invalid bytes (indicated by TSTRB LOW) may ONLY be sent contiguously together at the tail end of a packet.
+* Byte order is defined in ARM AXI Stream Spec, _i.e._ the first byte appears in TDATA[7:0], and TSTRB[0] is always a '1'. **Note**: This is **opposite to** what is adopted in NetFPGA-1G.
+* C_[MS]_AXIS_DATA_WIDTH is 8 for 1Gbps transport, 32 for 4Gbps transport, 64 for 10Gbps transport, 256 and 40Gbps transport.
+* There should be a C_M_AXIS_DATA_WIDTH parameter if an AXI4 Slave master interface is present, and a separate C_S_AXIS_DATA_WIDTH for any AXI4 Slave interface — even if both constants have the same value (as would usually be the case).
 
 Transport of meta-data through TUSER:
 
@@ -265,36 +123,27 @@ We differentiate between predefined meta data fields of which there a 3, and use
 
 The TUSER field is allocated in the following way:
 
-TUSER[15:0]:  length of the packet in bytes
-
-TUSER[23:16]:  source port: identifies the port at which the packet was received. Note that each port is one-hot, _i.e._ encoded as an individual bit (and a maximum of 8ports is supported.)
-
-TUSER[31:24]:  destination port: identifies the port from which the packet is to be transmitted. Note one-hot encoding, and that multicast is possible as each port is associated with each bit. (A maximum of 8 ports is supported.)
-
-TUSER[47:32]:  user definable meta data slot 0
-
-TUSER[63:32]:  user definable meta data slot 1
-
-TUSER[79:64]:  user definable meta data slot 2
-
-TUSER[95:80]:  user definable meta data slot 3
-
-TUSER[111:96]:  user definable meta data slot 4
-
-TUSER[127:112]: user definable meta data slot 5
+    TUSER[15:0]:    length of the packet in bytes
+    TUSER[23:16]:   source port: identifies the port at which the packet was received. Note that each port is one-hot, _i.e._ encoded as an individual bit (and a maximum of 8ports is supported.)
+    TUSER[31:24]:   destination port: identifies the port from which the packet is to be transmitted. Note one-hot encoding, and that multicast is possible as each port is associated with each bit. (A maximum of 8 ports is supported.)
+    TUSER[47:32]:   user definable meta data slot 0
+    TUSER[63:32]:   user definable meta data slot 1
+    TUSER[79:64]:   user definable meta data slot 2
+    TUSER[95:80]:   user definable meta data slot 3
+    TUSER[111:96]:  user definable meta data slot 4
+    TUSER[127:112]: user definable meta data slot 5
 
 Notes:
 
-    * _source port_ and _destination port_ are one-hot encoded, _i.e._ each bit of the field represents a different port.
-    * even-numbered bits represent physical Ethernet (MAC) ports, and odd-numbered bits represent PCI queues (_i.e._ host interfaces).
+* _source port_ and _destination port_ are one-hot encoded, _i.e._ each bit of the field represents a different port.
+* even-numbered bits represent physical Ethernet (MAC) ports, and odd-numbered bits represent PCI queues (_i.e._ host interfaces).
 
 The "user definable meta data slot" is a 16bit wide field and there can be a maximum of 6 as shown above in the TUSER bit definition.
 
 Each 16bit slot consists of a 4bit type and a 12bit value field. The type field specifies what type of meta data is stored in the value field.
 
-User defined meta data slot [15:12]:  type
-
-User defined meta data slot [11:0]:  value
+    User defined meta data slot [15:12]:  type
+    User defined meta data slot [11:0]:  value
 
 The user can define his own meta data by allocating a specific type for it (the allocation will be administrated over this wiki).
 
@@ -306,26 +155,26 @@ The support of an ERROR or ABORT signal is currently deferred to a later stage.
 
 ##  **Signal Naming for Stream Interfaces:**
 
-The Xilinx AXI Streaming Protocol Specification v 1.9 suggests the following naming conventions for AXI Stream ports on IP:** **
+The Xilinx AXI Streaming Protocol Specification v 1.9 suggests the following naming conventions for AXI Stream ports on IP:
 
-<BusInterfaceName>_<PortName>
+\<BusInterfaceName\>\_\<PortName\>
 
 Where:
 
-<BusInterfaceName> ::= <Role>_<ClassName>[_<BusName>]
+\<BusInterfaceName\> ::= \<Role\>\_\<ClassName\>[\_\<BusName\>]
 
-<PortName> ::= [<ChannelName>]<SignalName>[_n]
+\<PortName\> ::= [\<ChannelName\>]\<SignalName\>[\_n]
 
 Without confusion, ChannelName can be omitted in DAT channel.
 
 Where for NetFPGA-10G:
 
-    * <Role> ::= "M" | "S" ;
-    * <ClassName> ::= "AXIS" ;
-    * <BusName> ::= <any-valid-name> ;
-    * <ChannelName> ::=<any-valid-name>;
-    * <SignalName> ::= "TVALID" | "TDATA" | "TSTRB" | "TREADY" | "TLAST" ;
-    * <any-valid-name> ::= <alpha> , <zero-or-more-alpha-numeric> ;
+* \<Role\> ::= "M" | "S" ;
+* \<ClassName\> ::= "AXIS" ;
+* \<BusName\> ::= \<any-valid-name\> ;
+* \<ChannelName\> ::= \<any-valid-name\>;
+* \<SignalName\> ::= "TVALID" | "TDATA" | "TSTRB" | "TREADY" | "TLAST" ;
+* \<any-valid-name\> ::= \<alpha\> , \<zero-or-more-alpha-numeric\> ;
 
 Bus Interface Name Examples:
 
