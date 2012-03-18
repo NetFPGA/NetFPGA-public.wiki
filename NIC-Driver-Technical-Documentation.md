@@ -45,7 +45,7 @@ On step 4, this doorbell is a particular register in the memory mapped "BAR0" re
 The hardware does all the great work for us of putting packets automagically into the receive DMA buffer, including all the metadata. The driver knows precisely how to do this because during initialization in the "probe()" function, we setup registers in the driver that tell the driver the exact address of the receive DMA buffer in host memory. Presently, however, because there is no interrupt mechanism, polling is performed to discover that packets have been put into this receive buffer. To read up on what happens with the polling, please see the section on "Driver and Networking Stack".
 
 # Buffers
-This section covers information on the DMA buffers. Primarily allocation, and structure.
+This section covers information on the DMA buffers. Primarily allocation, structure, and management.
 
 ## Allocation
 Allocation of buffers occurs in the function "probe()", by calling the kernel buffer allocation function "dma_alloc_coherent()", starting with the largest desired amount of space. If buffer allocation fails because the space requested is too large, it will ask for smaller and smaller space until it succeeds. The largest possible space with which this function succeeds is what it used as the DMA space in host memory to store packets. This process is done separately for RX and for TX. Later on in the "probe()" function, the address of these buffers are reported to the DMA core in the NetFPGA's FPGA, so that it knows where to send packets to and receive packets from.
@@ -61,5 +61,31 @@ Where DMA_BUF_SIZE is, at the time of writing, 2KB, OCDP_METADATA_SIZE is sizeof
 
 To simplify access to the different sections of the RX and TX DMA regions, we use the data structures tx_dma_stream and rx_dma_stream, described more in the section on data structures.
 
+## Management
+The DMA regions are managed as any other ringer-like buffers are managed. That is, packets are written into the DMA region next to each other one at a time and wrap around in a ring when you hit the end. The flags section helps us to keep track of when the ring is full. That is to say, if we want to say for example write another packet into the ring but the next buffer in the ring has its flag set to full, then we know we need to wait. Check out this (simplified) section of code (taken from nf10_ndo_start_xmit) that handles receiving a packet from the kernel and putting it into the TX DMA region (or stream as we sometimes refer to it):
+
+    /* Check if the buffer is full. */
+    if(tx_dma_stream.flags[tx_dma_stream.buf_index] == 0) {
+        return NETDEV_TX_OK;
+    }
+
+    /* Copy message into buffer. */
+    memcpy((void*)&tx_dma_stream.buffers[tx_dma_stream.buf_index * DMA_BUF_SIZE], data, len);
+
+    /* Fill out metadata. */
+    /* Length. */
+    tx_dma_stream.metadata[tx_dma_stream.buf_index].length = len;
+    /* OpCode. */
+    tx_dma_stream.metadata[tx_dma_stream.buf_index].opCode = opcode;
+
+    /* Set the buffer flag to full. */
+    tx_dma_stream.flags[tx_dma_stream.buf_index] = 0;
+
+    /* Tell hardware we filled a buffer. */
+    *tx_dma_stream.doorbell = 1;
+
+    /* Update the buffer index. */
+    if(++tx_dma_stream.buf_index == dma_cpu_bufs)
+        tx_dma_stream.buf_index = 0;
 
 
