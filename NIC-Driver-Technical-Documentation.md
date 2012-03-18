@@ -91,6 +91,7 @@ The DMA regions are managed as any other ringer-like buffers are managed. That i
 Here's some simplified code taken from the nf10_napi_struct_poll function for receiving packets out of the DMA RX region:
 
     while(rx_dma_stream.flags[buf_index] == 1) {
+        skb = dev_alloc_skb(rx_dma_stream.metadata[buf_index].length);
 
         memcpy( skb_put(skb, rx_dma_stream.metadata[buf_index].length),
                 (void*)&rx_dma_stream.buffers[buf_index * DMA_BUF_SIZE],
@@ -110,3 +111,4 @@ Here's some simplified code taken from the nf10_napi_struct_poll function for re
 
         buf_index = rx_dma_stream.buf_index;
     }
+
