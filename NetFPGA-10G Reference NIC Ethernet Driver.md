@@ -5,3 +5,4 @@ The NetFPGA-10G Reference NIC driver will work with both reference_nic and refer
   * [Quick Start](NIC%20Driver%20Quick%20Start)
   * [Register Library](NIC%20Driver%20Register%20Library)
   * [Driver Controller](NIC%20Driver%20Controller)
+  * [Technical Documentation][NIC%20Driver%20Technical%20Documentation]
