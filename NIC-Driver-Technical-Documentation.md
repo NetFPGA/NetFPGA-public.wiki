@@ -43,3 +43,21 @@ On step 4, this doorbell is a particular register in the memory mapped "BAR0" re
 
 The hardware does all the great work for us of putting packets automagically into the receive DMA buffer, including all the metadata. The driver knows precisely how to do this because during initialization in the "probe()" function, we setup registers in the driver that tell the driver the exact address of the receive DMA buffer in host memory. Presently, however, because there is no interrupt mechanism, polling is performed to discover that packets have been put into this receive buffer. To read up on what happens with the polling, please see the section on "Driver and Networking Stack".
 
+# Buffers
+This section covers information on the DMA buffers. Primarily allocation, and structure.
+
+## Allocation
+Allocation of buffers occurs in the function "probe()", by calling the kernel buffer allocation function "dma_alloc_coherent()", starting with the largest desired amount of space. If buffer allocation fails because the space requested is too large, it will ask for smaller and smaller space until it succeeds. The largest possible space with which this function succeeds is what it used as the DMA space in host memory to store packets. This process is done separately for RX and for TX. Later on in the "probe()" function, the address of these buffers are reported to the DMA core in the NetFPGA's FPGA, so that it knows where to send packets to and receive packets from.
+
+## Structure
+The following sums up the structure of a single DMA buffer in the driver:
+1. dma_cpu_bufs * DMA_BUF_SIZE bytes of data for packets
+2. dma_cpu_bufs * OCDP_METADATA_SIZE bytes of data for metadata
+3. dma_cpu_bufs * sizeof(uint32_t) bytes of data for flags
+
+Where DMA_BUF_SIZE is, at the time of writing, 2KB, OCDP_METADATA_SIZE is sizeof(OcdpMetadata), and dma_cpu_bufs is the number of buffers we were able to grab as described in the section on allocation (we start by trying for DMA_CPU_BUFS, and going smaller until success... see "probe()").
+
+To simplify access to the different sections of the RX and TX DMA regions, we use the data structures tx_dma_stream and rx_dma_stream, described more in the section on data structures.
+
+
+
