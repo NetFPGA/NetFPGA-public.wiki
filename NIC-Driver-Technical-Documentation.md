@@ -30,6 +30,7 @@ The function:
 static nf10_ndo_start_xmit(struct sk_buff *skb, struct net_device *netdev)
 
 as mentioned in the section "Driver and Networking Stack", in a single stroke will receive a packet from the kernel, buffer it in the DMA receive buffer, and schedule a DMA transaction in the hardware. These steps are roughly as follows:
+
 1. Copy data section of sk_buff and copy it into the data section of the DMA transmission buffer.
 2. Fill in the length and opcode fields of the metadata for that data section.
 3. Set the flag for that data section to full.
@@ -51,6 +52,7 @@ Allocation of buffers occurs in the function "probe()", by calling the kernel bu
 
 ## Structure
 The following sums up the structure of a single DMA buffer in the driver:
+
 1. dma_cpu_bufs * DMA_BUF_SIZE bytes of data for packets
 2. dma_cpu_bufs * OCDP_METADATA_SIZE bytes of data for metadata
 3. dma_cpu_bufs * sizeof(uint32_t) bytes of data for flags
