@@ -17,10 +17,29 @@ static nf10_ndo_start_xmit(struct sk_buff *skb, struct net_device *netdev)
 The packet is contained in struct sk_buff. This function, upon receiving a packet from the kernel, will, in brief, store the packet in a ring buffer and initiate a DMA transfer. In the section "Driver and DMA" we'll talk about the DMA transfer. The section on buffering talks about, well, the buffering.
 
 ### Packets from the Driver to the Network Stack
-For packets going from the driver into the kernel, the process is slightly more complex. When the driver discovers packets to be received (this is done by polling), the driver will schedule a NAPI polling event using the kernel's napi_schedule() function (this occurs in the driver's function rx_poll_timer_cb()). The kernel will then eventually call the following function in the driver:
+For packets going from the driver into the kernel, the process is slightly more complex. When the driver discovers packets to be received (this is done by polling), the driver will schedule a NAPI polling event using the kernel's napi_schedule() function. The function that is called continuously to poll for packets is called "rx_poll_timer_cb()", and it is in this function that the napi_schedule() is made, if packets are discovered in the receive buffer. After thusly telling the kernel you'd like NAPI to kick in, when the kernel finds some time to do so it will call the following function in the driver:
 
 static int nf10_napi_struct_poll(struct napi_struct *napi, int budget)
 
-to suck out all the packets that it can from the DMA receive buffer in the driver.
+to suck out all the packets that it can from the DMA receive buffer in the driver. It will wrap up packets in the usual sk_buff kernel data structure and send it on up the kernel networking stack using the netif_receive_skb(skb_buff) function. Here "budget" specifies the maximum amount it can suck up at any given time. If the budget is exceeded then we simply tell the kernel we'd like to re-schedule ourselves by returning the number of packets received (as opposed to 0). Please see kernel documentation for further information on the exact usage of NAPI scheduling and polling. See the buffering section of this documentation for more information on buffers and buffer management in the driver.
 
 ## Driver and DMA
+### Packets from the Driver to the Hardware
+The function:
+
+static nf10_ndo_start_xmit(struct sk_buff *skb, struct net_device *netdev)
+
+as mentioned in the section "Driver and Networking Stack", in a single stroke will receive a packet from the kernel, buffer it in the DMA receive buffer, and schedule a DMA transaction in the hardware. These steps are roughly as follows:
+1. Copy data section of sk_buff and copy it into the data section of the DMA transmission buffer.
+2. Fill in the length and opcode fields of the metadata for that data section.
+3. Set the flag for that data section to full.
+4. Ring the doorbell in the hardware to tell it there's a packet waiting to be received (this is done by writing to a memory mapped IO address, made convenient by the pointer tx_dma_stream.doorbell).
+
+For further details on the structure of the receive and transmit buffers (steps 1-3 above) see the section on buffering.
+
+On step 4, this doorbell is a particular register in the memory mapped "BAR0" region of the DMA core on the NetFPGA's FPGA. The driver function "probe()" contains the code for setting up these registers, and can be referenced for how to setup access to those registers from the driver and their structure. Please reference OpenCPI documentation for the latest and complete documentation of their structure, however some documentation is provided in the section of this documentation for basic data structures.
+
+### Packets from the Hardware to the Driver
+
+The hardware does all the great work for us of putting packets automagically into the receive DMA buffer, including all the metadata. The driver knows precisely how to do this because during initialization in the "probe()" function, we setup registers in the driver that tell the driver the exact address of the receive DMA buffer in host memory. Presently, however, because there is no interrupt mechanism, polling is performed to discover that packets have been put into this receive buffer. To read up on what happens with the polling, please see the section on "Driver and Networking Stack".
+
