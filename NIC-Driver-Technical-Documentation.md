@@ -88,4 +88,25 @@ The DMA regions are managed as any other ringer-like buffers are managed. That i
     if(++tx_dma_stream.buf_index == dma_cpu_bufs)
         tx_dma_stream.buf_index = 0;
 
+Here's some simplified code taken from the nf10_napi_struct_poll function for receiving packets out of the DMA RX region:
 
+    while(rx_dma_stream.flags[buf_index] == 1) {
+
+        memcpy( skb_put(skb, rx_dma_stream.metadata[buf_index].length),
+                (void*)&rx_dma_stream.buffers[buf_index * DMA_BUF_SIZE],
+                rx_dma_stream.metadata[buf_index].length);
+
+        netif_receive_skb(skb);
+
+        /* Mark the buffer as empty. */
+        rx_dma_stream.flags[buf_index] = 0;
+
+        /* Tell the hardware we emptied the buffer. */
+        *rx_dma_stream.doorbell = 1;
+
+        /* Update the buffer index. */
+        if(++rx_dma_stream.buf_index == dma_cpu_bufs)
+            rx_dma_stream.buf_index = 0;
+
+        buf_index = rx_dma_stream.buf_index;
+    }
