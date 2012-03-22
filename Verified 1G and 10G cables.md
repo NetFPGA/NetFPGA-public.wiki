@@ -21,6 +21,9 @@ Passed
 Amphenol 10GbE SFP+ Direct Attach Copper Cable, 0.5m
 Passed
 
+GEVISTA SFP-10GB-LR10-C
+Under Verification
+
 10GBASE-SR
 Finisar FTLX8571D3BCL, 850nm + cable 10m: 
 
