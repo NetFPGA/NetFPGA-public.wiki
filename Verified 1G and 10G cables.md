@@ -28,7 +28,9 @@ Under Verification
 Finisar FTLX8571D3BCL, 850nm + cable 10m: 
 
 Short Wave Optical Fibre Cable, LC LC, 850nm Multi-Mode 50/125, OM3
+Passed
 
+Huawei 3Com WTD RTXM228-551 850nm 10GBASE-SR
 Passed
 
 Finisar FTLX8571D3BCL, 850nm + cable 2m: 
@@ -45,7 +47,9 @@ Passed
 Finisar, FCLF-8521-3 active copper SFP
 Passed
 
+
 1000BASE-X
+
   
 
 Planning
