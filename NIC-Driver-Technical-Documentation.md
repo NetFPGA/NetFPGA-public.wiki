@@ -131,47 +131,48 @@ The driver has two of these, one is for TX, and the other is for RX. The "buffer
 
 ## OCCP 
 
-typedef struct {
-    const uint32_t
-        magic1,
-        magic2,
-        revision,
-        birthday,
-        config,
-        pciDevice,
-        attention;
-    uint32_t
-        ppsCount,
-        scratch20,
-        scratch24;
-    const uint32_t
-        counter,
-        status;
-    uint32_t
-        msiHigh,
-        msiLow,
-        msiData;
-    const uint32_t
-        mbz;
-} OccpAdminRegisters;
+    typedef struct {
+        const uint32_t
+            magic1,
+            magic2,
+            revision,
+            birthday,
+            config,
+            pciDevice,
+            attention;
+        uint32_t
+            ppsCount,
+            scratch20,
+            scratch24;
+        const uint32_t
+            counter,
+            status;
+        uint32_t
+            msiHigh,
+            msiLow,
+            msiData;
+        const uint32_t
+            mbz;
+    } OccpAdminRegisters;
 
-typedef struct {
-    const uint32_t
-        initialize,
-        start,
-        stop,
-        release,
-        test,
-        beforeQuery,
-        afterConfigure,
-        reserved7,
-        status;
-    uint32_t
-        control;
-    const uint32_t
-        lastConfig;
-    uint32_t
-        clearError,
-        pageWindow,
-        reserved[3];
-} OccpWorkerRegisters;
+    typedef struct {
+        const uint32_t
+            initialize,
+            start,
+            stop,
+            release,
+            test,
+            beforeQuery,
+            afterConfigure,
+            reserved7,
+            status;
+        uint32_t
+            control;
+        const uint32_t
+            lastConfig;
+        uint32_t
+            clearError,
+            pageWindow,
+            reserved[3];
+    } OccpWorkerRegisters;
+
