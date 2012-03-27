@@ -116,7 +116,7 @@ Here's some simplified code taken from the nf10_napi_struct_poll function for re
 In this section we'll do an overview of some basic data structures in the driver.
 
 ## DMA Streams
-This is a DMA stream:
+DMA streams are structures used to keep track of pointers and things for the TX ring buffer and the RX ring buffer. When we put all the members together it's called a "stream". This is a DMA stream structure:
 
     /* Bundle of variables to keep track of a unidirectional DMA stream. */
     struct dma_stream {
@@ -130,6 +130,16 @@ This is a DMA stream:
 The driver has two of these, one is for TX, and the other is for RX. The "buffers" member points to the place where the packets are actually stored. This memory is simply an array of a size that's dependent on how much space we were able to allocate for packets in the host's memory. The next member is "metadata", a pointer to the metadata for each packet. This is also an array, and at the time of writing this array sits below the buffers array. The "flags" member points to the area of memory that the host and NetFPGA-10G card set indicating that buffers are full or empty. At the time of writing this sits beneath the metadata. The "doorbell" member is different than the above mentioned, and points to IO mapped memory, a particular address in BAR0 for the card that is the place for letting the card know a buffer has been filled or emptied. Finally, the "but_index" pointer is for keeping track of the head of the ring.
 
 ## OCCP 
+BAR0 of the NetFPGA-10G card is a 16MB space, in which resides the following data structure called "OccpSpace". See below:
+
+    typedef struct {
+        OccpAdminRegisters admin;
+        uint8_t pad[OCCP_ADMIN_SIZE - sizeof(OccpAdminRegisters)];
+        OccpWorker worker[OCCP_MAX_WORKERS];
+        uint8_t config[OCCP_MAX_WORKERS][OCCP_WORKER_CONFIG_SIZE];
+    } OccpSpace;
+
+This 16MB space is divided into 16 1MB spaces. The first 1MB space is divided further into 16 64KB spaces. The first 16KB space is for admin registers (structure "OccpAdminRegisters"). See below:
 
     typedef struct {
         const uint32_t
@@ -155,6 +165,17 @@ The driver has two of these, one is for TX, and the other is for RX. The "buffer
             mbz;
     } OccpAdminRegisters;
 
+These are special registers that apply to OpenCPI as a whole. Due to their irrelevance to NetFPGA-10G projects and the fact that they are thoroughly documented elsewhere in OpenCPI documentation, we do not go into detail here on these.
+
+Continuing on down the line, the next 15 16KB spaces are for each of the workers (structure OccpWorker), workers 1-15 specifically. See below:
+
+    typedef struct {
+        OccpWorkerRegisters control;
+        uint8_t pad[OCCP_WORKER_CONTROL_SIZE - sizeof(OccpWorkerRegisters)];
+    } OccpWorker;
+
+Within each OccpWorker is a structure for the control registers. These control registers are standardized, meaning that every worker in an OpenCPI project (which all NetFPGA-10G projects are) implements these control registers. See below:
+
     typedef struct {
         const uint32_t
             initialize,
@@ -176,3 +197,14 @@ The driver has two of these, one is for TX, and the other is for RX. The "buffer
             reserved[3];
     } OccpWorkerRegisters;
 
+We won't go into much detail here as their function is fully documented in OpenCPI. Basically when setting up workers, the first step is to read the initialization register, then setup the workers in their "config" space (those 15x 1MB spaces that come next in BAR0 that are worker-defined, worker-specific 1MB spaces for workers 1-15), then read the "start" register to get everything going.
+
+One special thing to note here, however, is the "pageWindow" register for each worker. It stores the upper n-bits of address (time of writing, n=22, and 10 lower bits (since 1MB pages)) when writing to a worker. This was necessary because each worker only has a 1MB configuration space (that is, 1 MB of free registers that it can use for whatever purpose it wants). NetFPGA-10G as a whole project exists as an OpenCPI worker in a mesh of workers that handle things like DMA and so forth. Because more than 1MB of registers was needed, the page register was created. 
+
+Please reference "genl_cmd_reg_wr" for an example of how to use this mechanism. Here's a code snippet:
+
+
+   /* Calculate page and offset. */
+    reg_addr        = *(uint32_t*)nla_data(na_addr);
+    reg_addr_page   = reg_addr / OCCP_WORKER_CONFIG_SIZE;
+    reg_addr_offset = reg_addr % OCCP_WORKER_CONFIG_SIZE;
