@@ -115,6 +115,9 @@ Here's some simplified code taken from the nf10_napi_struct_poll function for re
 # Data Structures
 In this section we'll do an overview of some basic data structures in the driver.
 
+## DMA Streams
+This is a DMA stream:
+
     /* Bundle of variables to keep track of a unidirectional DMA stream. */
     struct dma_stream {
         uint8_t             *buffers;
@@ -123,3 +126,52 @@ In this section we'll do an overview of some basic data structures in the driver
         volatile uint32_t   *doorbell;
         uint32_t            buf_index;
     };
+
+The driver has two of these, one is for TX, and the other is for RX. The "buffers" member points to the place where the packets are actually stored. This memory is simply an array of a size that's dependent on how much space we were able to allocate for packets in the host's memory. The next member is "metadata", a pointer to the metadata for each packet. This is also an array, and at the time of writing this array sits below the buffers array. The "flags" member points to the area of memory that the host and NetFPGA-10G card set indicating that buffers are full or empty. At the time of writing this sits beneath the metadata. The "doorbell" member is different than the above mentioned, and points to IO mapped memory, a particular address in BAR0 for the card that is the place for letting the card know a buffer has been filled or emptied. Finally, the "but_index" pointer is for keeping track of the head of the ring.
+
+## OCCP 
+
+typedef struct {
+    const uint32_t
+        magic1,
+        magic2,
+        revision,
+        birthday,
+        config,
+        pciDevice,
+        attention;
+    uint32_t
+        ppsCount,
+        scratch20,
+        scratch24;
+    const uint32_t
+        counter,
+        status;
+    uint32_t
+        msiHigh,
+        msiLow,
+        msiData;
+    const uint32_t
+        mbz;
+} OccpAdminRegisters;
+
+typedef struct {
+    const uint32_t
+        initialize,
+        start,
+        stop,
+        release,
+        test,
+        beforeQuery,
+        afterConfigure,
+        reserved7,
+        status;
+    uint32_t
+        control;
+    const uint32_t
+        lastConfig;
+    uint32_t
+        clearError,
+        pageWindow,
+        reserved[3];
+} OccpWorkerRegisters;
