@@ -112,3 +112,14 @@ Here's some simplified code taken from the nf10_napi_struct_poll function for re
         buf_index = rx_dma_stream.buf_index;
     }
 
+# Data Structures
+In this section we'll do an overview of some basic data structures in the driver.
+
+    /* Bundle of variables to keep track of a unidirectional DMA stream. */
+    struct dma_stream {
+        uint8_t             *buffers;
+        OcdpMetadata        *metadata;
+        volatile uint32_t   *flags;
+        volatile uint32_t   *doorbell;
+        uint32_t            buf_index;
+    };
