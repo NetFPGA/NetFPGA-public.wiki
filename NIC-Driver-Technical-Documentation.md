@@ -204,7 +204,7 @@ One special thing to note here, however, is the "pageWindow" register for each w
 Please reference "genl_cmd_reg_wr" for an example of how to use this mechanism. Here's a code snippet:
 
 
-   /* Calculate page and offset. */
+    /* Calculate page and offset. */
     reg_addr        = *(uint32_t*)nla_data(na_addr);
     reg_addr_page   = reg_addr / OCCP_WORKER_CONFIG_SIZE;
     reg_addr_offset = reg_addr % OCCP_WORKER_CONFIG_SIZE;
