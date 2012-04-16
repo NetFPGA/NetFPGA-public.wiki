@@ -10,7 +10,7 @@ IP cores with a "nf10_" prefix were developed by the NetFPGA team, while those w
   * [BRAM Ouput Queues](BRAM-Output-Queues)
   * [NIC Output Port Lookup](NIC%20Output%20Port%20Lookup)
   * [OPED](OPED)
-  * [AXI Stream Converter](/AXI-Stream-Width-Converter)
+  * [AXI Stream Converter](AXI-Stream-Width-Converter)
 
 Here is some information that may be useful for IP development
 
