@@ -16,13 +16,19 @@ Here is a set of very useful tutorials provided by [SILICA](http://www.youtube.c
 
 **Base System Builder**
 
-![](/plugin_helper.php?plugin=youtube&html=%3Cobject+width%3D%22480%22+height%3D%22295%22%3E%3Cparam+name%3D%22movie%22+value%3D%22http%3A%2F%2Fwww.youtube.com%2Fv%2FSTGiqlBRVms%3Ffs%3D1%22%3E%3C%2Fparam%3E%3Cparam+name%3D%22allowFullScreen%22+value%3D%22true%22%3E%3C%2Fparam%3E%3Cparam+name%3D%22allowscriptaccess%22+value%3D%22always%22%3E%3C%2Fparam%3E%3Cembed+src%3D%22http%3A%2F%2Fwww.youtube.com%2Fv%2FSTGiqlBRVms%3Ffs%3D1%22+type%3D%22application%2Fx-shockwave-flash%22+width%3D%22480%22+height%3D%22295%22+allowscriptaccess%3D%22always%22+allowfullscreen%3D%22true%22%3E%3C%2Fembed%3E%3C%2Fobject%3E&url=http%3A%2F%2Fwww.youtube.com%2Fwatch%3Fv%3DSTGiqlBRVms&width=480&height=295&name=Xilinx+EDK+Tutorial+-+Using+the+Base+System+Builder+Wizard+-+Part+1)![](/plugin_helper.php?plugin=youtube&html=%3Cobject+width%3D%22480%22+height%3D%22295%22%3E%3Cparam+name%3D%22movie%22+value%3D%22http%3A%2F%2Fwww.youtube.com%2Fv%2FVeut_iOtTv0%3Ffs%3D1%22%3E%3C%2Fparam%3E%3Cparam+name%3D%22allowFullScreen%22+value%3D%22true%22%3E%3C%2Fparam%3E%3Cparam+name%3D%22allowscriptaccess%22+value%3D%22always%22%3E%3C%2Fparam%3E%3Cembed+src%3D%22http%3A%2F%2Fwww.youtube.com%2Fv%2FVeut_iOtTv0%3Ffs%3D1%22+type%3D%22application%2Fx-shockwave-flash%22+width%3D%22480%22+height%3D%22295%22+allowscriptaccess%3D%22always%22+allowfullscreen%3D%22true%22%3E%3C%2Fembed%3E%3C%2Fobject%3E&url=http%3A%2F%2Fwww.youtube.com%2Fwatch%3Fv%3DVeut_iOtTv0&width=480&height=295&name=Xilinx+EDK+Tutorial+-+Using+the+Base+System+Builder+Wizard+-+Part+2)
+[http://www.youtube.com/watch?v=STGiqlBRVms](http://www.youtube.com/watch?v=STGiqlBRVms)
 
-A Guided Tour of the Platform Studio
+[http://www.youtube.com/watch?v=Veut_iOtTv0](http://www.youtube.com/watch?v=Veut_iOtTv0)
 
-![](/plugin_helper.php?plugin=youtube&html=%3Cobject+width%3D%22480%22+height%3D%22295%22%3E%3Cparam+name%3D%22movie%22+value%3D%22http%3A%2F%2Fwww.youtube.com%2Fv%2FZBSF2x482r4%3Ffs%3D1%22%3E%3C%2Fparam%3E%3Cparam+name%3D%22allowFullScreen%22+value%3D%22true%22%3E%3C%2Fparam%3E%3Cparam+name%3D%22allowscriptaccess%22+value%3D%22always%22%3E%3C%2Fparam%3E%3Cembed+src%3D%22http%3A%2F%2Fwww.youtube.com%2Fv%2FZBSF2x482r4%3Ffs%3D1%22+type%3D%22application%2Fx-shockwave-flash%22+width%3D%22480%22+height%3D%22295%22+allowscriptaccess%3D%22always%22+allowfullscreen%3D%22true%22%3E%3C%2Fembed%3E%3C%2Fobject%3E&url=http%3A%2F%2Fwww.youtube.com%2Fwatch%3Fv%3DZBSF2x482r4&width=480&height=295&name=Xilinx+EDK+Tutorial+-+A+Guided+Tour+of+the+Platform+Studio+-+Part+1)![](/plugin_helper.php?plugin=youtube&html=%3Cobject+width%3D%22480%22+height%3D%22295%22%3E%3Cparam+name%3D%22movie%22+value%3D%22http%3A%2F%2Fwww.youtube.com%2Fv%2FHA4qceUvZhQ%3Ffs%3D1%22%3E%3C%2Fparam%3E%3Cparam+name%3D%22allowFullScreen%22+value%3D%22true%22%3E%3C%2Fparam%3E%3Cparam+name%3D%22allowscriptaccess%22+value%3D%22always%22%3E%3C%2Fparam%3E%3Cembed+src%3D%22http%3A%2F%2Fwww.youtube.com%2Fv%2FHA4qceUvZhQ%3Ffs%3D1%22+type%3D%22application%2Fx-shockwave-flash%22+width%3D%22480%22+height%3D%22295%22+allowscriptaccess%3D%22always%22+allowfullscreen%3D%22true%22%3E%3C%2Fembed%3E%3C%2Fobject%3E&url=http%3A%2F%2Fwww.youtube.com%2Fwatch%3Fv%3DHA4qceUvZhQ&width=480&height=295&name=Xilinx+EDK+Tutorial+-+A+Guided+Tour+of+the+Platform+Studio+-+Part+2)![](/plugin_helper.php?plugin=youtube&html=%3Cobject+width%3D%22480%22+height%3D%22295%22%3E%3Cparam+name%3D%22movie%22+value%3D%22http%3A%2F%2Fwww.youtube.com%2Fv%2FMbVwNGGzuxE%3Ffs%3D1%22%3E%3C%2Fparam%3E%3Cparam+name%3D%22allowFullScreen%22+value%3D%22true%22%3E%3C%2Fparam%3E%3Cparam+name%3D%22allowscriptaccess%22+value%3D%22always%22%3E%3C%2Fparam%3E%3Cembed+src%3D%22http%3A%2F%2Fwww.youtube.com%2Fv%2FMbVwNGGzuxE%3Ffs%3D1%22+type%3D%22application%2Fx-shockwave-flash%22+width%3D%22480%22+height%3D%22295%22+allowscriptaccess%3D%22always%22+allowfullscreen%3D%22true%22%3E%3C%2Fembed%3E%3C%2Fobject%3E&url=http%3A%2F%2Fwww.youtube.com%2Fwatch%3Fv%3DMbVwNGGzuxE&width=480&height=295&name=Xilinx+EDK+Tutorial+-+A+Guided+Tour+of+the+Platform+Studio+-+Part+3)
+**A Guided Tour of the Platform Studio**
 
-Adding custom IP to an EDK Project (embed disabled)
+[http://www.youtube.com/watch?v=ZBSF2x482r4](http://www.youtube.com/watch?v=ZBSF2x482r4)
+
+[http://www.youtube.com/watch?v=HA4qceUvZhQ](http://www.youtube.com/watch?v=HA4qceUvZhQ)
+
+[http://www.youtube.com/watch?v=MbVwNGGzuxE](http://www.youtube.com/watch?v=MbVwNGGzuxE)
+
+**Adding custom IP to an EDK Project**
 
 [http://www.youtube.com/watch?v=MC1amstP_8A](http://www.youtube.com/watch?v=MC1amstP_8A)
 
