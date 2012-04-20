@@ -1,4 +1,4 @@
-![](/plugin_helper.php?plugin=external&name=x&code=%3Cimg+src%3D%22http%3A%2F%2Fwww.hitechglobal.com%2Fimages%2FNetFPGA10G_web.jpg%22+alt%3D%22NetFPGA-10G+Board%22+%2F%3E)
+[![](NetFPGA10G_front_b.jpg)](http://www.hitechglobal.com/boards/PCIExpress_SFP+.htm)
 
 Technical specifications and board ordering information can be found on the board manufacturer's [website](http://www.hitechglobal.com/Boards/PCIExpress_SFP+.htm).
 
