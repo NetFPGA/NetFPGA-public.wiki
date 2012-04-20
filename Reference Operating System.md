@@ -21,7 +21,7 @@ We are providing this guide to setting up a Fedora 14 machine for NetFPGA-10G de
 
 Once you have a working Fedora 14 system, a number of additional software packages must be installed. These are required for hosting the NetFPGA-10G card and building the reference NIC driver. You should use Fedora's built-in package manager (yum) to install these packages where possible. If yum can't find a package for you, use the links provided below to obtain RedHat installation package files (RPMs) which you can install manually using rpm -i <package>. Note that if you use yum behind a HTTP proxy server, you may need to modify yum's configuration file (/etc/yum.conf) to add a line like this:
 
-proxy=http://_<proxy address>_:_<port number>_/
+proxy=http://_(proxy address)_:_(port number)_/
 
 (Replace <proxy address> with the IP address or name of the HTTP proxy server. Replace <port number> with the port number for HTTP requests.)
 
