@@ -11,7 +11,7 @@ projects/loopback_test
   * NetFPGA-10G Specific cores
     * [nf10_10g_interface](10G-MAC-Interface)
     * [nf10_mdio](MDIO-Engine)
-    * [nf10_axis_gen_check](AXI4-Stream+Generator+and+Checker)
+    * [nf10_axis_gen_check](AXI4-Stream-Width-Converter)
   * Xilinx AXI Peripheral
     * [axi_interconnect](http://www.xilinx.com/support/documentation/ip_documentation/ds768_axi_interconnect.pdf)
     * [axi_uartlite](http://www.xilinx.com/support/documentation/ip_documentation/axi_uartlite_ds741.pdf)
