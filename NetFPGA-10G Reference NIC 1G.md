@@ -11,10 +11,10 @@ projects/reference_nic_1g
   * NetFPGA-10G Specific cores
     * [nf10_1g_interface](1G%20MAC%20Interface)
     * [nf10_mdio](MDIO-Engine)
-    * [OpenCPI Endpoint for DMA](OpenCPI%20Endpoint%20for%20DMA)
+    * [OPED](OPED)
     * [nf10_nic_output_port_lookup](NIC%20Output%20Port%20Lookup)
-    * [nf10_bram_output_queues](/BRAM-Output-Queues)
-    * [nf10_input_arbiter](/Input-Arbiter)
+    * [nf10_bram_output_queues](BRAM-Output-Queues)
+    * [nf10_input_arbiter](Input-Arbiter)
   * Xilinx AXI Peripheral
     * [axi_interconnect](http://www.xilinx.com/support/documentation/ip_documentation/ds768_axi_interconnect.pdf)
     * [axi_uartlite](http://www.xilinx.com/support/documentation/ip_documentation/axi_uartlite_ds741.pdf)
