@@ -20,23 +20,25 @@ It is not officially supported and most of our development work is strictly unde
 
 **Fedora 15**
 
-**- Problem:** "make cores" fails in Fedora 15. Particularly, coregen fails when generating 10G MAC. You should be able to see the coredump in "dmesg"
+**- Problem:** `make cores` fails in Fedora 15. Particularly, coregen fails when generating 10G MAC. You should be able to see the coredump in `dmesg`
 
-- **Cause:** coregen fails because a Xilinx tool (netgen) crashes due to the share library conflicts under Fedora 15
+- **Cause:** `coregen` fails because a Xilinx tool (`netgen`) crashes due to the share library conflicts under Fedora 15
 
 - **Solution: **
 
-1. Go to ${XILINX}/bin/lin64/unwrapped/
+1. Go to `${XILINX}/bin/lin64/unwrapped/`
 
-2. Rename "netgen" to "netgen_real"
+2. Rename `netgen` to `netgen_real`
 
 3. Create a new file "netgen" with the following content
-    
-    #!/bin/bash
-    export LD_PRELOAD=${XILINX}/lib/lin64/libXst_Core.so
-    DIR=`dirname $0`
-    echo Running: netgen "$@"
-    $DIR/netgen_real "$@" 
+
+```bash
+#!/bin/bash
+export LD_PRELOAD=${XILINX}/lib/lin64/libXst_Core.so
+DIR=`dirname $0`
+echo Running: netgen "$@"
+$DIR/netgen_real "$@" 
+```
 
 - **Reference:**
 
