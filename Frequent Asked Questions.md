@@ -1,12 +1,10 @@
 **Part 1 Operating Systems and Xilinx Tools**
 
-**Q: Are there any particular OS packages I should have installed before I get started?  
-**
+**Q: Are there any particular OS packages I should have installed before I get started?**
 
 A: Yes. Before you begin any development work, please read the [Reference Operating System](Reference%20Operating%20System) page.
 
-**Q: Are there any other things I should do before I begin?  
-**
+**Q: Are there any other things I should do before I begin?**
 
 A: Please read the [Reference Operating System](Reference%20Operating%20System) page, which provides a guide to setting up a development machine and installing the tools in the Xilinx ISE Design Suite.
 
@@ -20,11 +18,11 @@ It is not officially supported and most of our development work is strictly unde
 
 **Fedora 15**
 
-**- Problem:** `make cores` fails in Fedora 15. Particularly, coregen fails when generating 10G MAC. You should be able to see the coredump in `dmesg`
+- **Problem:** `make cores` fails in Fedora 15. Particularly, coregen fails when generating 10G MAC. You should be able to see the coredump in `dmesg`
 
 - **Cause:** `coregen` fails because a Xilinx tool (`netgen`) crashes due to the share library conflicts under Fedora 15
 
-- **Solution: **
+- **Solution:**
 
 1. Go to `${XILINX}/bin/lin64/unwrapped/`
 
@@ -46,31 +44,31 @@ $DIR/netgen_real "$@"
 
 **Part 2 NetFPGA-10G Codebase**
 
-**Q: When I try to run the main make file, I get a complaint about an old version of python. Why do I need a newer version than what's already installed?  
-**
+**Q: When I try to run the main make file, I get a complaint about an old version of python. Why do I need a newer version than what's already installed?**
 
 A: Both simulations and regression tests depend on the library scapy, which itself requires a python 2.x interpreter version 2.5 or newer. Some operating systems, including Redhat EL 4 and 5, provide only python 2.4, which cannot be upgraded without breaking RHEL's own system management scripts.
 
 There are 3rd party RPMs that provide suitable versions of python as documented [here](http://blog.boxedice.com/2010/01/19/updating-python-on-rhelcentos), [here](http://agilesysadmin.net/recent-python-on-rhel-or-centos) and [here](http://www.geekymedia.com/uncategorized/rhel5-centos5-rpms-for-python-2-5-and-2-6), amongst others. If there are dependency problems, or your local environment prevents you from installing 3rd party RPMs, you can [download and install from source](http://www.python.org/getit/releases/2.7.2/). If you don't have root on your own machine, python can be installed into your home directory. After unpacking the source tarball, run configure like so:
 
+```bash
 machine:~/Python-2.7.2$ ./configure --prefix=$HOME
+```
 
-Don't forget to include $HOME/bin in your path.
+Don't forget to include `$HOME/bin` in your path.
 
-**Q: I'm getting an error, eg 'python-nf: No such file or directory'. What's wrong?**
+**Q: I'm getting an error, eg `python-nf: No such file or directory`. What's wrong?**
 
 A: You need to include netfpga-10g-dev/tools/scripts in your path. If your NetFPGA working directory is in your home directory, you can add this directory to your path:
 
+```bash
 $ export PATH=$PATH:~/netfpga-10g-dev/tools/scripts
+```
 
-**  
-Q: Where can I locate mb-gcc? The Makefile throws out an error message when initializing the bitfile with embedded software.**
+**Q: Where can I locate mb-gcc? The Makefile throws out an error message when initializing the bitfile with embedded software.**
 
 A: $(XILINX_EDK)/gnu/microblaze/{Your OS}/bin/. Replace {Your OS} with lin or lin64. You may want to add it into your $(PATH). This is documented in [Getting Started Guide](Getting-Started-Guide) - Section 3 Installation.
 
-**  
-Q: When I try to build the embedded software, I get a message about a 'bad ELF interpreter'. I'm running a 64-bit operating system.  
-**
+**Q: When I try to build the embedded software, I get a message about a 'bad ELF interpreter'. I'm running a 64-bit operating system.**
 
 A: The µBlaze binutils package is statically built, but still as 32-bit binaries. You need to install the 32-bit version of ld-linux.so which, on Fedora, is provided in package glibc.i686.
 
@@ -88,9 +86,7 @@ cd netfpga-10g/ && make install
 
 **Q: When I try to generate simulation HDL, I get warnings and/or errors similar to the following:**
 
-**   
-**
-
+```
 WARNING:EDK:2478 - The EDK simulation library specified does not currently  
 exist. Make sure it exists at simulation time.
 
@@ -98,38 +94,38 @@ Running DRC Tcl procedures for OPTION IPLEVEL_DRC_PROC...
 ERROR:EDK:2951 -   
 Unknown Tcl procedure ::hw_lmb_bram_if_cntlr_v2_10_b::check_iplevel_settings  
 called  
-  
-
+```
 
 You probably haven't installed the required Xilinx non-distributable dependencies by executing make install in the source tree's root.
 
 **Q: **make install **just produces an error, similar to the following:**
 
+```bash
 host:~/netfpga-10g$ make install  
 make: *** [pcores] Error 1
+```
 
 Make sure the environment variable $XILINX_EDK is set to the correct value.
 
-**Windows users: **Set this variable in _System Properties->Advanced (tab)->Environment Variables->System Variables_ to the appropriate **Windows** path (typically something like C:\Xilinx\12.3\ISE_DS\EDK).
+**Windows users:** Set this variable in _System Properties->Advanced (tab)->Environment Variables->System Variables_ to the appropriate **Windows** path (typically something like C:\Xilinx\12.3\ISE_DS\EDK).
 
-**Cygwin users: **Cygwin make requires Unix paths. Add the following to your .bashrc:
+**Cygwin users:** Cygwin make requires Unix paths. Add the following to your .bashrc:
 
-  
+```bash
 export XILINX_EDK=$(cygpath -u "$XILINX_EDK")
+```
 
-**Q: Why are so many Xilinx pcores copied from the EDK installation directory? Why are there no pcores listed under _EDK Install_ in the IP catalogue?  
-**
+**Q: Why are so many Xilinx pcores copied from the EDK installation directory? Why are there no pcores listed under _EDK Install_ in the IP catalogue?**
 
 A: The _EDK Install_ section of the IP catalogue is empty because the Virtex 5TXT family of devices are not officially supported by EDK. The root make install process copies the pcores required for the NetFPGA 10g project into the project repository with modified MPD descriptions so they can be used. If you need something from the standard IP library, compare the differences between the distributed and local MPD files, and replicate them for the core you want to use.
 
 NB: be sure to consider whether a particular pcore makes use of instantiated primitives not present on the Virtex 5TXT family of devices, and take appropriate steps as required.
 
-**Q: The shell seems to become unresponsive when I type make****. There is a lone process 'cmd' ****in Process Explorer ****that never terminates. **_(Windows/Cygwin)_** **
+**Q: The shell seems to become unresponsive when I type make. There is a lone process 'cmd' in Process Explorer that never terminates. _(Windows/Cygwin)_**
 
-**Q: I get a Microsoft Visual C++ runtime error when iSim first starts (during elaboration). iSim then terminates. **_(Windows/Cygwin)_** **
+**Q: I get a Microsoft Visual C++ runtime error when iSim first starts (during elaboration). iSim then terminates. _(Windows/Cygwin)_**
 
-**Q: make terminates with a _Command not found_ error.**** **_(Windows/Cygwin)_**   
-**
+**Q: make terminates with a _Command not found_ error._(Windows/Cygwin)_**
 
 *** Make sure you have the NF10_CYGWIN environment variable defined. ***
 
@@ -150,7 +146,7 @@ As a simple diagnostic, you can check the internal temperature of the FPGA using
   * the specified temperature range for this FPGA is 0°C to 85°C (32°F to 185°F). Outside of this range, FPGA timing characteristics are not guaranteed, and therefore unexpected and inconsistent behaviour may result. Significantly outside of this range, the device's longevity can shortened, or could even become damaged.
   * that power consumption (and therefore heat) can be very dynamic, depending on what is loaded into the FPGA, and what that image is doing. Ambient temperature also affects internal temperature. You therefore need to allow for some margin to ensure reliable operation.
 
-**Q: The production test passes everything except the physical layer tests, though I'm sure they should be okay. **
+**Q: The production test passes everything except the physical layer tests, though I'm sure they should be okay.**
 
 A: If the SFP+ cables are (re)plugged after the production bitstream has loaded, the physical layer devices are not properly reset. This is a deliberate compromise owing to space constraints within the FPGA. If the physical layers fail the production test, try reprogramming the FPGA and retesting. See "_Can I reprogramme the FPGA without rebooting my OS?_"
 
@@ -158,8 +154,7 @@ A: If the SFP+ cables are (re)plugged after the production bitstream has loaded,
 
 Yes: before you reprogramme the FPGA, save the PCI configuration space with pci_save_restore.sh save then, after the FPGA is programmed, restore the PCI configuration with pci_save_restore.sh restore.
 
-**Q: Why wont my motherboard power-down (e.g. from "sudo halt") when the NF10 card is inserted?  
-**
+**Q: Why wont my motherboard power-down (e.g. from "sudo halt") when the NF10 card is inserted?**
 
 A: The NF10 card at revision 4 connects the PCIe signal WAKE#_B11 to the FPGA through 0 ohm resistor R13. When the power to the FPGA is removed, the voltage is low-enough to trigger the WAKE motherboard system function (as in wake-on-LAN). Future revisions of NF10 may remove (or not stuff) R13 which would prevent this "self-waking" behavior.
 
@@ -173,7 +168,6 @@ For reference, the connector on the board has the following part number: QTH-020
 
 The upper 8bits of the 16bit data bus are incorrectly assigned on the board to FPGA, in other words there is a mistake on the PCB. However the interface operates perfectly in 8bit mode. The upshot of this is that the minimum configuration speed in roughly 80ms at a configuration frequency of 100MHz. Given a TPOR on the FPGA of 50ms this exceeds the theoretical limit of PCIe which requires all boards to be operational within 100ms after power-up. However in reality most servers allow for much more time such that we don't expect an issue. In particular the specified standard server operates perfectly even given the slightly longer power-up time, such that board is always instantly recognized.
 
-**Q: Can I use the SamTec interface for my own purposes?  
-**
+**Q: Can I use the SamTec interface for my own purposes?**
 
 Yes, but be aware that Virtex 5 GTX transceiver clock compensation logic is broken in certain circumstances. Be sure to read [Xilinx Answer Record #32164](http://www.xilinx.com/support/answers/32164.htm) for details. It is perhaps best to stick to Xilinx protocols like Aurora which avoid the problem.
