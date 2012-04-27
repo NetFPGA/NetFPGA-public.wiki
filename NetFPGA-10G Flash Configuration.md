@@ -48,8 +48,7 @@ Follow the instructions below to setup and use the configuration project.
 
 Follow the instructions in the _Server Mode_ section of the [Production Test Manual](Production%20Test%20Manual) to install the board in the host PC. **Before you install the board in the host PC**, set the DIP switch **SW3 **(mode pins) as follows: This enables slave selectmap configuration interface.
 
-**SW3**: M0, M1, M2 is set to off, on, on  
-![](CPLD_dip_switch_SW3.PNG)  
+**SW3**: M0, M1, M2 is set to off, on, on 
 
 
 (Note that this setting differs from that described in the Production Test Manual. **SW3 **determines the source for FPGA configuration data.)
