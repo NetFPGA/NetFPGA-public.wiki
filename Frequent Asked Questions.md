@@ -42,6 +42,22 @@ $DIR/netgen_real "$@"
 
 [http://forums.xilinx.com/t5/Implementation/ISE-13-1-MAP-crashes-on-Ubuntu-11-04/td-p/156398/page/2](http://forums.xilinx.com/t5/Implementation/ISE-13-1-MAP-crashes-on-Ubuntu-11-04/td-p/156398/page/2)
 
+**Q: How can I run PlanAhead on 64-bit Linux OS?**
+
+PlanAhead is provided with 32-bit binaries, and thus it requires that 32-bit OS libraries be available on a 64-bit OS. To resolve this issue on Fedora 14 64-bit OS, install the following 32-bit packages using 'yum':
+
+    * glibc.i686 
+    * ncurses-libs.i686
+    * libX11.i686
+    * libXext.i686
+    * libXtst.i686
+
+- **References:**
+
+[http://www.xilinx.com/support/answers/30948.htm](http://www.xilinx.com/support/answers/30948.htm)
+
+[http://forums.xilinx.com/t5/PlanAhead/PlanAhead-does-not-start-on-linux/td-p/101300](http://forums.xilinx.com/t5/PlanAhead/PlanAhead-does-not-start-on-linux/td-p/101300)
+
 **Part 2 NetFPGA-10G Codebase**
 
 **Q: When I try to run the main make file, I get a complaint about an old version of python. Why do I need a newer version than what's already installed?**
