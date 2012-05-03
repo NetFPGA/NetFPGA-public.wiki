@@ -16,3 +16,12 @@ Here is some information that may be useful for IP development
 
   * [How to Create a Custom AXI IP](How-to-Create-a-Custom-AXI-IP)
   * [Port an AXI IP to Virtex-5 device](Port-an-AXI-IP-to-Virtex-5-device)
+
+  
+## Contributions
+
+  * [AXI4-Stream and Packet Bus Bridge](AXI4-Stream-and-Packet-Bus-Bridge)
+  * [AXI4-Lite and Register Bus Bridge](AXI4-Lite-and-Register-Bus-Bridge)
+  * [NetFPGA-1G NIC Port](NetFPGA-1G-NIC-Port)
+  * [NetFPGA-1G Switch Port](NetFPGA-1G-Switch-Port)
+  * [NetFPGA-1G Port Template](NetFPGA-1G-Port-Template)
