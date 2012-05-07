@@ -64,4 +64,4 @@ Example C application that shows how to read stats off of the NetFPGA card. All 
     128+22: mac rx number of packets
     128+23: mac rx number of errors
  
-NOTE: reading the stats is a PCIe event and that itself will affect the pcie stats
+NOTE: reading the stats is a PCIe event in itself and that itself will affect the PCIe stats.
