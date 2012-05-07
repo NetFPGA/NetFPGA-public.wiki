@@ -13,8 +13,11 @@ This file implements functions that create and present Ethernet interfaces nf0-n
 
 ## nf10priv.c
 These functions control the card tx/rx operation. 
+
    nf10priv_xmit -- gets called for every transmitted packet (on any nf interface)
+
    work_handler  -- gets called when the interrupt handler puts work on the work queue
+
    nf10priv_send_rx_dsc -- allocates and sends receive descriptors to the NIC
 
 There also exists a LOOPBACK_MODE (enabled by defining constant LOOPBACK_MODE) that allows the driver to be tested on a single machine. This mode, at receive, flips the last bit in the second to last octet of the source and destination IP addresses. (e.g. address 192.168.2.1 is converted to 192.168.3.1 and vice versa).
