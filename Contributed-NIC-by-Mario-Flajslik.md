@@ -31,7 +31,7 @@ contrib-projects/nic
 
 ## Software
 
-  * [Driver](NIC-driver)
+  * [Driver and User Apps](NIC-driver)
 
 ## Description
 
