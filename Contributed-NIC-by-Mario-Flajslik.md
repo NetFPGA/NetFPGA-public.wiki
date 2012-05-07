@@ -31,9 +31,11 @@ contrib-projects/nic
 
 ## Software
 
-  * [Driver]()
+  * [Driver](NIC-driver)
 
 ## Description
+
+NIC
 
 ## Block Diagram
 
