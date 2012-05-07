@@ -1,8 +1,8 @@
 This NIC driver accompanies the [contributed NIC project](Contributed-NIC-by-Mario-Flajslik).
 
-The host driver is located in netfpga-10g/contrib-projects/nic/sw/host/driver and it consists of four separate c files (and header files that go along with each of them).
+The host driver is located in _netfpga-10g/contrib-projects/nic/sw/host/driver_ and it consists of four separate c files (and header files that go along with each of them).
 
-Also available are three sample applications that show how to read/write AXI registers and read stats. Those apps can be found in netfpga-10g/contrib-projects/nic/sw/host/apps
+Also available are three sample applications that show how to read/write AXI registers and read stats. Those apps can be found in _netfpga-10g/contrib-projects/nic/sw/host/apps_.
 
 ## Host driver
 ### nf10driver.c
