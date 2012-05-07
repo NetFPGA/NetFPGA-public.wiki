@@ -1,6 +1,8 @@
 This NIC driver accompanies the [contributed NIC project](Contributed-NIC-by-Mario-Flajslik).
 
-The driver is located in _netfpga-10g/contrib-projects/nic/sw/host/driver_ and it consists of four separate c files (and header files that go along with each of them).
+The host driver is located in netfpga-10g/contrib-projects/nic/sw/host/driver and it consists of four separate c files (and header files that go along with each of them).
+
+Also available are three sample applications that show how to read/write AXI registers and read stats. Those apps can be found in netfpga-10g/contrib-projects/nic/sw/host/apps
 
 ## Host driver
 ### nf10driver.c
@@ -35,7 +37,12 @@ An example configuration that has been tested with loopback between interfaces 0
 ## User Apps
 ### rdaxi/wraxi
 
-Read/write AXI registers.
+Example C application that shows how to use the driver to read AXI registers from the NetFPGA card.
+
+    Usage example: ./rdaxi 0x7d400000
+                   ./wraxi 0x7d400000 0xa5a5 
+
+NIC project contains 8 AXI registers that can be read/written for test purposes (they have no effect on the NIC). Check hw/system.mhs file to find the the AXI addresses (under dma section look for C_BASEADDR; the register addresses are C_BASEADDR...C_BASEADDR+7) 
 
 ### stats
 
