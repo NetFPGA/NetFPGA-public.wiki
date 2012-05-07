@@ -46,4 +46,22 @@ NIC project contains 8 AXI registers that can be read/written for test purposes 
 
 ### stats
 
-Read stats.
+Example C application that shows how to read stats off of the NetFPGA card. All counters are 32 bit wide (64bit counters created some timing closure issues), even though 8 bytes of address space are reserved for each counter. Lower 128 counters are reserved, and the reset are listed here. (For more details look at DMA SystemVerilog source code file stats.v)
+
+    128+ 1: pcie rx number of 8-byte words
+    128+ 2: pcie rx number of writes
+    128+ 3: pcie rx number of reads
+    128+ 4: pcie rx number of completions
+    128+ 5: pcie rx number of errors
+    128+ 8: pcie tx number of 8-byte words
+    128+ 9: pcie tx number of writes
+    128+10: pcie tx number of reads
+    128+11: pcie tx number of completions
+    128+12: pcie tx number of errors                 
+    128+17: mac tx number of 8-byte words
+    128+18: mac tx number of packets
+    128+21: mac rx number of 8-byte words
+    128+22: mac rx number of packets
+    128+23: mac rx number of errors
+ 
+NOTE: reading the stats is a PCIe event and that itself will affect the pcie stats
