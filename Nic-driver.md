@@ -20,6 +20,7 @@ These functions control the card tx/rx operation.
 There also exists a LOOPBACK_MODE (enabled by defining constant LOOPBACK_MODE) that allows the driver to be tested on a single machine. This mode, at receive, flips the last bit in the second to last octet of the source and destination IP addresses. (e.g. address 192.168.2.1 is converted to 192.168.3.1 and vice versa).
 
 An example configuration that has been tested with loopback between interfaces 0 and 3 (must add static ARP entries, because ARPs aren't fixed by the LOOPBACK_MODE):
+    
     ifconfig nf0 192.168.2.11;
     ifconfig nf3 192.168.3.12;
     arp -s 192.168.2.12 00:4E:46:31:30:03;
