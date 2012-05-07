@@ -11,7 +11,7 @@ contrib-projects/nic
   * NetFPGA-10G Specific cores
     * [nf10_10g_interface](10G%20MAC%20Interface)
     * [nf10_mdio](MDIO-Engine)
-    * [DMA]
+    * [DMA]()
     * [nf10_nic_output_port_lookup](NIC%20Output%20Port%20Lookup)
     * [nf10_bram_output_queues](BRAM-Output-Queues)
     * [nf10_input_arbiter](Input-Arbiter)
@@ -51,9 +51,9 @@ Download the reference_nic bitfile from projects/reference_nic/bitfiles/referenc
 
 Connect Machine A and Machine B using a 1G cable (you will need a[ SFP-CAT5 converter](Verified%201G%20and%2010G%20cables) if you use regular CAT5/6 copper cable). Assume we use nf0 (the port nearest to the PCI Express) on Machine A and eth1 on Machine B.
 
-### Build and Install the NetFPGA-10G NIC Driver
+### Build and Install the NIC Driver
 
-Here is a [Quick Start](NIC%20Driver%20Quick%20Start).
+Here is a [Quick Start]().
 
 ### Setup IP address
 
