@@ -12,3 +12,17 @@ This code creates the /dev/nf10 file that can be used to read/write AXI register
 This file implements functions that create and present Ethernet interfaces nf0-nf3 to linux. Minimum functionality is implemented here, as interrupt handler and transmit functions are only a wrapper around device specific implementations in nf10priv.c.
 
 ## nf10priv.c
+These functions control the card tx/rx operation. 
+   nf10priv_xmit -- gets called for every transmitted packet (on any nf interface)
+   work_handler  -- gets called when the interrupt handler puts work on the work queue
+   nf10priv_send_rx_dsc -- allocates and sends receive descriptors to the NIC
+
+There also exists a LOOPBACK_MODE (enabled by defining constant LOOPBACK_MODE) that allows the driver to be tested on a single machine. This mode, at receive, flips the last bit in the second to last octet of the source and destination IP addresses. (e.g. address 192.168.2.1 is converted to 192.168.3.1 and vice versa).
+
+An example configuration that has been tested with loopback between interfaces 0 and 3 (must add static ARP entries, because ARPs aren't fixed by the LOOPBACK_MODE):
+  ifconfig nf0 192.168.2.11;
+  ifconfig nf3 192.168.3.12;
+  arp -s 192.168.2.12 00:4E:46:31:30:03;
+  arp -s 192.168.3.11 00:4E:46:31:30:00;
+
+"ping 192.168.2.12" -- should now work with packets going over the wire.
