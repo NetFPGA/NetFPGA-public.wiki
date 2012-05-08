@@ -27,7 +27,7 @@ If you have got here, we've added your GitHub username to the access list or the
 
 The Beta code release is available to the Beta community as either a git repository or tarball.
 
-If you wish to use a stabile release, the most recent stabile release is 4.3 available as a tarball [here](https://github.com/NetFPGA-10G/NetFPGA-10G-live/tarball/release_4.3)
+If you wish to use a stabile release, the most recent stabile release is 4.3 available as a tarball [here](https://github.com/NetFPGA/NetFPGA-10G-live/tarball/release_4.3)
 
 github permits access to the releases as branches of the live code repository, details for accessing the live code repository are in the next section.
 
@@ -35,11 +35,11 @@ The community wiki is co-located with the live repository. If you have access to
 
 ## Section 2b - Downloading the Live Code Base (Developers and people who wish to use unstabile code)
 
-The current developers code base is available as a git repository hosted on [GitHub](https://github.com/NetFPGA-10G)
+The current developers code base is available as a git repository hosted on [GitHub](https://github.com/NetFPGA)
 
 After you have gained access to the repository, change into the desired directory and execute the following command:
 
-git clone git@github.com:NetFPGA-10G/NetFPGA-10G-live.git
+git clone git@github.com:NetFPGA/NetFPGA-10G-live.git
 
 For more information about git and github in general, please consult [github help](http://help.github.com/).
 
