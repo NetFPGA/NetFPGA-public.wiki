@@ -57,11 +57,11 @@ The 10G NIC on NetFPGA is similar to other NICs. In the following sections, we w
 
 ### Testing Hardware
 
-To run the test, you need two machines, A and B. Let's say Machine A is equipped with NetFPGA and Machine B is equipped with a third-party 1G NIC.
+To run the test, you need two machines, A and B. Let's say Machine A is equipped with NetFPGA and Machine B is equipped with a third-party 10G NIC.
 
 Download the reference_nic bitfile from projects/reference_nic/bitfiles/reference_nic.bit. (Refer to [Production Test Manual](Production%20Test%20Manual) if you don't know how to download the bitfile and/or not setup JTAG cable yet.)
 
-Connect Machine A and Machine B using a 1G cable (you will need a[ SFP-CAT5 converter](Verified%201G%20and%2010G%20cables) if you use regular CAT5/6 copper cable). Assume we use nf0 (the port nearest to the PCI Express) on Machine A and eth1 on Machine B.
+Connect Machine A and Machine B using a 10G cable. Assume we use nf0 (the port nearest to the PCI Express) on Machine A and eth1 on Machine B.
 
 ### Build and Install the NetFPGA-10G NIC Driver
 
