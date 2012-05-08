@@ -18,7 +18,7 @@ It is not officially supported and most of our development work is strictly unde
 
 **Fedora 15**
 
-- **Problem:** `make cores` fails in Fedora 15. Particularly, coregen fails when generating 10G MAC. You should be able to see the coredump in `dmesg`
+- **Problem # 1:** `make cores` fails in Fedora 15. Particularly, coregen fails when generating 10G MAC. You should be able to see the coredump in `dmesg`
 
 - **Cause:** `coregen` fails because a Xilinx tool (`netgen`) crashes due to the share library conflicts under Fedora 15
 
@@ -38,11 +38,7 @@ echo Running: netgen "$@"
 $DIR/netgen_real "$@" 
 ```
 
-- **Reference:**
-
-[http://forums.xilinx.com/t5/Implementation/ISE-13-1-MAP-crashes-on-Ubuntu-11-04/td-p/156398/page/2](http://forums.xilinx.com/t5/Implementation/ISE-13-1-MAP-crashes-on-Ubuntu-11-04/td-p/156398/page/2)
-
-- **Problem:** synthesis fails in Fedora 15. Particularly, map fails when -logic_opt flag is turned on.
+- **Problem # 2:** synthesis fails in Fedora 15. Particularly, map fails when -logic_opt flag is turned on.
 
 - **Cause:** synthesis fails because a Xilinx tool (`map`) crashes due to the share library conflicts under Fedora 15
 
