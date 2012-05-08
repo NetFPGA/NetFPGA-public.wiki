@@ -42,6 +42,30 @@ $DIR/netgen_real "$@"
 
 [http://forums.xilinx.com/t5/Implementation/ISE-13-1-MAP-crashes-on-Ubuntu-11-04/td-p/156398/page/2](http://forums.xilinx.com/t5/Implementation/ISE-13-1-MAP-crashes-on-Ubuntu-11-04/td-p/156398/page/2)
 
+- **Problem:** synthesis fails in Fedora 15. Particularly, map fails when -logic_opt flag is turned on.
+
+- **Cause:** synthesis fails because a Xilinx tool (`map`) crashes due to the share library conflicts under Fedora 15
+
+- **Solution:**
+
+1. Go to `${XILINX}/bin/lin64/unwrapped/`
+
+2. Rename `map` to `map_real`
+
+3. Create a new file "map" with the following content
+
+```bash
+#!/bin/bash
+export LD_PRELOAD=${XILINX}/lib/lin64/libAntlr.so
+DIR=`dirname $0`
+echo Running: map "$@"
+$DIR/map_real "$@" 
+```
+
+- **Reference:**
+
+[http://forums.xilinx.com/t5/Implementation/ISE-13-1-MAP-crashes-on-Ubuntu-11-04/td-p/156398/page/2](http://forums.xilinx.com/t5/Implementation/ISE-13-1-MAP-crashes-on-Ubuntu-11-04/td-p/156398/page/2)
+
 **Q: How can I run PlanAhead on 64-bit Linux OS?**
 
 PlanAhead is provided with 32-bit binaries, and thus it requires that 32-bit OS libraries be available on a 64-bit OS. To resolve this issue on Fedora 14 64-bit OS, install the following 32-bit packages using 'yum':
