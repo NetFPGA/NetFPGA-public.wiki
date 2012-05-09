@@ -33,3 +33,7 @@ Few of the limitations that still persist are:
 
   * The nf10_configure utility will enter an indefinite held state if the NF10 driver is not installed.
   * FPGA only boots from flash if the written image (bitstream) is created using start-up clock (CCLK) during the bitgen process. In EDK, this process is hidden but you can verify this in the <project>/hw/implementation/bitgen.ut file. The '-g StartUpClk:' option should be set to CCLK for proper working.
+
+### Bug fixes
+
+  * Input Arbiter - a dead lock condition occurs for AXI Stream between two modules [resolved]
