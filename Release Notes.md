@@ -1,7 +1,4 @@
-
-# Alpha Releases
-
-## NetFPGA 10G v4.1 (Skellig) Release Notes
+## NetFPGA 10G v4.1 (Skellig)
 
 Skellig is an early release to the NetFPGA-10G alpha community. The designs in this projects are fully functional and tested, however we would like to point out the following issues:
 
@@ -9,7 +6,7 @@ Skellig is an early release to the NetFPGA-10G alpha community. The designs in t
   * When running the system level simulation (make sim) for the reference_nic, we currently encounter a potential bug with isim which corrupts the outputs in the log file: nf10_oped_0_log.axi. If needed, use Modelsim until this bug is resolved.
   * Flash configuration is not contained in this release.
 
-## NetFPGA 10G v4.2 (Isle of Man) Release Notes
+## NetFPGA 10G v4.2 (Isle of Man)
 
 Isle of Man is another early release to the NetFPGA-10G alpha community. It contains a new feature of flash configuration. The projects are fully functional and tested, but there are few additional limitations listed below:
 
@@ -19,13 +16,12 @@ Isle of Man is another early release to the NetFPGA-10G alpha community. It cont
 
 The golden images (bitstreams) will not be present in the later releases. They will be provided as a separate link to reduce the overall size of the release.
 
-# Beta Releases
+## NetFPGA 10G v4.3
 
-## NetFPGA 10G v4.3 Release Notes
+This is the first release published after the NetFPGA-10G has transition into beta. Contains all the features of its predecessors and is now available to a wider community.
 
-This is the first release published after the NetFPGA-10G has gone beta. Contains all the features of its predecessors and is now available to a wider community.
 
-## NetFPGA 10G v4.4 (Inishmore) Release Notes
+## NetFPGA 10G v4.4 (Inishmore)
 
 This is the second one in the series of releases for the NetFPGA-10G beta community. It contains following new features:
 
