@@ -18,7 +18,11 @@ Which will erase everything in the bin/ and build/ directories.
 
 # Building the Driver's Tools and Utilities (Optional)
 
-The driver comes with some other nifty stuff that you can use to do things like read and write registers from userspace. This nifty stuff, however, depends on a generic netlink library that facilitates communication with the driver. Therefore to compile the driver's tools and utilities, we must first compile and install this library by doing the following:
+The driver comes with some other nifty stuff that you can use to do things like read and write registers from userspace. This nifty stuff, however, depends on a generic netlink library that facilitates communication with the driver. Therefore to compile the driver's tools and utilities, we must first compile and install this library.
+
+`sudo yum install libnl3-devel`
+
+Alternatively, you can build it yourself:
 
 cd lib/libnl-3.0/
 
