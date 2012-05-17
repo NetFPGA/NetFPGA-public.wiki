@@ -16,7 +16,12 @@ To use the NetFPGA-10G code base, your system needs to meet the following requir
   2. **Xilinx Tools** - To do any development you will need the following Xilinx software: ISE, EDK, and iSim. Please note that the NetFPGA team strives to always use the latest version of the tools, and we strongly advise all other developers to do the same. At the time of writing, that version is **Xilinx ISE Design Suite v13.2**. 
   3. **Xilinx IP core licences** - In order to build bitstreams, you must have a [valid license for Xilinx 10G MAC](Licensing).
   4. **Network Cables** - The NetFPGA-10G network interfaces support both 1G and 10G standard. Here is a list of [Verified 1G and 10G cables](Verified-1G-and-10G-cables)
-  5. **Other Stuff** - A Xilinx Programming Cable such as [this one](http://www.xilinx.com/products/devkits/HW-USB-II-G.htm) is required to program the board at least once. Later on the configuration over PCIe feature of the Skellig release can be used to program the FPGA. At this time, an [RS232 **Null Modem**](http://en.wikipedia.org/wiki/Null_modem) cable is also needed in some of the projects to interact with the MicroBlaze embedded processor for register read/write.
+  5. **Host Motherboard** - The NetFPGA 10G works both standalone and in
+hosts, if you intend to use the NetFPGA 10G board in a host you will
+need to become familiar with other [experiences with
+motherboards](Motherboard-Information). Beware that some motherbaords
+are known not to work with the NetFPGA 10G boards.
+  6. **Other Stuff** - A Xilinx Programming Cable such as [this one](http://www.xilinx.com/products/devkits/HW-USB-II-G.htm) is required to program the board at least once. Later on the configuration over PCIe feature of the Skellig release can be used to program the FPGA. At this time, an [RS232 **Null Modem**](http://en.wikipedia.org/wiki/Null_modem) cable is also needed in some of the projects to interact with the MicroBlaze embedded processor for register read/write.
 
 ##   
 Section 2 - Registering for the Beta Program
