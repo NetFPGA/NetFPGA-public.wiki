@@ -1,0 +1,96 @@
+This page lists motherboards that are tested - both failures and successes.
+
+The motherboard selection can be important when using the PCIe interface on the NetFPGA-10G card.
+
+Please add the release version used in testing
+
+<table>
+    <tr>
+        <td><b>Model</b></td>
+        <td><b>Reported by</b></td>
+        <td><b>Notes</b></td>
+    </tr>
+    <tr>
+        <td><a href="http://www.evga.com/products/moreinfo.asp?pn=132-GT-E768-KR">eVGA 132-GT-E768</a></td>  
+        <td><p>Stanford University
+<p>Cambridge University
+<p>Xilinx Research Lab (Dublin)
+<p>Indiana University
+</td>
+        <td>No Notes</td>
+    </tr>
+    <tr>
+        <td>eVGA X58 141-BL-E758 </td> 
+        <td>NetFPGA-10G Dev Team</td>
+        <td>This may be out of date.</td>
+    </tr>
+    <tr>
+        <td><a href="http://www.asus.com/Motherboards/Intel_Socket_1366/SABERTOOTH_X58/">Asus Sabertooth X58 with Intel Core i7 960</a> </td>  
+        <td><a href="http://Algo-Logic.com">Algo-Logic</a></td>
+        <td>No Notes</td>
+    </tr>
+    <tr>
+        <td>MSI 790FX-GD70 with AMD Phenom II X4 965 </td>  
+        <td><a href="http://Algo-Logic.com">Algo-Logic</a></td>
+        <td>No Notes</td>
+    </tr>
+    <tr>
+        <td><a href="http://www.msi.com/product/mb/Z68A-G43--B3-.html">MSI Z68A-G43 (B3)</a></td>  
+        <td>CYCU</td>
+        <td>No Notes</td>
+    </tr>
+    <tr>
+        <td><a href="http://www.dell.com/us/dfb/p/optiplex-330/pd">Dell Optiplex 330*</a></td>  
+        <td>UNC - Chapel Hill</td>
+        <td>No Notes</td>
+    </tr>
+    <tr>
+        <td><a href="http://uk.asus.com/Motherboards/Intel_Socket_1366/Rampage_III_Extreme/">ASUS Rampage III Extreme</a></td>  
+        <td>University of Cape Town</td>
+        <td>No Notes</td>
+    </tr>
+    <tr>
+        <td><a href="http://www.asus.com/Motherboards/Intel_Socket_775/P5KPLCM/">ASUS P5KPLCM</a></td>
+        <td>University of PISA</td>
+        <td>No Notes</td>
+    </tr>
+</table>
+
+
+These motherboards are known to be **incompatible** or have suffered some other sort of **failure**.
+
+<table>
+    <tr>
+        <td><b>Model</b></td>
+        <td><b>Reported by</b></td>
+        <td><b>Details of failure</b></td>
+    </tr>
+    <tr>
+        <td><a href="http://www.asrock.com/mb/overview.asp?Model=X58%20EXTREME">ASRock X58 Extreme</a></td>  
+        <td>Xilinx Dublin</td>
+        <td><p>Board detection - passed
+<p>Production test - passed
+<p>RLDRAM test - passed
+<p>Reference NIC - <b>crash</b></td>
+    </tr>
+    <tr>
+        <td><a href="http://www.intel.com/content/www/us/en/motherboards/desktop-motherboards/desktop-board-dx58so.html">Intel Desktop Board DX58S0</a></td>  
+        <td>Cambridge</td>
+        <td>Board detection <b>failed</b></td>
+    </tr>
+    <tr>
+        <td><a href="http://www.intel.com/content/www/us/en/motherboards/server-motherboards/server-board-s5520hc.html">Intel S5520HC</a></td>  
+        <td>University of Pisa</td>
+        <td>Board detection <b>failed</b></td>
+    </tr>
+    <tr>
+        <td><a href="http://support.dell.com/support/edocs/systems/pe2800/en/ug_en/index.htm">Dell PowerEdge 2800</a></td>  
+        <td>UNC - Chapel Hill</td>
+        <td>(detection, etc. not tested.
+specialized power supply
+does not have a 4-pin
+power connector) <b>incomplete test</b>
+</td>
+    </tr>
+</table>
+
