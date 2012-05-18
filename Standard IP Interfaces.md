@@ -142,7 +142,7 @@ Notes:
 |:--------|:--------|:--------|:--------|:--------|:--------|:--------|:--------|
 |MAC0|CPU0|MAC1|CPU1|MAC2|CPU2|MAC3|CPU3|
 
-* On NetFPGA-10G port, Port 0 means the port nearest to the PCIe bus.
+* On NetFPGA-10G card, Port 0 means the port nearest to the PCIe bus.
 
 The "user definable meta data slot" is a 16bit wide field and there can be a maximum of 6 as shown above in the TUSER bit definition.
 
