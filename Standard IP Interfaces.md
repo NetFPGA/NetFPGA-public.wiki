@@ -136,7 +136,13 @@ The TUSER field is allocated in the following way:
 Notes:
 
 * _source port_ and _destination port_ are one-hot encoded, _i.e._ each bit of the field represents a different port.
-* even-numbered bits represent physical Ethernet (MAC) ports, and odd-numbered bits represent PCI queues (_i.e._ host interfaces).
+* even-numbered bits represent physical Ethernet (MAC) ports, and odd-numbered bits represent PCI queues (_i.e._ host interfaces). The definition is as follows (from Bit 0 to Bit 7)
+
+|**Bit 0**|**Bit 1**|**Bit 2**|**Bit 3**|**Bit 4**|**Bit 5**|**Bit 6**|**Bit 7**|
+|:--------|:--------|:--------|:--------|:--------|:--------|:--------|:--------|
+|MAC0|CPU0|MAC1|CPU1|MAC2|CPU2|MAC3|CPU3|
+
+* On NetFPGA-10G port, Port 0 means the port nearest to the PCIe bus.
 
 The "user definable meta data slot" is a 16bit wide field and there can be a maximum of 6 as shown above in the TUSER bit definition.
 
