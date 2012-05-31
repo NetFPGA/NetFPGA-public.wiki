@@ -230,7 +230,19 @@ The next step is to enable the PCI device and enable DMA functionality:
     pci_set_master(pdev);
 ```
 
-These functions are non-NetFPGA specific, but rather apply to all PCI devices. For further documentation on their use and function please see PCI/pci.txt in the kernel documentation (here's a [link](http://www.mjmwired.net/kernel/Documentation/PCI/pci.txt) see section 3.1). 
+These functions are non-NetFPGA specific, but rather apply to all PCI devices. For further documentation on their use and function please see PCI/pci.txt in the kernel documentation (here's a [link](http://www.mjmwired.net/kernel/Documentation/PCI/pci.txt). See section 3.1). 
+
+Continuing on,
+
+```
+    /* Mark BAR0 MMIO region as reserved by this driver. */
+    pci_request_region(pdev, BAR_0, driver_name);
+
+    /* Remap BAR0 MMIO region into our address space. */
+    bar0_base_va = pci_ioremap_bar(pdev, BAR_0);
+```
+
+The first line `pci_request_region()` simply stakes a claim on BAR_0 for our driver so that only it can access that region (see [section 3.2](http://www.mjmwired.net/kernel/Documentation/PCI/pci.txt)). If anyone else is accessing the region it will throw an error. The second line `pci_ioremap_bar()` maps the BAR_0 memory region into a space that the driver can use. We will get to what this space looks like later on.
 
 
 
