@@ -48,6 +48,24 @@ nf2  Link encap:Ethernet  HWaddr 00:4E:46:32:00:00
 nf3  Link encap:Ethernet  HWaddr 00:4E:46:33:00:00 
 ```
 
+Following, the driver will add a NAPI polling mechanism to the 0th network device:
+
+```
+    /* Add NAPI structure to the device. */
+    /* Since we have NUM_NETDEVS net_devices, we just use the 1st one for implementing polling. */
+    netif_napi_add(nf10_netdevs[0], &nf10_napi_struct, nf10_napi_struct_poll, RX_POLL_WEIGHT);
+```
+
+NAPI stands for "New API" and is a mechanism used for interrupt mitigation and efficient packet throttling when receiving packets on high speed networking devices (see here: [NAPI](http://www.linuxfoundation.org/collaborate/workgroups/networking/napi)). In summary NAPI helps to suppress floods of interrupts on 10G devices as well as provides a mechanism for the kernel's networking stack to apply back pressure at the driver level when it gets overloaded (it's more efficient for the system to drop packets earlier in the stages of processing if it already knows it can't handle them). Given the NetFPGA-10G's potential of receiving 40G of traffic at once, NAPI was therefore chosen as the high performance packet receiving mechanism in the driver. 
+
+As a side note, the driver was implemented with interrupts in mind from the very start, although at the time of writing this documentation interrupts have yet to be implemented at the hardware level. Nonetheless, use of NAPI in the 
+
+After calling the above function, the callback nf10_napi_struct_poll is registered to the nf10_napi_struct structure (struct napi_struct), and the nf10_napi_struct structure is registered to the 0th net_device structure in the driver. The relationship between the nf10_napi_struct and the net_device to which it's registered is arbitrary, and in the driver serves as a packet receiving mechanism for all interfaces.
+
+The purpose of the nf10_napi_struct_poll function, 
+
+Although at the time of writing interrupts have yet to be implemented at the hardware level, the driver was designed with this in mind for the future of the reference NIC, and therefore utilizes NAPI anyway, with a polling time used as a placeholder until interrupts are available. 
+
 # Dataflow
 Packets flow bidirectionally between user applications and the NetFPGA10G card, passing through the driver. 
 
