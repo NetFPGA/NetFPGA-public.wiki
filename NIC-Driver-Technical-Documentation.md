@@ -4,7 +4,7 @@ This documentation on the NetFPGA-10G Reference NIC Linux Driver covers the foll
 * Foreword: Documentation Scope and Audience
 * Driver and Device Initialization
 * Packet Buffers, Structure and Management
-* Life of a Packet in the Driver, Receiving and Transmitting
+* Life of a Packet, Receiving and Transmitting
 * Locks in the Driver
 * Reading and Writing Registers
 
