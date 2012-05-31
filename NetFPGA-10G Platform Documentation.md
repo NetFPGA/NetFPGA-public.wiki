@@ -16,4 +16,4 @@ The NetFPGA-10G Platform is fully documented on this wiki and we hope you find i
   * [Code Base Version Numbering](Code-Base-Version-Numbering)
   * [EDK Tutorials](EDK-Tutorials)
   * Performance results: [NIC Benchmarks](NIC's%20Benchmark)
-  * [Release Notes](/Release-Notes)
+  * [Release Notes](Release-Notes)
