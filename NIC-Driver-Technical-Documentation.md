@@ -4,6 +4,7 @@ This documentation on the NetFPGA10G Reference NIC Linux Driver covers the follo
 * Foreword: Documentation Scope and Audience
 * Driver and DMA Initialization
 * Packet Buffers, Structure and Management
+* Life of a Packet in the Driver, Receiving and Transmitting
 * Locks in the Driver
 * Reading and Writing Registers
 
@@ -20,7 +21,7 @@ static int __init nf10_eth_driver_init(void)
 
 It's primarily in this function that all of the initialization is done for the driver, and here we'll walk through the basic steps.
 
-The first thing we do is allocate 4 network devices structures (struct net_device) and set their MAC addresses.
+The first thing we do is allocate NUM_NETDEVS network device structures (struct net_device) and set their MAC addresses. These are called nf10_netdevs[0 - NUM_NETDEVS-1]. For a single NetFPGA-10G device NUM_NETDEVS is 4, although for a box with many NetFPGA-10G cards this number can changed to suite the total number of interfaces present.
 
 ```
     /* Allocate the network interfaces. */
@@ -39,7 +40,7 @@ The first thing we do is allocate 4 network devices structures (struct net_devic
     }
 ```
 
-The result is that the MAC addresses look something like:
+The result is that after initialization and bringing up the interfaces, the MAC addresses will look something like:
 
 ```
 nf0  Link encap:Ethernet  HWaddr 00:4E:46:30:00:00 
@@ -48,7 +49,7 @@ nf2  Link encap:Ethernet  HWaddr 00:4E:46:32:00:00
 nf3  Link encap:Ethernet  HWaddr 00:4E:46:33:00:00 
 ```
 
-Following, the driver will add a NAPI polling mechanism to the 0th network device:
+Following on, the driver will add a NAPI polling mechanism to the 0th network device:
 
 ```
     /* Add NAPI structure to the device. */
@@ -56,9 +57,10 @@ Following, the driver will add a NAPI polling mechanism to the 0th network devic
     netif_napi_add(nf10_netdevs[0], &nf10_napi_struct, nf10_napi_struct_poll, RX_POLL_WEIGHT);
 ```
 
-NAPI stands for "New API" and is a mechanism used for interrupt mitigation and efficient packet throttling when receiving packets on high speed networking devices (see here: [NAPI](http://www.linuxfoundation.org/collaborate/workgroups/networking/napi)). In summary NAPI helps to suppress floods of interrupts on 10G devices as well as provides a mechanism for the kernel's networking stack to apply back pressure at the driver level when it gets overloaded (it's more efficient for the system to drop packets earlier in the stages of processing if it already knows it can't handle them). Given the NetFPGA-10G's potential of receiving 40G of traffic at once, NAPI was therefore chosen as the high performance packet receiving mechanism in the driver. 
+NAPI stands for "New API" and is a mechanism used for interrupt mitigation and efficient packet throttling when receiving packets on high speed networking devices (see here: [NAPI](http://www.linuxfoundation.org/collaborate/workgroups/networking/napi)). In summary NAPI helps to suppress floods of interrupts on 10G devices (a single 10G interface could potentially receive ~20Mpps of traffic) as well as provide a mechanism for the kernel's networking stack to apply back pressure at the driver level when it gets overloaded (it's more efficient for the system to drop packets earlier in the stages of processing if it already knows it can't handle them, otherwise it's wasting effort). Given the NetFPGA-10G's potential for receiving 40G of traffic at once, NAPI was therefore chosen as the high performance packet receiving mechanism in the driver. Please note, however, that since interrupts, at the time of writing, have yet to be implemented in the hardware, a polling mechanism is used in its place until interrupts are available. To understand more about how this works in the driver, please see the section on receiving packets for more details.
 
-As a side note, the driver was implemented with interrupts in mind from the very start, although at the time of writing this documentation interrupts have yet to be implemented at the hardware level. Nonetheless, use of NAPI in the 
+
+
 
 After calling the above function, the callback nf10_napi_struct_poll is registered to the nf10_napi_struct structure (struct napi_struct), and the nf10_napi_struct structure is registered to the 0th net_device structure in the driver. The relationship between the nf10_napi_struct and the net_device to which it's registered is arbitrary, and in the driver serves as a packet receiving mechanism for all interfaces.
 
