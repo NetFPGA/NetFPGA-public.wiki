@@ -244,6 +244,15 @@ Continuing on,
 
 The first line `pci_request_region()` simply stakes a claim on BAR_0 for our driver so that only it can access that region (see [section 3.2](http://www.mjmwired.net/kernel/Documentation/PCI/pci.txt)). If anyone else is accessing the region it will throw an error. The second line `pci_ioremap_bar()` maps the BAR_0 memory region into a space that the driver can use. We will get to what this space looks like later on.
 
+To prepare for allocating RX and TX DMA regions, the driver first sets the DMA mask (see [Documentation/DMA-API.txt](http://www.mjmwired.net/kernel/Documentation/DMA-API.txt) Part Ic).
+
+```
+    err = dma_set_mask(&pdev->dev, DMA_BIT_MASK(32));
+    err = dma_set_coherent_mask(&pdev->dev, DMA_BIT_MASK(32));
+```
+
+In brief, the first function `dma_set_mask()` just tells the kernel our device can only access the lower 32-bit addressable region of memory, so when we get around to allocating DMA regions, they need to be taken from that space. The second function `dma_set_coherent_mask()` tells the kernel that we want that future DMA memory to be coherent with the processor cache. 
+
 
 
 # Dataflow
