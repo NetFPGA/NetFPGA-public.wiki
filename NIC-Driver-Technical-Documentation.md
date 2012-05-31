@@ -253,7 +253,30 @@ To prepare for allocating RX and TX DMA regions, the driver first sets the DMA m
 
 In brief, the first function `dma_set_mask()` just tells the kernel our device can only access the lower 32-bit addressable region of memory, so when we get around to allocating DMA regions, they need to be taken from that space. The second function `dma_set_coherent_mask()` tells the kernel that we want that future DMA memory to be coherent with the processor cache. 
 
+Now the driver can allocate DMA accessible regions, and it does so using the function `dma_alloc_coherent()`:
 
+```
+    for(dma_cpu_bufs = DMA_CPU_BUFS; dma_cpu_bufs >= MIN_DMA_CPU_BUFS; dma_cpu_bufs /= 2) {
+        dma_region_size = ((DMA_BUF_SIZE + OCDP_METADATA_SIZE + sizeof(uint32_t)) * dma_cpu_bufs);
+
+        /* Allocate TX DMA region. */
+        tx_dma_reg_va = dma_alloc_coherent(&pdev->dev, dma_region_size, &tx_dma_reg_pa, GFP_KERNEL | __GFP_NOWARN);
+        if(tx_dma_reg_va == NULL)
+            /* Try smaller allocation. */
+            continue;
+
+        /* Allocate RX DMA region. */
+        rx_dma_reg_va = dma_alloc_coherent(&pdev->dev, dma_region_size, &rx_dma_reg_pa, GFP_KERNEL | __GFP_NOWARN);
+        if(rx_dma_reg_va == NULL) {
+            dma_free_coherent(&pdev->dev, dma_region_size, tx_dma_reg_va, tx_dma_reg_pa);
+            /* Try smaller allocation. */
+            continue;
+        }
+
+        /* Both memory regions have been allocated successfully. */
+        break;
+    }
+```
 
 # Dataflow
 Packets flow bidirectionally between user applications and the NetFPGA10G card, passing through the driver. 
