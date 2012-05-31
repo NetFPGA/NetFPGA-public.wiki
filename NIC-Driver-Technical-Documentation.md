@@ -288,7 +288,7 @@ The BAR0 MMIO region is a 16MB region setup by the PCIe core in the FPGA. It is 
     occp        = (OccpSpace *)bar0_base_va;
 ```
 
-![](opencpi_infrastructur1e.png)
+![](opencpi_infrastructure.png)
 
 
 
