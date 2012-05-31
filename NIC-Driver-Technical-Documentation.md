@@ -11,7 +11,9 @@ This documentation on the NetFPGA-10G Reference NIC Linux Driver covers the foll
 # Foreword: Documentation Scope and Audience
 The purpose of this documentation is to provide a technical overview of the most important components of the driver, primarily focusing on aspects particular to its implementation for NetFPGA-10G. While general kernel interfaces and common data structures have not been of primary concern in the scope of this document, references have been made where possible for the unfamiliar reader. The ideal audience for this documentation, therefore, would have some degree of experience with writing Linux network drivers, although such experience is not required to understand the majority of the contents.
 
-# Driver and Device Initiatlization
+# Driver and Device Initialization
+This section discusses initialization and is divided into two parts: driver initialization and device initialization. Driver initialization focuses on initialization of driver structures and callbacks, while device initialization focuses on setting up the NetFPGA-10G device.
+
 ## Driver Initialization
 Upon driver loading, the kernel will call the following function:
 
@@ -160,7 +162,7 @@ And finally register the driver:
 ```
     /* Register the pci_driver.
      * Note: This will succeed even without a card installed in the system. */
-    err = pci_register_driver(&nf10_pci_driver);
+    pci_register_driver(&nf10_pci_driver);
 ```
 
 The `nf10_pci_driver` structure actually represents the driver itself, and in the driver is setup like this:
@@ -187,6 +189,49 @@ static struct pci_device_id id_table[] = {
 It is a composition of the NetFPGA-10G card's PCI Vendor ID and PCI Device ID (which are set in the PCIe core in the FPGA). During boot the computer scans the PCIe bus for cards and registers their information with the system. Later on when this device driver is loaded and `pci_register_driver()` is called, the computer checks `nf10_pci_driver.id_table` against the list of cards and if a match is found, will call `nf10_pci_driver.probe()`. It is in the `probe()` function that device initialization begins, and is documented in the following section.
 
 ## Device Initialization
+Device initialization occurs in the function `probe()`:
+
+```
+static int probe(struct pci_dev *pdev, const struct pci_device_id *id)
+```
+
+`probe()` is called if when `pci_register_driver()` is called, the device with which our driver is associated is found in the system, and is responsible for initializing that device.
+
+The very first thing that is done is to turn on the `HW_FOUND` bit in the `hw_state` variable:
+
+```
+   /* The hardware has been found. */
+    hw_state |= HW_FOUND;
+```
+
+The `hw_state` variable is used in the driver to keep track of the state of the hardware. At the time of writing hw_state has two state bits:
+
+```
+/* Hardware state flags. */
+#define HW_FOUND        0x00000001
+#define HW_INIT         0x00000002
+```
+
+Where `HW_FOUND` indicates presence of hardware, and `HW_INIT` indicates successful initialization of hardware.
+
+The next step is to enable the PCI device and enable DMA functionality:
+
+```
+    /* Enable the device. pci_enable_device() will do the following (ref. PCI/pci.txt kernel doc):
+     *     - wake up the device if it was in suspended state
+     *     - allocate I/O and memory regions of the device (if BIOS did not)
+     *     - allocate an IRQ (if BIOS did not) */
+    pci_enable_device(pdev);
+
+    /* Enable DMA functionality for the device.
+     * pci_set_master() does this by (ref. PCI/pci.txt kernel doc) setting the bus master bit
+     * in the PCI_COMMAND register. pci_clear_master() will disable DMA by clearing the bit.
+     * This function also sets the latency timer value if necessary. */
+    pci_set_master(pdev);
+```
+
+These functions are non-NetFPGA specific, but rather apply to all PCI devices. For further documentation on their use and function please see PCI/pci.txt in the kernel documentation (here's a [link](http://www.mjmwired.net/kernel/Documentation/PCI/pci.txt) see section 3.1). 
+
 
 
 # Dataflow
