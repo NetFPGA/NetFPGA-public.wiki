@@ -2,7 +2,7 @@
 This documentation on the NetFPGA-10G Reference NIC Linux Driver covers the following:
 
 * Foreword: Documentation Scope and Audience
-* Driver and DMA Initialization
+* Driver and Device Initialization
 * Packet Buffers, Structure and Management
 * Life of a Packet in the Driver, Receiving and Transmitting
 * Locks in the Driver
@@ -11,7 +11,8 @@ This documentation on the NetFPGA-10G Reference NIC Linux Driver covers the foll
 # Foreword: Documentation Scope and Audience
 The purpose of this documentation is to provide a technical overview of the most important components of the driver, primarily focusing on aspects particular to its implementation for NetFPGA-10G. While general kernel interfaces and common data structures have not been of primary concern in the scope of this document, references have been made where possible for the unfamiliar reader. The ideal audience for this documentation, therefore, would have some degree of experience with writing Linux network drivers, although such experience is not required to understand the majority of the contents.
 
-# Driver and DMA Initiatlization
+# Driver and Device Initiatlization
+## Driver Initialization
 Upon driver loading, the kernel will call the following function:
 
 ```
@@ -183,7 +184,10 @@ static struct pci_device_id id_table[] = {
 };
 ```
 
-It is a composition of the NetFPGA-10G card's PCI Vendor ID and PCI Device ID (which are set in the PCIe core in the FPGA). During boot the computer scans the PCIe bus for cards and registers their information with the system. Later on when this device driver is loaded and `pci_register_driver()` is called, the computer checks `nf10_pci_driver.id_table` against the list of cards and if a match is found, will call `nf10_pci_driver.probe()`. 
+It is a composition of the NetFPGA-10G card's PCI Vendor ID and PCI Device ID (which are set in the PCIe core in the FPGA). During boot the computer scans the PCIe bus for cards and registers their information with the system. Later on when this device driver is loaded and `pci_register_driver()` is called, the computer checks `nf10_pci_driver.id_table` against the list of cards and if a match is found, will call `nf10_pci_driver.probe()`. It is in the `probe()` function that device initialization begins, and is documented in the following section.
+
+## Device Initialization
+
 
 # Dataflow
 Packets flow bidirectionally between user applications and the NetFPGA10G card, passing through the driver. 
