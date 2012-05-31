@@ -107,6 +107,45 @@ After having allocated the net_devices, set their MAC addresses, and setup NAPI 
     }
 ```
 
+The next step in initialization is registering a Generic Netlink Family and associated operations:
+
+```
+    /* Register our Generic Netlink family. */
+    genl_register_family(&nf10_genl_family);
+
+    /* Register operations with our Generic Netlink family. */
+    for(i = 0; i < ARRAY_SIZE(genl_all_ops); i++) {
+        genl_register_ops(&nf10_genl_family, genl_all_ops[i]);
+    }
+```
+
+Put simply, Generic Netlink is an interface that allows userspace applications to communicate with kernel modules including drivers using messages (for detailed documentation please see [here](http://www.linuxfoundation.org/collaborate/workgroups/networking/genericnetlinkhowto)). In the NetFPGA-10G driver Generic Netlink was originally used for developing an easily extendable userspace debugging tool allowing a developer to test and probe the driver via a command line application called driver_ctrl. Later on register reading and writing functionality was added across Generic Netlink, and a dynamic library was developed (called nf10_reg_lib) providing access to these functions for applications. In the driver the GENL register reading and writing functions are called `genl_ops_reg_rd` and `genl_ops_reg_wr`, and are included in the `genl_all_ops[]` array:
+
+```
+static struct genl_ops *genl_all_ops[] = {
+    .
+    .
+    &genl_ops_reg_rd,
+    &genl_ops_reg_wr,
+    .
+    .
+};
+```
+
+For a detailed discussion on how this works, please see the section on Reading and Writing Registers.
+
+Continuing on, the driver creates a file in /proc/driver called "nf10_eth_driver" for the use of debugging:
+
+```
+    create_proc_read_entry("driver/nf10_eth_driver", 0, NULL, read_proc, NULL);
+```
+
+When this file is read, `read_proc()` is called and fills a buffer with information to output to the user, handy for debugging. The `read_proc()` function looks like this:
+
+```
+/* Called to fill @buf when user reads our file in /proc. */
+int read_proc(char *buf, char **start, off_t offset, int count, int *eof, void *data)
+```
 
 
 # Dataflow
