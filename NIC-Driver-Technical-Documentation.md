@@ -40,6 +40,17 @@ The first thing we do is allocate NUM_NETDEVS network device structures (struct 
     }
 ```
 
+Note that we allocate the net_devices with `nf10_netdev_init` as the initialization function. The kernel will call this function to setup the net_devices method pointers and various properties. See below:
+
+```
+void nf10_netdev_init(struct net_device *netdev)
+{
+    ether_setup(netdev);
+    netdev->netdev_ops  = &nf10_netdev_ops;
+    netdev->watchdog_timeo = 5 * HZ;
+}
+```
+
 The result is that after initialization and bringing up the interfaces, the MAC addresses will look something like:
 
 ```
@@ -69,6 +80,8 @@ After having allocated the net_devices, set their MAC addresses, and setup NAPI 
         register_netdev(nf10_netdevs[i]);
     }
 ```
+
+
 
 # Dataflow
 Packets flow bidirectionally between user applications and the NetFPGA10G card, passing through the driver. 
