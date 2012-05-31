@@ -7,14 +7,9 @@ This documentation on the NetFPGA10G Reference NIC Linux Driver covers the follo
 * Locks in the Driver
 * Reading and Writing Registers
 
-# Foreword: Documentation Purpose and Audience
-## Purpose
-The purpose of this documentation is to provide a technical overview of the most important components of the driver, primarily focusing on aspects particular to its implementation for NetFPGA-10G. This document does not, 
+# Foreword: Documentation Scope and Audience
+The purpose of this documentation is to provide a technical overview of the most important components of the driver, primarily focusing on aspects particular to its implementation for NetFPGA-10G. While general kernel interfaces and common data structures have not been of primary concern in the scope of this document, references have been made where possible for the unfamiliar reader. The ideal audience for this documentation, therefore, would have some degree of experience with writing Linux network drivers, although such experience is not required to understand the majority of the contents.
 
-## Audience
-This documentation is best read by those having some degree of familiarity with writing Linux network drivers, although such knowledge is not required to understand the majority of the contents. Where possible references have been made to point the reader to further documentation on kernel interfaces, data structures, etc. 
-
- has been written assuming the reader has some degree of familiarity with writing Linux network drivers, although to as great of an extent as possible 
 
 # Driver and DMA Initiatlization
 
