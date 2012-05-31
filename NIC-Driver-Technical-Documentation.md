@@ -147,6 +147,43 @@ When this file is read, `read_proc()` is called and fills a buffer with informat
 int read_proc(char *buf, char **start, off_t offset, int count, int *eof, void *data)
 ```
 
+Next we enable NAPI (required by NAPI):
+
+```
+    /* Enable NAPI. */
+    napi_enable(&nf10_napi_struct);
+```
+
+And finally register the driver:
+
+```
+    /* Register the pci_driver.
+     * Note: This will succeed even without a card installed in the system. */
+    err = pci_register_driver(&nf10_pci_driver);
+```
+
+The `nf10_pci_driver` structure actually represents the driver itself, and in the driver is setup like this:
+
+```
+static struct pci_driver nf10_pci_driver = {
+    .name       = "nf10_eth_driver: pci_driver",
+    .id_table   = id_table,
+    .probe      = probe,
+    .remove     = remove,
+};
+```
+
+When this structure is registered via `pci_register_driver()`, the kernel will search for the NetFPGA-10G card in the system. It searches based on what's inside the `id_table` field of the `nf10_pci_driver`. In the NetFPGA-10G driver, `id_table` looks like this:
+
+```
+/* These are the IDs of the PCI devices that this Ethernet driver supports. */
+static struct pci_device_id id_table[] = {
+    { PCI_DEVICE(PCI_VENDOR_ID_NF10, PCI_DEVICE_ID_NF10_REF_NIC), }, /* NetFPGA-10G Reference NIC. */
+    { 0, }
+};
+```
+
+It is a composition of the NetFPGA-10G card's PCI Vendor ID and PCI Device ID (which are set in the PCIe core in the FPGA). During boot the computer scans the PCIe bus for cards and registers their information with the system. Later on when this device driver is loaded and `pci_register_driver()` is called, the computer checks `nf10_pci_driver.id_table` against the list of cards and if a match is found, will call `nf10_pci_driver.probe()`. 
 
 # Dataflow
 Packets flow bidirectionally between user applications and the NetFPGA10G card, passing through the driver. 
