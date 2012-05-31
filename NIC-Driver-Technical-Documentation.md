@@ -253,7 +253,7 @@ To prepare for allocating RX and TX DMA regions, the driver first sets the DMA m
 
 In brief, the first function `dma_set_mask()` just tells the kernel our device can only access the lower 32-bit addressable region of memory, so when we get around to allocating DMA regions, they need to be taken from that space. The second function `dma_set_coherent_mask()` tells the kernel that we want that future DMA memory to be coherent with the processor cache. 
 
-Now the driver can allocate DMA accessible regions, and it does so using the function `dma_alloc_coherent()`:
+Now the driver can allocate DMA accessible regions, and it does so using the function `dma_alloc_coherent()`. It allocates one DMA region for storing RX packets from the device, and one DMA region for storing TX packets from the kernel. 
 
 ```
     for(dma_cpu_bufs = DMA_CPU_BUFS; dma_cpu_bufs >= MIN_DMA_CPU_BUFS; dma_cpu_bufs /= 2) {
@@ -279,6 +279,14 @@ Now the driver can allocate DMA accessible regions, and it does so using the fun
 ```
 
 `DMA_CPU_BUFS` is the ideal number of buffers to allocate, and `MIN_DMA_CPU_BUFS` is the minimum number that the driver can reasonable work with. At the time of writing `DMA_CPU_BUFS` is equal to 32,768 and `MIN_DMA_CPU_BUFS` is equal to 1. `DMA_BUF_SIZE` is determined by the DMA engine in the FPGA, and at the time of writing is 2048 (Bytes). Since `DMA_CPU_BUFS`*`DMA_BUF_SIZE` is roughly equal to 64MB of space and since this is quite a large contiguous space to ask for, the call to `dma_alloc_coherent()` is not guaranteed to succeed. Therefore the code runs in a loop trying smaller and smaller sizes, reducing by a half the requested size in `dma_region_size` each time allocation fails. Upon success the variables `tx_dma_reg_va`, `tx_dma_reg_pa`, `rx_dma_reg_va`, and `rx_dma_reg_pa` contain the regions' virtual and physical addresses, respectively.
+
+Now that the `probe()` function has the DMA regions setup, it can begin to configure the NetFPGA-10G through its BAR0 MMIO region. Before going further in the code, it is first necessary to understand the structure of this region. 
+
+The BAR0 MMIO region is a 16MB region setup by the PCIe core in the FPGA. It is divided into 16x 1MB regions. The first 1MB block is special, called the "administration" region. The next 15 blocks are for each "worker" in the DMA engine. 
+
+```
+    occp        = (OccpSpace *)bar0_base_va;
+```
 
 
 
