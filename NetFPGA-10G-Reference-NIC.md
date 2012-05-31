@@ -31,7 +31,7 @@ projects/reference_nic
 
 ## Software
 
-  * [Linux Ethernet Driver](/NetFPGA-10G%20Reference%20NIC%20Ethernet%20Driver)
+  * [Linux Ethernet Driver](NetFPGA-10G%20Reference%20NIC%20Ethernet%20Driver)
 
 ## Description
 
