@@ -278,6 +278,13 @@ Now the driver can allocate DMA accessible regions, and it does so using the fun
     }
 ```
 
+`DMA_CPU_BUFS` is the ideal number of buffers to allocate, and `MIN_DMA_CPU_BUFS` is the minimum number that the driver can reasonable work with. At the time of writing `DMA_CPU_BUFS` is equal to 32,768 and `MIN_DMA_CPU_BUFS` is equal to 1. `DMA_BUF_SIZE` is determined by the DMA engine in the FPGA, and at the time of writing is 2048 (Bytes). Since `DMA_CPU_BUFS`*`DMA_BUF_SIZE` is roughly equal to 64MB of space and since this is quite a large contiguous space to ask for, the call to `dma_alloc_coherent()` is not guaranteed to succeed. Therefore the code runs in a loop trying smaller and smaller sizes, reducing by a half the requested size in `dma_region_size` each time allocation fails. Upon success the variables `tx_dma_reg_va`, `tx_dma_reg_pa`, `rx_dma_reg_va`, and `rx_dma_reg_pa` contain the regions' virtual and physical addresses, respectively.
+
+
+
+
+
+
 # Dataflow
 Packets flow bidirectionally between user applications and the NetFPGA10G card, passing through the driver. 
 
