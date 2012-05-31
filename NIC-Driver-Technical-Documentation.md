@@ -1,9 +1,12 @@
 # NIC Driver Technical Documentation
 This documentation on the NetFPGA10G Reference NIC Linux Driver covers the following:
 
-* Basic data flow between userspace applications, the kernel driver, and the NetFPGA10G card.
-* Buffer allocation and management in the driver.
-* Description of the major data structures in the driver related to NetFPGA10G implementation.
+* Driver and DMA Initialization
+* Packet Buffers, Structure and Management
+* Locks in the Driver
+* Reading and Writing Registers
+
+# Driver and DMA Initiatlization
 
 # Dataflow
 Packets flow bidirectionally between user applications and the NetFPGA10G card, passing through the driver. 
