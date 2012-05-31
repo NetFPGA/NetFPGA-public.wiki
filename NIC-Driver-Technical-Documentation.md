@@ -10,8 +10,14 @@ This documentation on the NetFPGA10G Reference NIC Linux Driver covers the follo
 # Foreword: Documentation Scope and Audience
 The purpose of this documentation is to provide a technical overview of the most important components of the driver, primarily focusing on aspects particular to its implementation for NetFPGA-10G. While general kernel interfaces and common data structures have not been of primary concern in the scope of this document, references have been made where possible for the unfamiliar reader. The ideal audience for this documentation, therefore, would have some degree of experience with writing Linux network drivers, although such experience is not required to understand the majority of the contents.
 
-
 # Driver and DMA Initiatlization
+Upon driver loading, the kernel will call this function to initialize the driver:
+
+```
+/* Initialization. */
+static int __init nf10_eth_driver_init(void)
+```
+
 
 # Dataflow
 Packets flow bidirectionally between user applications and the NetFPGA10G card, passing through the driver. 
