@@ -81,9 +81,22 @@ Following on, the driver will add a NAPI polling mechanism to the 0th network de
     netif_napi_add(nf10_netdevs[0], &nf10_napi_struct, nf10_napi_struct_poll, RX_POLL_WEIGHT);
 ```
 
-NAPI stands for "New API" and is a mechanism used for interrupt mitigation and efficient packet throttling when receiving packets on high speed networking devices (see here: [NAPI](http://www.linuxfoundation.org/collaborate/workgroups/networking/napi)). In summary NAPI helps to suppress floods of interrupts on 10G devices (a single 10G interface could potentially receive ~20Mpps of traffic) as well as provide a mechanism for the kernel's networking stack to apply back pressure at the driver level when it gets overloaded (it's more efficient for the system to drop packets earlier in the stages of processing if it already knows it can't handle them, otherwise it's wasting effort). Given the NetFPGA-10G's potential for receiving 40G of traffic at once, NAPI was therefore chosen as the high performance packet receiving mechanism in the driver. Please note, however, that since interrupts, at the time of writing, have yet to be implemented in the hardware, a polling mechanism is used in its place until interrupts are available. To understand more about how this works in the driver, please see the section on receiving packets.
+NAPI stands for "New API" and is a mechanism used for interrupt mitigation and efficient packet throttling when receiving packets on high speed networking devices (see here: [NAPI](http://www.linuxfoundation.org/collaborate/workgroups/networking/napi)). In summary NAPI helps to suppress floods of interrupts on 10G devices (a single 10G interface could potentially receive ~20Mpps of traffic) as well as provide a mechanism for the kernel's networking stack to apply back pressure at the driver level when it gets overloaded (it's more efficient for the system to drop packets earlier in the stages of processing if it already knows it can't handle them, otherwise it's wasting effort). Given the NetFPGA-10G's potential for receiving 40G of traffic at once, NAPI was therefore chosen as the high performance packet receiving mechanism in the driver. Please note, however, that since interrupts at the time of writing have yet to be implemented in the hardware, a polling mechanism is used in its place until interrupts are available. How this all works is beyond the discussion of initialization so a detailed explanation is not provided here. To learn about how NAPI has been implemented and used in the driver, however, please see the section on receiving packets.
 
-After calling the above function, the callback `nf10_napi_struct_poll` is registered to the `nf10_napi_struct` structure (`struct napi_struct`), and the `nf10_napi_struct` structure is registered to the 0th net_device structure in the driver. The relationship between the `nf10_napi_struct` and the net_device to which it's registered is arbitrary, and in the driver serves as a packet receiving mechanism for all interfaces. Again, please see the section on receiving packets for more information.
+After calling the above function, the callback `nf10_napi_struct_poll` is registered to the `nf10_napi_struct` structure (struct napi_struct), and the `nf10_napi_struct` structure is registered to the 0th net_device structure in the driver. The relationship between the `nf10_napi_struct` and the net_device to which it's registered is actually arbitrary. The important thing to know is that when the driver's polling mechanism discovers packets ready to be received, the driver will schedule a NAPI polling event using the `nf10_napi_struct` structure like this:
+
+```
+napi_schedule(&nf10_napi_struct);
+```
+
+Which will result in the kernel scheduling a call to:
+
+```
+/* Slurp up packets. */
+static int nf10_napi_struct_poll(struct napi_struct *napi, int budget)
+```
+
+Which will then receive at most `budget` number of packets (it is through `budget` and scheduling calls to `nf10_napi_struct_poll()` that the kernel controls back pressure). Again, please see the section on receiving packets for more details.
 
 After having allocated the net_devices, set their MAC addresses, and setup NAPI on `nf10_netdevs[0]`, the driver registers the devices with the kernel like so:
 
