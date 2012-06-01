@@ -689,7 +689,7 @@ Here is an example of sending a packet:
     tx_dma_stream.flags[tx_dma_stream.buf_index] = 0;
 ```
 
-4. Ring the doorbell to tell the hardware a packet has been written to the buffer (this is done once and only once, no less, no more, for each packet written to the TX packet buffer):
+4. Ring the doorbell on DP0 to tell Data Plane 0 a packet has been written to the buffer (this is done once and only once, no less, no more, for each packet written to the TX packet buffer):
 ```
     /* Tell hardware we filled a buffer. */
     *tx_dma_stream.doorbell = 1;
@@ -732,4 +732,21 @@ Here is an example of receiving a packet (suppose we used a polling mechanism to
         netif_receive_skb(skb);
 ```
 
-3. 
+3. Write a 0 to the flags field to indicate that the buffer had been emptied.
+```
+        /* Mark the buffer as empty. */
+        rx_dma_stream.flags[buf_index] = 0;
+```
+
+4. Ring the doorbell on Data Plane 1 to tell the hardware that the packet has been received. This is done once and only one per packet received from the RX buffer. This lets DP1 know that the buffer is available for writing a new packet if needed.
+```
+        /* Tell the hardware we emptied the buffer. */
+        *rx_dma_stream.doorbell = 1;
+```
+
+5. The last step is to update the buf_index, wrapping around if necessary (dma_cpu_bufs is the total number of buffers):
+```
+        /* Update the buffer index. */
+        if(++rx_dma_stream.buf_index == dma_cpu_bufs)
+            rx_dma_stream.buf_index = 0;
+```
