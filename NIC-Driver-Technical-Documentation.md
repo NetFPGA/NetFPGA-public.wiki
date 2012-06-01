@@ -664,7 +664,12 @@ struct dma_stream {
 };
 ```
 
-In addition to the buffers, metadata, and flags field, this structure also includes a doorbell field. This field is set during initialization to point to the fabDoneAvail register in the corresponding Data Plane's configuration space (see Driver and Device Initialization). but_index, on the other hand, indicates the index of the next available buffer to fill for TX, or indicates the index of the next available packet to receive for RX. 
+In addition to the buffers, metadata, and flags field, this structure also includes a doorbell field. This field is set during initialization to point to the fabDoneAvail register in the corresponding Data Plane's configuration space (see Driver and Device Initialization). For TX, every time a new packet is written into the TX buffer by the driver (metadata, flags, and everything), a "1" is written to `tx_dma_stream.doorbell` once and only once to tell the hardware a packet has been written to the "head" of the packet buffer (we say "head" because packets are written to the packet buffer sequentially, wrapping around at the ends). For RX, every time a packet is read completely out of the RX buffer (including clearing the flags field), a "1" is written to `rx_dma_stream.doorbell` once and only once to tell the hardware that a packet has been read, and that the "tail" of the buffer is now free.
+
+Lastly, the `struct dma_stream`'s but_index field indicates the index of the next available buffer to fill for TX, or indicates the index of the next available packet to receive for RX. For example of how this all works, see the section on Life of a Packet, Receiving and Transmitting.
+
+## Life of a Packet, Receiving and Transmitting
+This section goes through an example of sending a packet, and an example of receiving a packet using code snippets from the driver.
 
 Here is an example of sending a packet:
 
