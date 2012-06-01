@@ -293,13 +293,7 @@ In the OpenCPI paradigm each "worker" is treated as an independently configurabl
 
 The organization of BAR0 is fully documented in [OpenCPI_HDL_Infrastructure.pdf](https://github.com/opencpi/opencpi/raw/master/doc/OpenCPI_HDL_Infrastructure.pdf) section 5.1, section 5.2, section 5.3, and section 5.4. Below are some diagrams from this documentation copied here for convenience.
 
-![test](opencpi_bar0_organization_toplevel.png)
+![](opencpi_bar0_organization_toplevel.png)
 
-As such, each has its own region of BAR0 allowing software to communicate very specifically with that piece of IP. Moving back to our discussion on BAR0 then, this 16MB MMIO region is divided up as follows (all of this documentation can be found in the [OpenCPI_HDL_Infrastructure.pdf](https://github.com/opencpi/opencpi/raw/master/doc/OpenCPI_HDL_Infrastructure.pdf) document in the [Documentation](http://opencpi.org/documentation.php) section of OpenCPI's website).
 
-It is open-source and contains various IP components already designed, tested, and actively used in the broader community for implementing DMA communication. Documentation on the OpenCPI project can be found [here](http://opencpi.org/documentation.php). 
-
-While OpenCPI's scope of use is quite broad, the NetFPGA-10G reference NIC project uses it for the very specific purpose of implementing DMA communication between the linux kernel driver and a NetFPGA-10G application on the FPGA.
-
-The basic "OpenCPI paradigm" comes in the form of a set of "workers" (essentially IP blocks) wired up in some data flow network. For NetFPGA this network of workers looks like the following:
 
