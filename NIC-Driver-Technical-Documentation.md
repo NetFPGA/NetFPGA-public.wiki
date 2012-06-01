@@ -3,6 +3,7 @@ This documentation on the NetFPGA-10G Reference NIC Linux Driver covers the foll
 
 * Foreword: Documentation Scope and Audience
 * Driver and Device Initialization
+* DMA Engine Architecture, Starting the Engine
 * Packet Buffers, Structure and Management
 * Life of a Packet, Receiving and Transmitting
 * Locks in the Driver
@@ -282,7 +283,7 @@ Now the driver can allocate DMA accessible regions, and it does so using the fun
 
 Now that the `probe()` function has the DMA regions allocated in host memory, and also has access to the card's BAR0 MMIO region, it is ready to begin initializing and configuring the DMA engine in the FPGA hardware. Before going into how this process works, a brief aside on the hardware architecture of the DMA engine on chip is called for.
 
-### Brief Aside on DMA Engine Architecture
+## DMA Engine Architecture, Starting the Engine
 The NetFPGA-10G reference NIC's DMA engine is the product of a very specific application of a technology called OpenCPI (see [OpenCPI](http://opencpi.org) website for full details, particularly the [Documentation](http://opencpi.org/documentation.php) section for technical details outside of what's mentioned here). In short, OpenCPI, or Open Component Portability Infrastructure, is a general framework for "glueing" together IP of both hardware and software variety in a seamless way by leveraging a consistent set of interface standards. Each piece of IP is called a "worker" in OpenCPI terminology, and a network of workers stitch together to form a design. It is entirely open-source and its IP library of workers is actively used in both commercial and governmental applications. For the NetFPGA-10G reference NIC application, the OpenCPI framework was used to compose a PCIe DMA communication path between the driver and the NetFPGA-10G application residing on the FPGA. In the FPGA the design looks like the following network of workers:
 
 ![](opencpi_infrastructure.png)
@@ -400,6 +401,5 @@ As a final note, the as-yet-mentioned uppermost 64KB region of BAR0 is the "admi
 
 This completes the discussion on DMA architecture as it pertains to the implementation of the driver. 
 
-### Returning to Device Initialization
 
 
