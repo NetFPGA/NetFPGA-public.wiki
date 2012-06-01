@@ -609,5 +609,7 @@ As a final note, the as-yet-mentioned uppermost 64KB region of BAR0 is the "admi
 
 This completes the discussion on DMA architecture as it pertains to the implementation of the driver. 
 
+## Packet Buffers, Structure and Management
 
+Here we go!
 
