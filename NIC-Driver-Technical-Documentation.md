@@ -297,3 +297,4 @@ The organization of BAR0 is fully documented in [OpenCPI_HDL_Infrastructure.pdf]
 
 ![](opencpi_bar0_organization_control_regs.png)
 
+![](opencpi_bar0_organization_control_regs_ctrl.png)
