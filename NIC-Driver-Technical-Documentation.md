@@ -299,8 +299,11 @@ First, the overall organization of BAR0 looks like the following:
 It is divided up into 16x 1MB regions. The lower 15MBs are the 15x 1MB configuration spaces for each worker 0-14. Configuration space is simply a register space for that worker (and in cases like the SMA workers acts as a way for software to configure the operation of the worker, as is seen later). Reads and writes to those registers are directed to the corresponding worker in the design (functionality provided by the OpenCPI uNOC). See the section on "Reading and Writing Registers" to see how this works for accessing registers in the NetFPGA design (in brief, the NetFPGA worker is worker number `WORKER_NF10` as seen in the driver code, and at the time of writing this value is 0, and all reads/writes into WORKER_NF10's configuration space are directed to the NetFPGA design. Note that since the registers for NetFPGA-10G exceed 1MB, a key-holing mechanism is used to access all of them).
 
 The upper 1MB of BAR0, however, is special. It, rather, is divided up into 16x 64KB regions, where the lower 15 slots are the 15x 64KB control spaces for each worker 0-14. Control spaces, unlike configuration spaces, are the same for every worker and provides a standard control interface for the workers. For instance, every worker has an initialize, start, and stop register, allowing workers to be controlled independently in an OpenCPI design. The register layout of this control space is seen below:
+
 ![](opencpi_bar0_organization_control_regs.png)
 
 Of special note in the control space for workers is the "Worker Control Register". The bitwise use of this register is seen below (most importantly, bit 31 is used to reset the worker):
+
+
 ![](opencpi_bar0_organization_control_regs_ctrl.png)
 
