@@ -322,5 +322,12 @@ only as much as needed. Higher timeout values add to the upper bound on the maxi
 expected for a response from the system.
 ```
 
+Here the term "command" simply means the commands sent to workers resulting from reads to the worker's control space registers. If a command times out, 0xCODE_4203 will be returned as the result of the read.
+
+For the workers in NetFPGA, therefore, there is a very simple initialization process:
+1. In the worker's control register, put each worker into reset
+2. In the worker's control register, set the timeout value
+3. Send workers the "initialization" command by reading the "Control-Op: Initialize" register in the worker's control space. If the return value is 0xCODE_4201 (in the driver, OCCP_SUCCESS_RESULT) then the initialization has succeeded. Otherwise it has failed.
+
 Finally, the uppermost 64KB region of BAR0 is the "administration" region, whose usage is defined by OpenCPI and applies to the design as a whole. Its usage is irrelevant to the implementation of NetFPGA-10G and the driver, so an explanation of this is spared. The curious reader may refer to [OpenCPI_HDL_Infrastructure.pdf](https://github.com/opencpi/opencpi/raw/master/doc/OpenCPI_HDL_Infrastructure.pdf) section 5.2.
 
