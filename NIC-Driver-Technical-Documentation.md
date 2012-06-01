@@ -440,7 +440,7 @@ If no errors result, then configuration of the workers can proceed. The driver d
 
 As far as setting the addresses for the DMA Buffers, DMA Metadata, and DMA flags, please see the section on Packet Buffers, Structure and Management for a further description of these structures.
 
-Other than this, the code here does one other thing, which is to setup two convenience structures called `tx_dma_stream` and `rx_dma_stream`, which contain pointers to the DMA buffers, DMa Metadata, DMA flags, and also an index to the next free buffer to fill / next full buffer to empty. The structure is as follows:
+Other than this, the code here does one other thing, which is to setup two convenience structures called `tx_dma_stream` and `rx_dma_stream`, which contain pointers to the DMA buffers, DMA Metadata, DMA flags, and also an index to the next free buffer to fill / next full buffer to empty. The structure is as follows:
 
 ```
 /* Bundle of variables to keep track of a unidirectional DMA stream. */
@@ -453,7 +453,43 @@ struct dma_stream {
 };
 ```
 
-One other thing that the `struct dma_stream` structure contains is a field called "doorbell" which points to the 
+One other thing that the `struct dma_stream` structure contains is a field called "doorbell" which points to the "fabDoneAvail" register in the corresponding Data Plane's configuration space for that particular DMA Stream. While the section on Life of a Packet explains this more in detail, in short this doorbell is used to signal to the hardware the a packet has been placed in the buffer (for transmitting packets to the hardware) or to signal to the hardware that a packet has been emptied from the buffer (for receiving packets in the host). This mechanism keeps the hardware aware of when packets are ready to be received / transmitted.
+
+Setting up this structure involves the following:
+
+```
+    tx_dma_stream.buffers    = (uint8_t *)tx_dma_reg_va;
+    tx_dma_stream.metadata    = (OcdpMetadata *)(tx_dma_stream.buffers + dma_cpu_bufs * DMA_BUF_SIZE);
+    tx_dma_stream.flags    = (volatile uint32_t *)(tx_dma_stream.metadata + dma_cpu_bufs);
+    tx_dma_stream.doorbell    = (volatile uint32_t *)&dp0_props->nRemoteDone;
+    tx_dma_stream.buf_index    = 0;
+    memset((void*)tx_dma_stream.flags, 1, dma_cpu_bufs * sizeof(uint32_t));
+
+    rx_dma_stream.buffers    = (uint8_t *)rx_dma_reg_va;
+    rx_dma_stream.metadata    = (OcdpMetadata *)(rx_dma_stream.buffers + dma_cpu_bufs * DMA_BUF_SIZE);
+    rx_dma_stream.flags    = (volatile uint32_t *)(rx_dma_stream.metadata + dma_cpu_bufs);
+    rx_dma_stream.doorbell    = (volatile uint32_t *)&dp1_props->nRemoteDone;
+    rx_dma_stream.buf_index    = 0;
+    memset((void*)rx_dma_stream.flags, 0, dma_cpu_bufs * sizeof(uint32_t));
+```
+
+Note that for the `tx_dma_stream` (packets heading to the FPGA) the flags are initialized to 1, indicating all buffers are empty. `rx_dma_stream` instead zeros its flags to indicate all buffers are empty. Therefore a flags of 1 indicates readiness in either case, either to store a packet for transmitting or receive a packet for receiving.
+
+After all this configuration is finished, the final step is to start all of the workers by reading their Control-Op: Start register:
+
+```
+    /* Start workers. */
+    dp0_regs->start
+    dp1_regs->start
+    sma0_regs->start
+    sma1_regs->start
+    bias_regs->start
+    nf10_ctrl->start
+```
+
+In actual code error checking is done against the result OCCP_SUCCESS_RESULT, or 0xC0DE_4201.
+
+After that, both the driver and device are fully initialized.
 
 ## DMA Engine Architecture, Starting the Engine
 The NetFPGA-10G reference NIC's DMA engine is the product of a very specific application of a technology called OpenCPI (see [OpenCPI](http://opencpi.org) website for full details, particularly the [Documentation](http://opencpi.org/documentation.php) section for technical details outside of what's mentioned here). In short, OpenCPI, or Open Component Portability Infrastructure, is a general framework for "glueing" together IP of both hardware and software variety in a seamless way by leveraging a consistent set of interface standards. Each piece of IP is called a "worker" in OpenCPI terminology, and a network of workers stitch together to form a design. It is entirely open-source and its IP library of workers is actively used in both commercial and governmental applications. For the NetFPGA-10G reference NIC application, the OpenCPI framework was used to compose a PCIe DMA communication path between the driver and the NetFPGA-10G application residing on the FPGA. In the FPGA the design looks like the following network of workers:
