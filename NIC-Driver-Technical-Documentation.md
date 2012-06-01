@@ -344,6 +344,31 @@ The configuration space for a Data Plane is much more complicated, and looks lik
 
 ![](opencpi_bar0_organization_config_dp.png)
 
+The Data Plane workers, being responsible for moving DMA messages between FPGA and host memory, must be configured to know:
+
+1. What direction they are operating in (grabbing data from host memory or sending data to host memory)
+
+2. Where the buffers are they need to work with 
+
+3. How big those buffers are.
+
+In the register list above, the prefix "lcl" refers to local (i.e. FPGA) side buffers, while "fab" refers to fabric (i.e. host) side buffers. 
+
+Therefore, while not going into all the details (for that the curious reader is directed to [OpenCPI_HDL_Infrastructure.pdf](https://github.com/opencpi/opencpi/raw/master/doc/OpenCPI_HDL_Infrastructure.pdf) section 6.2), the basic configuration of this space is as follows:
+
+1. "dpControl" must be set to 0x9 for DP0 and 0x5 for DP1 (this sets the directionality of the Data Plane worker. See [OpenCPI_HDL_Infrastructure.pdf](https://github.com/opencpi/opencpi/raw/master/doc/OpenCPI_HDL_Infrastructure.pdf) section 6.2.3)
+
+_...setup local buffer settings..._
+2. lclNumBufs must be set to the number of local buffers given to the worker on the FPGA (this is set at hardware configuration time and for the reference NIC is equal to 4. The driver names this value `DMA_FPGA_BUFS`). It is the same for both DP0 and DP1.
+
+3. lclMesgBase must be set to 0. It is the same for both DP0 and DP1.
+
+4. lclMetaBase is set to point just past the local buffers. In driver terms this is set to point to `DMA_FPGA_BUFS`*`DMA_BUF_SIZE`. It is the same for both DP0 and DP1.
+
+5. lclMesgBufSize is set to the size of the message buffers on the FPGA. This is a hardware configuration and for the reference NIC is 2048 Bytes (in the driver `DMA_BUF_SIZE`). It is the same for both DP0 and DP1.
+
+6. lclMetaBufSize is set to the size of the metadata required for each buffer. This is a hardware configuration and for the reference NIC is 16 Bytes (in the driver `sizeOf(OcdpMetadata)`). It is the same for both DP0 and DP1.
+
 
 
 Finally, the uppermost 64KB region of BAR0 is the "administration" region, whose usage is defined by OpenCPI and applies to the design as a whole. Its usage is irrelevant to the implementation of NetFPGA-10G and the driver, so an explanation of this is spared. The curious reader may refer to [OpenCPI_HDL_Infrastructure.pdf](https://github.com/opencpi/opencpi/raw/master/doc/OpenCPI_HDL_Infrastructure.pdf) section 5.2.
