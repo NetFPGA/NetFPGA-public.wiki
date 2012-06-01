@@ -308,5 +308,11 @@ Of special note in the control space for workers is the "Worker Control Register
 
 ![](opencpi_bar0_organization_control_regs_ctrl.png)
 
+The highest order bit is a low reset, meaning that to reset the worker, a 0 is written to this bit. The operation is "sticky", meaning that after a 0 is written, worker will be "in reset" until a 1 is written to this bit, taking the device "out of reset". The lower 5 bits of this register is for defining how long each worker has to respond to various commands from OpenCPI (including register reads and writes). [OpenCPI_HDL_Infrastructure.pdf](https://github.com/opencpi/opencpi/raw/master/doc/OpenCPI_HDL_Infrastructure.pdf) section 5.3.2 contains a very good explanation of what this field means and is reproduced here:
+
+```
+The wrkTimeout bit field [4:0] sets the number of 8 ns cycles to wait after a command before a timeout condition is declared. This field is the log2 of that threshold. A setting of 4 (the power on default) results in 24 = 16 cycle timeout (128 ns). The maximum setting of 31 corresponds to about 17 seconds. (231 x 8 ns/cy). The default timeout setting of 16 cycles (128 ns) may be inadequate for workers requiring more time than that to service their requests. Workers will return the “0xC0DE_4203” TIMEOUT indication if the access timer expires before the worker completes the control operation, or acknowledges the configuration property access. In such cases, it is recommended that the default timeout for that worker be increased, only as much as needed. Higher timeout values add to the upper bound on the maximum latency that can be expected for a response from the system.
+```
+
 Finally, the uppermost 64KB region of BAR0 is the "administration" region, whose usage is defined by OpenCPI and applies to the design as a whole. Its usage is irrelevant to the implementation of NetFPGA-10G and the driver, so an explanation of this is spared. The curious reader may refer to [OpenCPI_HDL_Infrastructure.pdf](https://github.com/opencpi/opencpi/raw/master/doc/OpenCPI_HDL_Infrastructure.pdf) section 5.2.
 
