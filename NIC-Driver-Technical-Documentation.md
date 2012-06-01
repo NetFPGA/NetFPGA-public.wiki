@@ -332,7 +332,9 @@ For the workers in NetFPGA, therefore, there is a very simple initialization pro
 
 3. Send workers the "initialization" command by reading the "Control-Op: Initialize" register in the worker's control space. If the return value is 0xCODE_4201 (in the driver, OCCP_SUCCESS_RESULT) then the initialization has succeeded. Otherwise it has failed.
 
-After successfully initializing the workers, the second step to getting OpenCPI operational is to configure the workers using their configuration space. For OpenCPI DMA engine used in the reference NIC, there are workers that must be configured (as shown in the OpenCPI DMA engine architectural diagram): SMA0, SMA1, DP0, and DP1. 
+After successfully initializing the workers, the second step to getting OpenCPI operational is to configure the workers using their configuration space. The third and final step will be to start the workers by reading their Control-Op: Start register.
+
+For OpenCPI DMA engine used in the reference NIC, the workers that must be configured are (as shown in the OpenCPI DMA engine architectural diagram): SMA0, SMA1, DP0, and DP1. 
 
 The configuration space for a Stream Message Adapter looks like the following:
 
