@@ -611,5 +611,24 @@ This completes the discussion on DMA architecture as it pertains to the implemen
 
 ## Packet Buffers, Structure and Management
 
-Here we go!
+There are two packet buffers in the driver. One is the RX buffer for receiving packets from the FPGA, and the other is the TX buffer for sending packets to the FPGA. While their use is slightly different between TX and RX, their structure is exactly the same:
+
+![](driver_rxtx_buffer.png)
+
+Here every packet in the buffer is accompanied by metadata and a flag. In the RX buffer for receiving packets, a flag of "1" indicates that the buffer is full with a packet ready to be sent up the networking stack. In the TX buffer for sending packets to the network, a flag of "1" indicates that the corresponding buffer is empty, ready to have a packet written to it for transmit. 
+
+Metadata for each packet consists of only two things, one is the length of the packet, in Bytes, and the other is something called "opCode". The name "opCode" comes from OpenCPI, however NetFPGA-10G's use of this field is to indicate to the reference NIC the destination interface of the packet. This is done differently for RX and for TX. For TX of packets to the network, the opCode field is set by the software to be the originating host interface (the reference NIC will then interpret this to mean "send the packet out of the corresponding network port". That is, host interface i corresponds to mac interface i). For RX of packets to the host, the opCode field is set by the hardware to be the destination host interface (the reference NIC already did the work of mapping from mac interface to host interface).
+
+The opCode field is encoded as follows:
+
+bit 0 - mac interface 0
+bit 1 - host interface 0
+bit 2 - mac interface 1
+bit 3 - host interface 1
+bit 4 - mac interface 2
+bit 5 - host interface 2
+bit 6 - mac interface 3
+bit 7 - host interface 3
+
+The driver is generally unaware of bits 0, 2, 4, and 6. These bits are used by the hardware. Software simply sets bits 1, 3, 5, and 7 on TX, and reads them from received packets from the hardware. As can be seen from the arrangement of bits, the reference NIC need merely perform a bit shift in one direction to perform the i-to-i mapping of ports.
 
