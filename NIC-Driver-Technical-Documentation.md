@@ -370,7 +370,7 @@ _...setup local buffer settings..._
 
 5. "lclMesgBufSize" (in driver: OcdpProperties.localBufferSize) is set to the size of the message buffers on the FPGA. This is a hardware configuration and for the reference NIC is 2048 Bytes (in the driver `DMA_BUF_SIZE`). It is the same for both DP0 and DP1.
 
-6. "lclMetaBufSize" (in driver: OcdpProperties.localMetadataSiz) is set to the size of the metadata required for each buffer. This is a hardware configuration and for the reference NIC is 16 Bytes (in the driver `sizeOf(OcdpMetadata)`). It is the same for both DP0 and DP1.
+6. "lclMetaBufSize" (in driver: OcdpProperties.localMetadataSize) is set to the size of the metadata required for each buffer. This is a hardware configuration and for the reference NIC is 16 Bytes (in the driver `sizeOf(OcdpMetadata)`). It is the same for both DP0 and DP1.
 
 _...setup remote buffer settings..._
 
