@@ -617,7 +617,7 @@ There are two packet buffers in the driver. One is the RX buffer for receiving p
 
 Here every packet in the buffer is accompanied by metadata and a flag. In the RX buffer for receiving packets, a flag of "1" indicates that the buffer is full with a packet ready to be sent up the networking stack. In the TX buffer for sending packets to the network, a flag of "1" indicates that the corresponding buffer is empty, ready to have a packet written to it for transmit. 
 
-Metadata for each packet consists of only two things, one is the length of the packet, in Bytes, and the other is something called "opCode". The name "opCode" comes from OpenCPI, however NetFPGA-10G's use of this field is to indicate to the reference NIC the destination interface of the packet. This is done differently for RX and for TX. For TX of packets to the network, the opCode field is set by the software to be the originating host interface (the reference NIC will then interpret this to mean "send the packet out of the corresponding network port". That is, host interface i corresponds to mac interface i). For RX of packets to the host, the opCode field is set by the hardware to be the destination host interface (the reference NIC already did the work of mapping from mac interface to host interface).
+Metadata for each packet consists of only two things, one is the length of the packet, in Bytes, and the other is something called "opCode". The name "opCode" comes from OpenCPI, however NetFPGA-10G's use of this field is to indicate to the reference NIC the desired destination interface of the packet. This is done differently for RX and for TX. For TX of packets to the network, the opCode field is set by the software to be the originating host interface (the reference NIC will then interpret this to mean "send the packet out of the corresponding network port". That is, host interface i corresponds to mac interface i). For RX of packets to the host, the opCode field is set by the hardware to be the destination host interface (the reference NIC already did the work of mapping from mac interface to host interface).
 
 The opCode field is encoded as follows:
 
@@ -632,5 +632,104 @@ bit 6 - mac interface 3
 bit 7 - host interface 3
 ```
 
-The driver is generally unaware of bits 0, 2, 4, and 6. These bits are used by the hardware. Software simply sets bits 1, 3, 5, and 7 on TX, and reads them from received packets from the hardware. As can be seen from the arrangement of bits, the reference NIC need merely perform a bit shift in one direction to perform the i-to-i mapping of ports.
+And uses the following macros in the software:
 
+```
+/* Interfaces Bitmasks. */
+#define OPCODE_CPU0     0x00000002
+#define OPCODE_CPU1     0x00000008
+#define OPCODE_CPU2     0x00000020
+#define OPCODE_CPU3     0x00000080
+#define OPCODE_CPU_ALL  0x000000AA
+
+#define OPCODE_MAC0     0x00000001
+#define OPCODE_MAC1     0x00000004
+#define OPCODE_MAC2     0x00000010
+#define OPCODE_MAC3     0x00000040
+#define OPCODE_MAC_ALL  0x00000055
+```
+
+The driver is in fact generally unaware of bits 0, 2, 4, and 6. These bits are used by the hardware. Software simply sets bits 1, 3, 5, and 7 on TX, and reads them from received packets from the hardware. As can be seen from the arrangement of bits, the reference NIC need merely perform a bit shift in one direction to perform the i-to-i mapping of ports.
+
+To keep track of the various pieces of packet buffers (packets, metadata, flags), the driver keeps pointers to these various things in a structure called a `dma_stream`, as described in the section on Driver and Device Initialization. The structure is reproduced here for convenience:
+
+```
+/* Bundle of variables to keep track of a unidirectional DMA stream. */
+struct dma_stream {
+    uint8_t             *buffers;
+    OcdpMetadata        *metadata;
+    volatile uint32_t   *flags;
+    volatile uint32_t   *doorbell;
+    uint32_t            buf_index;
+};
+```
+
+In addition to the buffers, metadata, and flags field, this structure also includes a doorbell field. This field is set during initialization to point to the fabDoneAvail register in the corresponding Data Plane's configuration space (see Driver and Device Initialization). but_index, on the other hand, indicates the index of the next available buffer to fill for TX, or indicates the index of the next available packet to receive for RX. 
+
+Here is an example of sending a packet:
+
+1. Use "buf_index" to index the packet array pointed to by "buffers" to write the packet into the packet buffer. This looks something like the following:
+```
+    /* Copy message into buffer. */
+    memcpy((void*)&tx_dma_stream.buffers[tx_dma_stream.buf_index * DMA_BUF_SIZE], data, len);
+```
+
+2. Write metadata (for instance, for a 64B packet coming from nf10_netdevs[1]):
+```
+    /* Fill out metadata. */
+    /* Length. */
+    tx_dma_stream.metadata[tx_dma_stream.buf_index].length = 64;
+    /* OpCode. */
+    tx_dma_stream.metadata[tx_dma_stream.buf_index].opCode = OPCODE_CPU1; //0x08
+```
+
+3. Set the flag to 0 to indicate the buffer is full:
+```
+    /* Set the buffer flag to full. */
+    tx_dma_stream.flags[tx_dma_stream.buf_index] = 0;
+```
+
+4. Ring the doorbell to tell the hardware a packet has been written to the buffer (this is done once and only once, no less, no more, for each packet written to the TX packet buffer):
+```
+    /* Tell hardware we filled a buffer. */
+    *tx_dma_stream.doorbell = 1;
+```
+
+5. Update the buf_index, rolling over if necessary (here, `dma_cpu_bufs` is the total number of packet buffers):
+```
+    /* Update the buffer index. */
+    if(++tx_dma_stream.buf_index == dma_cpu_bufs)
+        tx_dma_stream.buf_index = 0;
+```
+
+Here is an example of receiving a packet (suppose we used a polling mechanism to discover that a packet has filled the buffer indexed by buf_index for the RX buffer):
+
+1. Figure out which net_device to deliver the packet to:
+```
+    if(rx_dma_stream.metadata[buf_index].opCode) & OPCODE_CPU0)
+        dst_iface = 0;
+    else if(rx_dma_stream.metadata[buf_index].opCode) & OPCODE_CPU1)
+        dst_iface = 1;
+    else if(rx_dma_stream.metadata[buf_index].opCode) & OPCODE_CPU2)
+        dst_iface = 2;
+    else if(rx_dma_stream.metadata[buf_index].opCode) & OPCODE_CPU3)
+        dst_iface = 3;
+```
+
+2. Allocate a new socket buffer, put the packet in the buffer, set the socket buffer's net_device interface, and send the packet to the network stack:
+```
+        /* FIXME: Do I need to allocate any more room than this? Don't
+         * think so... snull driver has a +2 here */
+        skb = dev_alloc_skb(rx_dma_stream.metadata[buf_index].length);
+
+        memcpy( skb_put(skb, rx_dma_stream.metadata[buf_index].length),
+                (void*)&rx_dma_stream.buffers[buf_index * DMA_BUF_SIZE],
+                rx_dma_stream.metadata[buf_index].length);
+
+        skb->dev = nf10_netdevs[dst_iface];
+        skb->protocol = eth_type_trans(skb, nf10_netdevs[dst_iface]);
+
+        netif_receive_skb(skb);
+```
+
+3. 
