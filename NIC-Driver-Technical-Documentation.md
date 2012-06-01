@@ -308,3 +308,5 @@ Of special note in the control space for workers is the "Worker Control Register
 
 ![](opencpi_bar0_organization_control_regs_ctrl.png)
 
+Finally, the uppermost 64KB region of BAR0 is the "administration" region, whose usage is defined by OpenCPI and applies to the design as a whole. Its usage is irrelevant to the implementation of NetFPGA-10G and the driver, so an explanation of this is spared. The curious reader may refer to [OpenCPI_HDL_Infrastructure.pdf](https://github.com/opencpi/opencpi/raw/master/doc/OpenCPI_HDL_Infrastructure.pdf) section 5.2.
+
