@@ -453,7 +453,7 @@ struct dma_stream {
 };
 ```
 
-One other thing that the `struct dma_stream` structure contains is a field called "doorbell" which points to the "fabDoneAvail" register in the corresponding Data Plane's configuration space for that particular DMA Stream. While the section on Life of a Packet explains this more in detail, in short this doorbell is used to signal to the hardware the a packet has been placed in the buffer (for transmitting packets to the hardware) or to signal to the hardware that a packet has been emptied from the buffer (for receiving packets in the host). This mechanism keeps the hardware aware of when packets are ready to be received / transmitted.
+One other thing that the `struct dma_stream` structure contains is a field called "doorbell" which points to the "fabDoneAvail" register in the corresponding Data Plane's configuration space for that particular DMA Stream. While the section on Packet Buffers, Structure and Management explains this more in detail, in short this doorbell is used to signal to the hardware the a packet has been placed in the buffer (for transmitting packets to the hardware) or to signal to the hardware that a packet has been emptied from the buffer (for receiving packets in the host). This mechanism keeps the hardware aware of when packets are ready to be received / transmitted.
 
 Setting up this structure involves the following:
 
