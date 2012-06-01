@@ -281,7 +281,179 @@ Now the driver can allocate DMA accessible regions, and it does so using the fun
 
 `DMA_CPU_BUFS` is the ideal number of buffers to allocate, and `MIN_DMA_CPU_BUFS` is the minimum number that the driver can reasonable work with. At the time of writing `DMA_CPU_BUFS` is equal to 32,768 and `MIN_DMA_CPU_BUFS` is equal to 1. `DMA_BUF_SIZE` is determined by the DMA engine in the FPGA, and at the time of writing is 2048 (Bytes). Since `DMA_CPU_BUFS`*`DMA_BUF_SIZE` is roughly equal to 64MB of space and since this is quite a large contiguous space to ask for, the call to `dma_alloc_coherent()` is not guaranteed to succeed. Therefore the code runs in a loop trying smaller and smaller sizes, reducing by a half the requested size in `dma_region_size` each time allocation fails. Upon success the variables `tx_dma_reg_va`, `tx_dma_reg_pa`, `rx_dma_reg_va`, and `rx_dma_reg_pa` contain the regions' virtual and physical addresses, respectively.
 
-Now that the `probe()` function has the DMA regions allocated in host memory, and also has access to the card's BAR0 MMIO region, it is ready to begin initializing and configuring the DMA engine in the FPGA hardware. Before going into how this process works, a brief aside on the hardware architecture of the DMA engine on chip is called for.
+Now that the `probe()` function has the DMA regions allocated in host memory, and also has access to the card's BAR0 MMIO region, it is ready to begin initializing and configuring the DMA engine in the FPGA hardware. 
+
+NOTE: The reader is advised at this point to read the section entitled "DMA Engine Architecture, Starting the Engine" before going further. This section provides the necessary background to understand the code that follows for initialization of the DMA Engine.
+
+First, the driver sets up some useful data structures for accessing various parts of the BAR0 MMIO region of the device. First is the variable `occp`.
+
+```
+    /* Now we begin to structure the BAR0 MMIO region as the set of control and status
+     * registers that it is. Once we setup this structure, then we proceed to reset,
+     * initialize, and then start the hardware components. */
+
+    occp        = (OccpSpace *)bar0_base_va;
+```
+
+Here the variable `occp` is of type `struct OccpSpace`, and is the top-level structure for the BAR0 memory region, whose structure is documented in the section for DMA Architecture. For convenience the `struct OccpSpace` definition is copied here from `occp.h`:
+
+```
+typedef struct {
+    OccpAdminRegisters admin;
+    uint8_t pad[OCCP_ADMIN_SIZE - sizeof(OccpAdminRegisters)];
+    OccpWorker worker[OCCP_MAX_WORKERS];
+    uint8_t config[OCCP_MAX_WORKERS][OCCP_WORKER_CONFIG_SIZE];
+} OccpSpace;
+
+typedef struct {
+    OccpWorkerRegisters control;
+    uint8_t pad[OCCP_WORKER_CONTROL_SIZE - sizeof(OccpWorkerRegisters)];
+} OccpWorker;
+
+typedef struct {
+    const uint32_t
+        initialize,
+        start,
+        stop,
+        release,
+        test,
+        beforeQuery,
+        afterConfigure,
+        reserved7,
+        status;
+    uint32_t
+        control;
+    const uint32_t
+        lastConfig;
+    uint32_t
+        clearError,
+        pageWindow,
+        reserved[3];
+} OccpWorkerRegisters;
+```
+
+Continuing on, `occp` is used to setup the following:
+
+```
+    dp0_props   = (OcdpProperties *)occp->config[WORKER_DP0];
+    dp1_props   = (OcdpProperties *)occp->config[WORKER_DP1];
+    sma0_props  = (uint32_t *)occp->config[WORKER_SMA0];
+    sma1_props  = (uint32_t *)occp->config[WORKER_SMA1];
+    bias_props  = (uint32_t *)occp->config[WORKER_BIAS];
+
+    dp0_regs    = &occp->worker[WORKER_DP0].control,
+    dp1_regs    = &occp->worker[WORKER_DP1].control,
+    sma0_regs   = &occp->worker[WORKER_SMA0].control,
+    sma1_regs   = &occp->worker[WORKER_SMA1].control,
+    bias_regs   = &occp->worker[WORKER_BIAS].control;
+```
+
+The `*_props` variables all point to their respective worker configuration spaces. `*_regs` point to the workers corresponding control region of BAR0 (not to be confused with the 'control' register within that region).
+
+The NetFPGA worker's pointers are also setup here:
+
+```
+    nf10_regs   = (uint32_t *)occp->config[WORKER_NF10];
+    nf10_ctrl   = &occp->worker[WORKER_NF10].control;
+```
+
+Here, however, since the NetFPGA-10G device subscribes to a different model than the rest of the OpenCPI workers, `nf10_regs` points to it's configuration space (since this is its space for register access), and `nf10_ctrl` points to the configure space as defined in the section on DMA Architecture.
+
+After setting up the variables, the workers are put into reset, and at the same time their timeout values are set:
+
+```
+    /* Assert reset. */
+    dp0_regs->control   = OCCP_LOG_TIMEOUT;
+    dp1_regs->control   = OCCP_LOG_TIMEOUT;
+    sma0_regs->control  = OCCP_LOG_TIMEOUT;
+    sma1_regs->control  = OCCP_LOG_TIMEOUT;
+    bias_regs->control  = OCCP_LOG_TIMEOUT;
+    nf10_ctrl->control  = OCCP_LOG_TIMEOUT;
+```
+
+At the time of writing `OCCP_LOG_TIMEOUT` is set to 30, which is equal to roughly 8.5 seconds. 
+
+Following on the workers are then taken out of reset:
+
+```
+    /* Take out of reset. */
+    dp0_regs->control   = OCCP_CONTROL_ENABLE | OCCP_LOG_TIMEOUT;
+    dp1_regs->control   = OCCP_CONTROL_ENABLE | OCCP_LOG_TIMEOUT;
+    sma0_regs->control  = OCCP_CONTROL_ENABLE | OCCP_LOG_TIMEOUT;
+    sma1_regs->control  = OCCP_CONTROL_ENABLE | OCCP_LOG_TIMEOUT;
+    bias_regs->control  = OCCP_CONTROL_ENABLE | OCCP_LOG_TIMEOUT;
+    nf10_ctrl->control  = OCCP_CONTROL_ENABLE | OCCP_LOG_TIMEOUT;
+```
+
+And then the workers are initialized by reading their Control-Op: Initialize registers as follows:
+
+```
+    dp0_regs->initialize 
+    dp1_regs->initialize 
+    sma0_regs->initialize
+    sma1_regs->initialize
+    bias_regs->initialize
+    nf10_ctrl->initialize
+```
+
+In actual code the return values of these calls is made against OCCP_SUCCESS_RESULT to check for errors. 
+
+If no errors result, then configuration of the workers can proceed. The driver does that as follows, as explained in the section DMA Engine Architecture, Starting the Engine (the reader is asked to reference that section of documentation in understanding this section of code).
+
+```
+    /* Configure workers. */
+
+    *sma0_props = 1;
+    *bias_props = 0;
+    *sma1_props = 2;
+
+    dp0_props->nLocalBuffers     = DMA_FPGA_BUFS;
+    dp0_props->nRemoteBuffers     = dma_cpu_bufs;
+    dp0_props->localBufferBase     = 0;
+    dp0_props->localMetadataBase     = DMA_FPGA_BUFS * DMA_BUF_SIZE;
+    dp0_props->localBufferSize     = DMA_BUF_SIZE;
+    dp0_props->localMetadataSize     = sizeof(OcdpMetadata);
+    dp0_props->memoryBytes        = 32*1024; /* FIXME: What is this?? */
+    dp0_props->remoteBufferBase    = (uint32_t)tx_dma_reg_pa;
+    dp0_props->remoteMetadataBase    = (uint32_t)tx_dma_reg_pa + dma_cpu_bufs * DMA_BUF_SIZE;
+    dp0_props->remoteBufferSize    = DMA_BUF_SIZE;
+    dp0_props->remoteMetadataSize    = sizeof(OcdpMetadata);
+    dp0_props->remoteFlagBase    = (uint32_t)tx_dma_reg_pa + (DMA_BUF_SIZE + sizeof(OcdpMetadata)) * dma_cpu_bufs;
+    dp0_props->remoteFlagPitch    = sizeof(uint32_t);
+    dp0_props->control        = OCDP_CONTROL(OCDP_CONTROL_CONSUMER, OCDP_ACTIVE_MESSAGE);
+
+    dp1_props->nLocalBuffers     = DMA_FPGA_BUFS;
+    dp1_props->nRemoteBuffers     = dma_cpu_bufs;
+    dp1_props->localBufferBase     = 0;
+    dp1_props->localMetadataBase     = DMA_FPGA_BUFS * DMA_BUF_SIZE;
+    dp1_props->localBufferSize     = DMA_BUF_SIZE;
+    dp1_props->localMetadataSize     = sizeof(OcdpMetadata);
+    dp1_props->memoryBytes        = 32*1024; /* FIXME: What is this?? */
+    dp1_props->remoteBufferBase    = (uint32_t)rx_dma_reg_pa;
+    dp1_props->remoteMetadataBase    = (uint32_t)rx_dma_reg_pa + dma_cpu_bufs * DMA_BUF_SIZE;
+    dp1_props->remoteBufferSize    = DMA_BUF_SIZE;
+    dp1_props->remoteMetadataSize    = sizeof(OcdpMetadata);
+    dp1_props->remoteFlagBase    = (uint32_t)rx_dma_reg_pa + (DMA_BUF_SIZE + sizeof(OcdpMetadata)) * dma_cpu_bufs;
+    dp1_props->remoteFlagPitch    = sizeof(uint32_t);
+    dp1_props->control        = OCDP_CONTROL(OCDP_CONTROL_PRODUCER, OCDP_ACTIVE_MESSAGE);
+```
+
+As far as setting the addresses for the DMA Buffers, DMA Metadata, and DMA flags, please see the section on Packet Buffers, Structure and Management for a further description of these structures.
+
+Other than this, the code here does one other thing, which is to setup two convenience structures called `tx_dma_stream` and `rx_dma_stream`, which contain pointers to the DMA buffers, DMa Metadata, DMA flags, and also an index to the next free buffer to fill / next full buffer to empty. The structure is as follows:
+
+```
+/* Bundle of variables to keep track of a unidirectional DMA stream. */
+struct dma_stream {
+    uint8_t             *buffers;
+    OcdpMetadata        *metadata;
+    volatile uint32_t   *flags;
+    volatile uint32_t   *doorbell;
+    uint32_t            buf_index;
+};
+```
+
+One other thing that the `struct dma_stream` structure contains is a field called "doorbell" which points to the 
 
 ## DMA Engine Architecture, Starting the Engine
 The NetFPGA-10G reference NIC's DMA engine is the product of a very specific application of a technology called OpenCPI (see [OpenCPI](http://opencpi.org) website for full details, particularly the [Documentation](http://opencpi.org/documentation.php) section for technical details outside of what's mentioned here). In short, OpenCPI, or Open Component Portability Infrastructure, is a general framework for "glueing" together IP of both hardware and software variety in a seamless way by leveraging a consistent set of interface standards. Each piece of IP is called a "worker" in OpenCPI terminology, and a network of workers stitch together to form a design. It is entirely open-source and its IP library of workers is actively used in both commercial and governmental applications. For the NetFPGA-10G reference NIC application, the OpenCPI framework was used to compose a PCIe DMA communication path between the driver and the NetFPGA-10G application residing on the FPGA. In the FPGA the design looks like the following network of workers:
