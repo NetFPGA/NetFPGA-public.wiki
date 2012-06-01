@@ -356,6 +356,8 @@ In the register list above, the prefix "lcl" refers to local (i.e. FPGA) side bu
 
 Therefore, while not going into all the details (for that the curious reader is directed to [OpenCPI_HDL_Infrastructure.pdf](https://github.com/opencpi/opencpi/raw/master/doc/OpenCPI_HDL_Infrastructure.pdf) section 6.2), the basic configuration of this space is as follows:
 
+_...setup directionality settings..._
+
 1. "dpControl" must be set to 0x9 for DP0 and 0x5 for DP1 (this sets the directionality of the Data Plane worker. See [OpenCPI_HDL_Infrastructure.pdf](https://github.com/opencpi/opencpi/raw/master/doc/OpenCPI_HDL_Infrastructure.pdf) section 6.2.3)
 
 _...setup local buffer settings..._
@@ -372,18 +374,23 @@ _...setup local buffer settings..._
 
 _...setup remote buffer settings..._
 
-7. fabMesgBase is set to the physical address of a packet buffer in host memory. For DP0 this is the packet buffer containing packets destined for the FPGA (TX packet buffer in driver terms). For DP1 this is the packet buffer containing packets destined for the host (RX packet buffer in driver terms). When operating DP0 will DMA messages from its configured fabMesgBase address to its local buffers. DP1 however will DMA message from its local buffers to its configured fabMesgBase address. Please see the section on Packet Buffers, Structure and Management for more details.
+7. fabNumBufs is set to the number of buffers in the host memory for this data plane. In the driver, what this is set to is dependent on how much space the driver was able to allocate for the RX and TX packet buffers. For DP0 this is the number of buffers in the TX DMA region, and for DP1 this is the number of buffers in the RX DMA Region.
 
-8. fabMetaBase is set to the physical address in host memory of the metadata for the packets in fabMesgBase. For DP0 this is the metadata is incoming packets to the FPGA, and for DP1 this is the metadata for outgoing packets to the host. Please see the section on Packet Buffers, Structure and Management for more details.
+8. fabMesgBase is set to the physical address of a packet buffer in host memory. For DP0 this is the packet buffer containing packets destined for the FPGA (TX packet buffer in driver terms). For DP1 this is the packet buffer containing packets destined for the host (RX packet buffer in driver terms). When operating DP0 will DMA messages from its configured fabMesgBase address to its local buffers. DP1 however will DMA message from its local buffers to its configured fabMesgBase address. Please see the section on Packet Buffers, Structure and Management for more details.
 
-9. fabMesgSize is the size of the buffers in fabMesgBase. This is hardware configured, and for the reference NIC is 2048 Bytes (as `DMA_BUF_SIZE` in the driver). It is the same for DP0 and DP1.
+9. fabMetaBase is set to the physical address in host memory of the metadata for the packets in fabMesgBase. For DP0 this is the metadata is incoming packets to the FPGA, and for DP1 this is the metadata for outgoing packets to the host. Please see the section on Packet Buffers, Structure and Management for more details.
 
-10. fabMetaSize is the size of metadata. Hardware configured to 16B (`sizeOf(OccpMetadata)`) in the driver. It is the same for DP0 and DP1.
+10. fabMesgSize is the size of the buffers in fabMesgBase. This is hardware configured, and for the reference NIC is 2048 Bytes (as `DMA_BUF_SIZE` in the driver). It is the same for DP0 and DP1.
 
-11. fabFlowBase is set to the physical address in host memory of the set of flags indicating the fullness/emptiness of each buffer at fabMesgBase. For DP0 this is for incoming packets to the FPGA, and for DP1 this is for outgoing packets to the host. Please refer to the section on Packet Buffers, Structure and Management for more details.
+11. fabMetaSize is the size of metadata. Hardware configured to 16B (`sizeOf(OccpMetadata)`) in the driver. It is the same for DP0 and DP1.
 
-12. fabFlowSize is set to the amount of Bytes used per flag in the section for flags as pointed to by fabFlowBase. Please refer to the section on Packet Buffers, Structure and Management for more details.
+12. fabFlowBase is set to the physical address in host memory of the set of flags indicating the fullness/emptiness of each buffer at fabMesgBase. For DP0 this is for incoming packets to the FPGA, and for DP1 this is for outgoing packets to the host. Please refer to the section on Packet Buffers, Structure and Management for more details.
 
+13. fabFlowSize is set to the amount of Bytes used per flag in the section for flags as pointed to by fabFlowBase. Please refer to the section on Packet Buffers, Structure and Management for more details.
+
+_...setting misc..._
+
+14. bufferExtent is set to the total amount of memory in the local buffers. It is hardware configured and for the reference NIC is 32KB.
 
 
 
