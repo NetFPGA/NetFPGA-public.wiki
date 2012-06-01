@@ -336,9 +336,13 @@ After successfully initializing the workers, the second step to getting OpenCPI 
 
 The configuration space for a Stream Message Adapter looks like the following:
 
+![](opencpi_bar0_organization_config_sma.png)
 
+The only part of this configuration space that the driver needs to be concerned about is the first register "smaCtrl", which must be set to 1 for SMA0 and to 2 for SMA1. As the diagram above explains, the meaning of the configuration pertains to the type of interface conversion being requested (different depending on the directionality of data flow with respect to the NetFPGA worker). Other than this configuration bit, no other configuration is necessary for the SMA workers.
 
+The configuration space for a Data Plane is much more complicated, and looks like this:
 
+![](opencpi_bar0_organization_config_dp.png)
 
 Finally, the uppermost 64KB region of BAR0 is the "administration" region, whose usage is defined by OpenCPI and applies to the design as a whole. Its usage is irrelevant to the implementation of NetFPGA-10G and the driver, so an explanation of this is spared. The curious reader may refer to [OpenCPI_HDL_Infrastructure.pdf](https://github.com/opencpi/opencpi/raw/master/doc/OpenCPI_HDL_Infrastructure.pdf) section 5.2.
 
