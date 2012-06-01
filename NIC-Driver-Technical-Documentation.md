@@ -718,8 +718,6 @@ Here is an example of receiving a packet (suppose we used a polling mechanism to
 
 2. Allocate a new socket buffer, put the packet in the buffer, set the socket buffer's net_device interface, and send the packet to the network stack:
 ```
-        /* FIXME: Do I need to allocate any more room than this? Don't
-         * think so... snull driver has a +2 here */
         skb = dev_alloc_skb(rx_dma_stream.metadata[buf_index].length);
 
         memcpy( skb_put(skb, rx_dma_stream.metadata[buf_index].length),
