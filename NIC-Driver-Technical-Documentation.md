@@ -621,6 +621,7 @@ Metadata for each packet consists of only two things, one is the length of the p
 
 The opCode field is encoded as follows:
 
+```
 bit 0 - mac interface 0
 bit 1 - host interface 0
 bit 2 - mac interface 1
@@ -629,6 +630,7 @@ bit 4 - mac interface 2
 bit 5 - host interface 2
 bit 6 - mac interface 3
 bit 7 - host interface 3
+```
 
 The driver is generally unaware of bits 0, 2, 4, and 6. These bits are used by the hardware. Software simply sets bits 1, 3, 5, and 7 on TX, and reads them from received packets from the hardware. As can be seen from the arrangement of bits, the reference NIC need merely perform a bit shift in one direction to perform the i-to-i mapping of ports.
 
