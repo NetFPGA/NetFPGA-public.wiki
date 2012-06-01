@@ -358,39 +358,39 @@ Therefore, while not going into all the details (for that the curious reader is 
 
 _...setup directionality settings..._
 
-1. "dpControl" must be set to 0x9 for DP0 and 0x5 for DP1 (this sets the directionality of the Data Plane worker. See [OpenCPI_HDL_Infrastructure.pdf](https://github.com/opencpi/opencpi/raw/master/doc/OpenCPI_HDL_Infrastructure.pdf) section 6.2.3)
+1. "dpControl" (in driver: OcdpProperties.control) (must be set to 0x9 for DP0 and 0x5 for DP1 (this sets the directionality of the Data Plane worker. See [OpenCPI_HDL_Infrastructure.pdf](https://github.com/opencpi/opencpi/raw/master/doc/OpenCPI_HDL_Infrastructure.pdf) section 6.2.3)
 
 _...setup local buffer settings..._
 
-2. lclNumBufs must be set to the number of local buffers given to the worker on the FPGA (this is set at hardware configuration time and for the reference NIC is equal to 4. The driver names this value `DMA_FPGA_BUFS`). It is the same for both DP0 and DP1.
+2. "lclNumBufs" (in driver: OcdpProperties.nLocalBuffers) must be set to the number of local buffers given to the worker on the FPGA (this is set at hardware configuration time and for the reference NIC is equal to 4. The driver names this value `DMA_FPGA_BUFS`). It is the same for both DP0 and DP1.
 
-3. lclMesgBase must be set to 0. It is the same for both DP0 and DP1.
+3. "lclMesgBase" (in driver: OcdpProperties.localBufferBase) must be set to 0. It is the same for both DP0 and DP1.
 
-4. lclMetaBase is set to point just past the local buffers. In driver terms this is set to point to `DMA_FPGA_BUFS`*`DMA_BUF_SIZE`. It is the same for both DP0 and DP1.
+4. "lclMetaBase" (in driver: OcdpProperties.localMetadataBase) is set to point just past the local buffers. In driver terms this is set to point to `DMA_FPGA_BUFS`*`DMA_BUF_SIZE`. It is the same for both DP0 and DP1.
 
-5. lclMesgBufSize is set to the size of the message buffers on the FPGA. This is a hardware configuration and for the reference NIC is 2048 Bytes (in the driver `DMA_BUF_SIZE`). It is the same for both DP0 and DP1.
+5. "lclMesgBufSize" (in driver: OcdpProperties.localBufferSize) is set to the size of the message buffers on the FPGA. This is a hardware configuration and for the reference NIC is 2048 Bytes (in the driver `DMA_BUF_SIZE`). It is the same for both DP0 and DP1.
 
-6. lclMetaBufSize is set to the size of the metadata required for each buffer. This is a hardware configuration and for the reference NIC is 16 Bytes (in the driver `sizeOf(OcdpMetadata)`). It is the same for both DP0 and DP1.
+6. "lclMetaBufSize" (in driver: OcdpProperties.localMetadataSiz) is set to the size of the metadata required for each buffer. This is a hardware configuration and for the reference NIC is 16 Bytes (in the driver `sizeOf(OcdpMetadata)`). It is the same for both DP0 and DP1.
 
 _...setup remote buffer settings..._
 
-7. fabNumBufs is set to the number of buffers in the host memory for this data plane. In the driver, what this is set to is dependent on how much space the driver was able to allocate for the RX and TX packet buffers. For DP0 this is the number of buffers in the TX DMA region, and for DP1 this is the number of buffers in the RX DMA Region.
+7. "fabNumBufs" (in driver: OcdpProperties.nRemoteBuffers) is set to the number of buffers in the host memory for this data plane. In the driver, what this is set to is dependent on how much space the driver was able to allocate for the RX and TX packet buffers. For DP0 this is the number of buffers in the TX DMA region, and for DP1 this is the number of buffers in the RX DMA Region.
 
-8. fabMesgBase is set to the physical address of a packet buffer in host memory. For DP0 this is the packet buffer containing packets destined for the FPGA (TX packet buffer in driver terms). For DP1 this is the packet buffer containing packets destined for the host (RX packet buffer in driver terms). When operating DP0 will DMA messages from its configured fabMesgBase address to its local buffers. DP1 however will DMA message from its local buffers to its configured fabMesgBase address. Please see the section on Packet Buffers, Structure and Management for more details.
+8. "fabMesgBase" (in driver: OcdpProperties.remoteBufferBase) is set to the physical address of a packet buffer in host memory. For DP0 this is the packet buffer containing packets destined for the FPGA (TX packet buffer in driver terms). For DP1 this is the packet buffer containing packets destined for the host (RX packet buffer in driver terms). When operating DP0 will DMA messages from its configured fabMesgBase address to its local buffers. DP1 however will DMA message from its local buffers to its configured fabMesgBase address. Please see the section on Packet Buffers, Structure and Management for more details.
 
-9. fabMetaBase is set to the physical address in host memory of the metadata for the packets in fabMesgBase. For DP0 this is the metadata is incoming packets to the FPGA, and for DP1 this is the metadata for outgoing packets to the host. Please see the section on Packet Buffers, Structure and Management for more details.
+9. "fabMetaBase" (in driver: OcdpProperties.remoteMetadataBase) is set to the physical address in host memory of the metadata for the packets in fabMesgBase. For DP0 this is the metadata is incoming packets to the FPGA, and for DP1 this is the metadata for outgoing packets to the host. Please see the section on Packet Buffers, Structure and Management for more details.
 
-10. fabMesgSize is the size of the buffers in fabMesgBase. This is hardware configured, and for the reference NIC is 2048 Bytes (as `DMA_BUF_SIZE` in the driver). It is the same for DP0 and DP1.
+10. "fabMesgSize" (in driver: OcdpProperties.remoteBufferSize) is the size of the buffers in fabMesgBase. This is hardware configured, and for the reference NIC is 2048 Bytes (as `DMA_BUF_SIZE` in the driver). It is the same for DP0 and DP1.
 
-11. fabMetaSize is the size of metadata. Hardware configured to 16B (`sizeOf(OccpMetadata)`) in the driver. It is the same for DP0 and DP1.
+11. "fabMetaSize" (in driver: OcdpProperties.remoteMetadataSize) is the size of metadata. Hardware configured to 16B (`sizeOf(OccpMetadata)`) in the driver. It is the same for DP0 and DP1.
 
-12. fabFlowBase is set to the physical address in host memory of the set of flags indicating the fullness/emptiness of each buffer at fabMesgBase. For DP0 this is for incoming packets to the FPGA, and for DP1 this is for outgoing packets to the host. Please refer to the section on Packet Buffers, Structure and Management for more details.
+12. "fabFlowBase" (in driver: OcdpProperties.remoteFlagBase) is set to the physical address in host memory of the set of flags indicating the fullness/emptiness of each buffer at fabMesgBase. For DP0 this is for incoming packets to the FPGA, and for DP1 this is for outgoing packets to the host. Please refer to the section on Packet Buffers, Structure and Management for more details.
 
-13. fabFlowSize is set to the amount of Bytes used per flag in the section for flags as pointed to by fabFlowBase. Please refer to the section on Packet Buffers, Structure and Management for more details.
+13. "fabFlowSize" (in driver: OcdpProperties.remoteFlagPitch) is set to the amount of Bytes used per flag in the section for flags as pointed to by fabFlowBase. Please refer to the section on Packet Buffers, Structure and Management for more details.
 
 _...setting misc..._
 
-14. bufferExtent is set to the total amount of memory in the local buffers. It is hardware configured and for the reference NIC is 32KB.
+14. "bufferExtent" (in driver: OcdpProperties.memoryBytes) is set to the total amount of memory in the local buffers. It is hardware configured and for the reference NIC is 32KB.
 
 
 
