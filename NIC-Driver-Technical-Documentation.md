@@ -6,7 +6,6 @@ This documentation on the NetFPGA-10G Reference NIC Linux Driver covers the foll
 * DMA Engine Architecture, Starting the Engine
 * Packet Buffers, Structure and Management
 * Life of a Packet, Receiving and Transmitting
-* Polling for Packets
 * Reading and Writing Registers
 
 # Foreword: Documentation Scope and Audience
