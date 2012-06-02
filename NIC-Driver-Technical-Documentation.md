@@ -907,7 +907,7 @@ If all packets have been received in this round, NAPI requires us to make a call
 
 If, on the other hand, there are still more packets left, NAPI requires us to tell it the number of packets that we sent up to the kernel (this is kept track of by `n_rx` in the `nf10_napi_struct_poll()` function). In the driver, this is always equal to `budget` in this case.
 
-This completes the discussion on receiving packets in the driver. As a side note, if interrupts become available from the hardware in the future, the timer based polling mechanism above can be replaced by registering an interrupt handler, which before scheduling NAPI should first disable interrupts from the card. When after so many rounds of receiving packets the RX buffer is finally drained, interrupts should then be re-enabled, thereby taking utilizing the interrupt mitigation feature of NAPI, preventing the driver from being inundated with interrupts.
+This completes the discussion on receiving packets in the driver. As a side note, if interrupts become available from the hardware in the future, the timer based polling mechanism above can be replaced by registering an interrupt handler, which before scheduling NAPI should first disable interrupts from the card. When after so many rounds of receiving packets the RX buffer is finally drained, interrupts should then be re-enabled, thereby utilizing the interrupt mitigation feature of NAPI, preventing the driver from being inundated with interrupts.
 
 ## Reading and Writing Registers
 This section documents how registers in the NetFPGA-10G design are read and written.
