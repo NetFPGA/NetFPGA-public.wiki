@@ -785,7 +785,7 @@ As described in the section Driver and Device Initialization, a NAPI structure i
     add_timer(&rx_poll_timer);
 ```
 
-Here `jiffies` is a measure of the current time in the kernel, and `RX_POLL_INTERVAL` is the number of jiffies in the future the timer should fire. At the time of writing `RX_POLL_INTERVAL` is set to 1 to poll at the fastest possible rate. The length of a jiffy varies by machine (see [Here](http://en.wikipedia.org/wiki/Jiffy_(time))) but is likely on the order of 1's of milliseconds. 
+Here `jiffies` is a measure of the current time in the kernel, and `RX_POLL_INTERVAL` is the number of jiffies in the future the timer should fire. At the time of writing `RX_POLL_INTERVAL` is set to 1 to poll at the fastest possible rate. The length of a jiffy varies by machine (see http://en.wikipedia.org/wiki/Jiffy_(time)) but is likely on the order of 1's of milliseconds. 
 
 `rx_poll_timer` is initialized as a global at the top of nf10_eth_driver_main.c:
 
