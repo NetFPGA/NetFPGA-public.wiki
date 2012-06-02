@@ -848,7 +848,7 @@ This section documents how registers in the NetFPGA-10G design are read and writ
 
 In the driver, userspace applications are given access to the NetFPGA-10G design's registers through the Generic Netlink commands `genl_cmd_reg_rd` and `genl_cmd_reg_wr`. Most of what these functions do pertains to GENL message handling and is unrelated to actually reading and writing registers. The curious reader is referred [here](http://www.linuxfoundation.org/collaborate/workgroups/networking/genericnetlinkhowto) for more details on how that works. This section of documentation, rather, is primarily focused on the aspect of reading and writing NetFPGA-10G registers in the driver. Snippets of code from these functions is therefore presented here to help in describing this.
 
-Firstly, as described in the section on DMA Engine Architecture, the NetFPGA design on the chip technically only has 1MB of configuration space in BAR0 in which software can read and write registers. Since this 1MB was too limiting for many NetFPGA applications, a key-holing mechanism was implemented to expand this 1MB (20 bits of address space) to 4GB (32 bits of address space) by adding a 12 bit page register to the NetFPGA-10G worker's 64KB of control space:
+Firstly, as described in the section on DMA Engine Architecture, the NetFPGA design on the chip technically only has 1MB of configuration space in BAR0 in which software can read and write registers. Since this 1MB was too limiting for many NetFPGA applications, a key-holing mechanism was implemented to expand this 1MB (20 bits of address space) to 4GB (32 bits of address space) by adding a 12 bit page register to the NetFPGA-10G worker's 64KB of control space (In looking at this structure please reference the diagram on control space layout for workers from the section DMA Engine Architecture. In that diagram no pageWindow register exists, as this feature was added later on.):
 
 ```
 typedef struct {
@@ -873,9 +873,40 @@ typedef struct {
 } OccpWorkerRegisters;
 ```
 
+This register is "sticky" in the sense that after having written to it the designed 12-bit page address, all writes into the worker's configuration space have this page address as the upper 12 bits of the 32 bit register address.
+
+Therefore in accessing registers in the functions `genl_cmd_reg_rd` and `genl_cmd_reg_wr`, the first step is to calculate the page address and offset of the register:
+
 ```
     /* Calculate page and offset. */
     reg_addr        = *(uint32_t*)nla_data(na);
     reg_addr_page   = reg_addr / OCCP_WORKER_CONFIG_SIZE;
     reg_addr_offset = reg_addr % OCCP_WORKER_CONFIG_SIZE;
 ```
+
+The first line `*(uint32_t*)nla_data(na);` simply extracts the register address argument out of the argument array to the Generic Netlink function. The second two lines use `OCCP_WORKER_CONFIG_SIZE` (that is, 1MB) in calculating the page address and offset.
+
+The next step is to set the page register, which is done as follows:
+
+```
+    /* Set page register. */
+    nf10_ctrl->pageWindow = reg_addr_page;
+```
+
+Finally, to read from a register:
+
+```
+    /* Go get the register value! */
+    reg_val = nf10_regs[(reg_addr_offset >> 2)];
+```
+
+And to write to a register:
+
+```
+    /* Go write the register value! */
+    nf10_regs[(reg_addr_offset >> 2)] = reg_val;
+```
+
+The important thing to note here is that registers access must be byte aligned, and so when indexing the nf10_regs array the least significant two bits are chopped off.
+
+This concludes the section on register reading and writing.
