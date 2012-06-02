@@ -669,11 +669,11 @@ In addition to the buffers, metadata, and flags field, this structure also inclu
 Lastly, the `struct dma_stream`'s but_index field indicates the index of the next available buffer to fill for TX, or indicates the index of the next available packet to receive for RX. For example of how this all works, see the section on Life of a Packet, Receiving and Transmitting.
 
 ## Life of a Packet, Receiving and Transmitting
-This section goes through an example of sending a packet, and an example of receiving a packet using code snippets from the driver.
+This section goes through an example of sending a packet, and an example of receiving a packet using code snippets from the driver. Note: before reading this section, it would be helpful to first read the section on Packet Buffers, Structure and Management. 
 
 Here is an example of sending a packet:
 
-1. Use "buf_index" to index the packet array pointed to by "buffers" to write the packet into the packet buffer. This looks something like the following:
+1. Use "buf_index" of `tx_dma_stream` to index the packet array pointed to by "buffers" to write the packet into the packet buffer. This looks something like the following:
 ```
     /* Copy message into buffer. */
     memcpy((void*)&tx_dma_stream.buffers[tx_dma_stream.buf_index * DMA_BUF_SIZE], data, len);
@@ -707,7 +707,7 @@ Here is an example of sending a packet:
         tx_dma_stream.buf_index = 0;
 ```
 
-Here is an example of receiving a packet (suppose we used a polling mechanism to discover that a packet has filled the buffer indexed by buf_index for the RX buffer):
+Here is an example of receiving a packet (suppose we used a polling mechanism to discover that a packet has filled the buffer indexed by buf_index of `rx_dma_stream` for the RX buffer):
 
 1. Figure out which net_device to deliver the packet to:
 ```
