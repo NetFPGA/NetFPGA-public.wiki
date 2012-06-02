@@ -868,7 +868,7 @@ Packet receiving works in the following steps:
         nf10_netdevs[dst_iface]->stats.rx_bytes += rx_dma_stream.metadata[buf_index].length;
 ```
 
-4. Write a 0 to the flags field to indicate that the buffer had been emptied.
+4. Write a 0 to the flags field to indicate that the buffer has been emptied.
 ```
         /* Mark the buffer as empty. */
         rx_dma_stream.flags[buf_index] = 0;
