@@ -7,8 +7,8 @@ This documentation on the NetFPGA-10G Reference NIC Linux Driver covers the foll
 * Packet Buffers, Structure and Management
 * Life of a Packet, Receiving and Transmitting
 * Polling for Packets
-* Locks in the Driver
 * Reading and Writing Registers
+* Locks in the Driver
 
 # Foreword: Documentation Scope and Audience
 The purpose of this documentation is to provide a technical overview of the most important components of the driver, primarily focusing on aspects particular to its implementation for NetFPGA-10G. While general kernel interfaces and common data structures have not been of primary concern in the scope of this document, references have been made where possible for the unfamiliar reader. The ideal audience for this documentation, therefore, would have some degree of experience with writing Linux network drivers, although such experience is not required to understand the majority of the contents.
@@ -842,3 +842,40 @@ If all packets have been received in this round, NAPI requires us to make a call
 If, on the other hand, there are still more packets left, NAPI requires us to tell it the number of packets that we sent up to the kernel (this is kept track of by `n_rx` in the `nf10_napi_struct_poll()` function). In the driver, this is always equal to `budget` in this case.
 
 This completes the discussion of polling in the driver. If interrupts become available from the hardware in the future, the timer based polling mechanism above can be replaced by registering an interrupt handler, which before scheduling NAPI should first disable interrupts from the card. When after so many rounds of receiving packets the RX buffer is finally drained, interrupts should then be re-enabled, thereby taking utilizing the interrupt mitigation feature of NAPI, preventing the driver from being inundated with interrupts.
+
+## Reading and Writing Registers
+This section documents how registers in the NetFPGA-10G design are read and written.
+
+In the driver, userspace applications are given access to the NetFPGA-10G design's registers through the Generic Netlink commands `genl_cmd_reg_rd` and `genl_cmd_reg_wr`. Most of what these functions do pertains to GENL message handling and is unrelated to actually reading and writing registers. The curious reader is referred [here](http://www.linuxfoundation.org/collaborate/workgroups/networking/genericnetlinkhowto) for more details on how that works. This section of documentation, rather, is primarily focused on the aspect of reading and writing NetFPGA-10G registers in the driver. Snippets of code from these functions is therefore presented here to help in describing this.
+
+Firstly, as described in the section on DMA Engine Architecture, the NetFPGA design on the chip technically only has 1MB of configuration space in BAR0 in which software can read and write registers. Since this 1MB was too limiting for many NetFPGA applications, a key-holing mechanism was implemented to expand this 1MB (20 bits of address space) to 4GB (32 bits of address space) by adding a 12 bit page register to the NetFPGA-10G worker's 64KB of control space:
+
+```
+typedef struct {
+    const uint32_t
+        initialize,
+        start,
+        stop,
+        release,
+        test,
+        beforeQuery,
+        afterConfigure,
+        reserved7,
+        status;
+    uint32_t
+        control;
+    const uint32_t
+        lastConfig;
+    uint32_t
+        clearError,
+        pageWindow,   /* PAGE REGISTER */
+        reserved[3];
+} OccpWorkerRegisters;
+```
+
+```
+    /* Calculate page and offset. */
+    reg_addr        = *(uint32_t*)nla_data(na);
+    reg_addr_page   = reg_addr / OCCP_WORKER_CONFIG_SIZE;
+    reg_addr_offset = reg_addr % OCCP_WORKER_CONFIG_SIZE;
+```
