@@ -1,9 +1,7 @@
 # NIC Driver Technical Documentation
 For questions, comments, reporting errors / documentation bugs, etc., please send e-mail to:
 
-Jonathan Ellithorpe
-
-![](ellitron_email_address.png)
+Jonathan Ellithorpe    ![](ellitron_email_address.png)
 
 ***
 
