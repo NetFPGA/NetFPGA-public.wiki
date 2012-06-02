@@ -821,7 +821,7 @@ static int nf10_napi_struct_poll(struct napi_struct *napi, int budget)
 }
 ```
 
-Here the `budget` argument is how many packets the poll function is allowed to hand up to kernel in one session (see here: [NAPI](http://www.linuxfoundation.org/collaborate/workgroups/networking/napi), particularly the section on NAPI Driver Design). It's the kernel's way of applying back-pressure at the level of the driver when the system gets overloaded. Therefore there's two possible outcomes at the return of this function. One is all the packets have been received (packets in RX buffers were less than or equal to `budget`), and the other is that there are still more packets left to receive (packets in the RX buffer were greater than `budget`). See the following snippet of code from the end of `nf10_napi_struct_poll()`:
+Here the `budget` argument is how many packets the poll function is allowed to hand up to kernel in one session (see here: [NAPI](http://www.linuxfoundation.org/collaborate/workgroups/networking/napi), particularly the section on NAPI Driver Design). It's the kernel's way of applying back-pressure at the level of the driver when the system gets overloaded. Therefore there are two possible outcomes at the return of this function. One is all the packets have been received (packets in RX buffers were less than or equal to `budget`), and the other is that there are still more packets left to receive (packets in the RX buffer were greater than `budget`). See the following snippet of code from the end of `nf10_napi_struct_poll()`:
 
 ```
     /* Check if we processed everything. */
