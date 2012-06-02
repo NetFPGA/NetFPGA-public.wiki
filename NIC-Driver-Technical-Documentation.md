@@ -8,7 +8,6 @@ This documentation on the NetFPGA-10G Reference NIC Linux Driver covers the foll
 * Life of a Packet, Receiving and Transmitting
 * Polling for Packets
 * Reading and Writing Registers
-* Locks in the Driver
 
 # Foreword: Documentation Scope and Audience
 The purpose of this documentation is to provide a technical overview of the most important components of the driver, primarily focusing on aspects particular to its implementation for NetFPGA-10G. While general kernel interfaces and common data structures have not been of primary concern in the scope of this document, references have been made where possible for the unfamiliar reader. The ideal audience for this documentation, therefore, would have some degree of experience with writing Linux network drivers, although such experience is not required to understand the majority of the contents.
