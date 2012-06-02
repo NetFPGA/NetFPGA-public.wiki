@@ -687,26 +687,71 @@ struct dma_stream {
 
 In addition to the buffers, metadata, and flags field, this structure also includes a doorbell field. This field is set during initialization to point to the fabDoneAvail register in the corresponding Data Plane's configuration space (see Driver and Device Initialization). For TX, every time a new packet is written into the TX buffer by the driver (metadata, flags, and everything), a "1" is written to `tx_dma_stream.doorbell` once and only once to tell the hardware a packet has been written to the "head" of the packet buffer (we say "head" because packets are written to the packet buffer sequentially, wrapping around at the ends). For RX, every time a packet is read completely out of the RX buffer (including clearing the flags field), a "1" is written to `rx_dma_stream.doorbell` once and only once to tell the hardware that a packet has been read, and that the "tail" of the buffer is now free.
 
-Lastly, the `struct dma_stream`'s but_index field indicates the index of the next available buffer to fill for TX, or indicates the index of the next available packet to receive for RX. For example of how this all works, see the section on Life of a Packet, Receiving and Transmitting.
+Lastly, the `struct dma_stream`'s but_index field indicates the index of the next available buffer to fill for TX, or indicates the index of the next available packet to receive for RX. To see how this all works in the driver, see the section on Life of a Packet, Receiving and Transmitting.
 
 ## Life of a Packet, Receiving and Transmitting
-This section goes through an example of sending a packet, and an example of receiving a packet using code snippets from the driver. Note: before reading this section, it would be helpful to first read the section on Packet Buffers, Structure and Management. 
+This section documents the process of receiving and transmitting packets in the driver. Note: before reading this section, it would be helpful to first read the section on Packet Buffers, Structure and Management. 
 
-Here is an example of sending a packet:
+### Transmitting
+Transmitting a packet occurs in the function `nf10_ndo_start_xmit`:
 
-1. Use "buf_index" of `tx_dma_stream` to index the packet array pointed to by "buffers" to write the packet into the packet buffer. This looks something like the following:
+```
+static netdev_tx_t nf10_ndo_start_xmit(struct sk_buff *skb, struct net_device *netdev)
+{
+```
+
+This function is called by the kernel when a packet needs to be sent out and is a registered callback function for each of the net_devices in the driver (see section Driver and Device Initialization). 
+
+First, packet data and length are extracted from the arguments:
+
+```
+   /* Get data and length. */
+    data = (void*)skb->data;
+    len = skb->len;
+```
+
+Since this function is registered with each of the net_devices in the driver, it needs to figure out on which interface this function was called. Once done the driver can then setup the `opcode` field for later inclusion in the metadata for the packet (see section on Packet Buffers, Structure and Management). `tx_set_src_iface()` is the function which performs the encoding of the opcode field for transmit.
+
+```
+    /* Opcode for setting source and destination ports. */
+    opcode = 0;
+    iface = get_iface_from_netdev(netdev);
+    tx_set_src_iface(&opcode, iface);
+```
+
+The driver is now ready to begin writing to the TX DMA buffer. Since this region is protected by the `tx_dma_region_spinlock`, the driver must first acquire the lock:
+
+```
+    /* First need to acquire lock to access the TX DMA region. */
+    spin_lock_irqsave(&tx_dma_region_spinlock, tx_dma_region_spinlock_flags);
+```
+
+Once the lock is acquired to access the TX DMA buffer, the driver checks if there's a free buffer available:
+
+```
+    if(tx_dma_stream.flags[tx_dma_stream.buf_index] == 0) {
+        netdev->stats.tx_dropped++;
+        dev_kfree_skb(skb);
+        spin_unlock_irqrestore(&tx_dma_region_spinlock, tx_dma_region_spinlock_flags);
+        return NETDEV_TX_OK;
+    }
+```
+
+If no free buffer is available, then the packet is immediately dropped. Otherwise the driver can proceed to write the packet into the next free space in the TX DMA buffer. This is done in the following steps:
+
+1. Use "buf_index" of `tx_dma_stream` to index the packet array pointed to by "buffers" to write the packet into the TX DMA buffer:
 ```
     /* Copy message into buffer. */
     memcpy((void*)&tx_dma_stream.buffers[tx_dma_stream.buf_index * DMA_BUF_SIZE], data, len);
 ```
 
-2. Write metadata (for instance, for a 64B packet coming from nf10_netdevs[1]):
+2. Write metadata:
 ```
     /* Fill out metadata. */
     /* Length. */
-    tx_dma_stream.metadata[tx_dma_stream.buf_index].length = 64;
+    tx_dma_stream.metadata[tx_dma_stream.buf_index].length = len;
     /* OpCode. */
-    tx_dma_stream.metadata[tx_dma_stream.buf_index].opCode = OPCODE_CPU1; //0x08
+    tx_dma_stream.metadata[tx_dma_stream.buf_index].opCode = opcode;
 ```
 
 3. Set the flag to 0 to indicate the buffer is full:
@@ -728,57 +773,25 @@ Here is an example of sending a packet:
         tx_dma_stream.buf_index = 0;
 ```
 
-Here is an example of receiving a packet (suppose we used a polling mechanism to discover that a packet has filled the buffer indexed by buf_index of `rx_dma_stream` for the RX buffer. To see how this actually works in the driver, see the section on Polling for Packets):
-
-1. Figure out which net_device to deliver the packet to:
+6. Release the lock:
 ```
-    if(rx_dma_stream.metadata[buf_index].opCode) & OPCODE_CPU0)
-        dst_iface = 0;
-    else if(rx_dma_stream.metadata[buf_index].opCode) & OPCODE_CPU1)
-        dst_iface = 1;
-    else if(rx_dma_stream.metadata[buf_index].opCode) & OPCODE_CPU2)
-        dst_iface = 2;
-    else if(rx_dma_stream.metadata[buf_index].opCode) & OPCODE_CPU3)
-        dst_iface = 3;
+    /* Release the lock, finished with TX DMA region. */
+    spin_unlock_irqrestore(&tx_dma_region_spinlock, tx_dma_region_spinlock_flags);
 ```
 
-2. Allocate a new socket buffer, put the packet in the buffer, set the socket buffer's net_device interface, and send the packet to the network stack:
+7. Update statistics and free the socket buffer:
 ```
-        skb = dev_alloc_skb(rx_dma_stream.metadata[buf_index].length);
+    /* Update the statistics. */
+    netdev->stats.tx_packets++;
+    netdev->stats.tx_bytes += len;
 
-        memcpy( skb_put(skb, rx_dma_stream.metadata[buf_index].length),
-                (void*)&rx_dma_stream.buffers[buf_index * DMA_BUF_SIZE],
-                rx_dma_stream.metadata[buf_index].length);
-
-        skb->dev = nf10_netdevs[dst_iface];
-        skb->protocol = eth_type_trans(skb, nf10_netdevs[dst_iface]);
-
-        netif_receive_skb(skb);
+    dev_kfree_skb(skb);
 ```
 
-3. Write a 0 to the flags field to indicate that the buffer had been emptied.
-```
-        /* Mark the buffer as empty. */
-        rx_dma_stream.flags[buf_index] = 0;
-```
+That's it! The packet is queued in the TX DMA buffer and will be sent out when the hardware gets around to it. After the hardware transfers the packet from the host memory to FPGA memory, it will set that buffer's flag to 1 again to indicate that it is empty.
 
-4. Ring the doorbell on Data Plane 1 to tell the hardware that the packet has been received. This is done once and only one per packet received from the RX buffer. This lets DP1 know that the buffer is available for writing a new packet if needed.
-```
-        /* Tell the hardware we emptied the buffer. */
-        *rx_dma_stream.doorbell = 1;
-```
-
-5. The last step is to update the buf_index, wrapping around if necessary (dma_cpu_bufs is the total number of buffers):
-```
-        /* Update the buffer index. */
-        if(++rx_dma_stream.buf_index == dma_cpu_bufs)
-            rx_dma_stream.buf_index = 0;
-```
-
-## Polling for Packets
-Although the driver was originally intended to work with an interrupt based hardware NIC in the FPGA, due to the lack of interrupt functionality from the hardware during design time the following timer based polling mechanism was developed as a temporary substitute to detect packets before starting NAPI. This section of documentation goes into some detail on how this polling mechanism works in the driver, as well as the use of NAPI.
-
-As described in the section Driver and Device Initialization, a NAPI structure is registered with the 0th net_device in the driver during initialization, and at the end of `probe()`, if the device has been initialized successfully, a polling timer is started:
+### Receiving
+Receiving is a bit more complicated, and works through a polling mechanism using a timer called `rx_poll_timer`. This timer is setup at the very end of the `probe()` function:
 
 ```
     /* Start the polling timer for receiving packets. */
@@ -786,9 +799,9 @@ As described in the section Driver and Device Initialization, a NAPI structure i
     add_timer(&rx_poll_timer);
 ```
 
-Here `jiffies` is a measure of the current time in the kernel, and `RX_POLL_INTERVAL` is the number of jiffies in the future the timer should fire. At the time of writing `RX_POLL_INTERVAL` is set to 1 to poll at the fastest possible rate. The length of a jiffy varies by machine (see http://en.wikipedia.org/wiki/Jiffy_(time)) but is likely on the order of 1's of milliseconds. 
+(Here `jiffies` is a measure of the current time in the kernel, and `RX_POLL_INTERVAL` is the number of jiffies in the future the timer should fire. At the time of writing `RX_POLL_INTERVAL` is set to 1 to poll at the fastest possible rate. The length of a jiffy varies by machine (see http://en.wikipedia.org/wiki/Jiffy_(time)) but is likely on the order of 1's of milliseconds. )
 
-`rx_poll_timer` is initialized as a global at the top of nf10_eth_driver_main.c:
+The timer is initialized as global at the top of nf10_eth_driver_main.c:
 
 ```
 /* Polling timer for received packets. */
@@ -818,11 +831,66 @@ When packets are found, a NAPI polling event is scheduled using a call to the ke
 /* Slurp up packets. */
 static int nf10_napi_struct_poll(struct napi_struct *napi, int budget)
 {
-    ... /* Code omitted. See section on Life of a Packet, Receiving and Transmitting */ ...
-}
 ```
 
-Here the `budget` argument is how many packets the poll function is allowed to hand up to kernel in one session (see here: [NAPI](http://www.linuxfoundation.org/collaborate/workgroups/networking/napi), particularly the section on NAPI Driver Design). It's the kernel's way of applying back-pressure at the level of the driver when the system gets overloaded. Therefore there are two possible outcomes at the return of this function. One is all the packets have been received (packets in RX buffers were less than or equal to `budget`), and the other is that there are still more packets left to receive (packets in the RX buffer were greater than `budget`). See the following snippet of code from the end of `nf10_napi_struct_poll()`:
+The `nf10_napi_struct_poll()` takes a `budget` argument, which is how many packets the poll function is allowed to hand up to kernel in one call to this function (see here: [NAPI](http://www.linuxfoundation.org/collaborate/workgroups/networking/napi), particularly the section on NAPI Driver Design). It's the driver's way of efficiently sending up lots of packets in one go, and it's the kernel's way of applying back-pressure at the level of the driver when the system gets overloaded. 
+
+Therefore the code runs in a loop receiving packets, each time checking against the budget:
+
+```
+    while(n_rx < budget && rx_dma_stream.flags[buf_index] == 1) {
+```
+
+Packet receiving works in the following steps:
+
+1. Figure out which net_device to deliver the packet to:
+```
+        dst_iface = rx_get_dst_iface(rx_dma_stream.metadata[buf_index].opCode);
+```
+
+Here `rx_get_dst_iface()` is the function for translating the opcode field of the metadata to the target net_device (see section on Packet Buffering, Structure and Management).
+
+2. Allocate a new socket buffer, put the packet in the buffer, set the socket buffer's net_device interface, and send the packet to the network stack:
+```
+        skb = dev_alloc_skb(rx_dma_stream.metadata[buf_index].length);
+
+        memcpy( skb_put(skb, rx_dma_stream.metadata[buf_index].length),
+                (void*)&rx_dma_stream.buffers[buf_index * DMA_BUF_SIZE],
+                rx_dma_stream.metadata[buf_index].length);
+
+        skb->dev = nf10_netdevs[dst_iface];
+        skb->protocol = eth_type_trans(skb, nf10_netdevs[dst_iface]);
+
+        netif_receive_skb(skb);
+```
+
+3. Update the statistics on the interface:
+```
+        /* Update statistics. */
+        nf10_netdevs[dst_iface]->stats.rx_packets++;
+        nf10_netdevs[dst_iface]->stats.rx_bytes += rx_dma_stream.metadata[buf_index].length;
+```
+
+4. Write a 0 to the flags field to indicate that the buffer had been emptied.
+```
+        /* Mark the buffer as empty. */
+        rx_dma_stream.flags[buf_index] = 0;
+```
+
+5. Ring the doorbell on Data Plane 1 to tell the hardware that the packet has been received. This is done once and only once per packet received from the RX buffer. This lets DP1 know that the buffer is available for writing a new packet if needed.
+```
+        /* Tell the hardware we emptied the buffer. */
+        *rx_dma_stream.doorbell = 1;
+```
+
+6. The last step in the loop is to update the buf_index, wrapping around if necessary (dma_cpu_bufs is the total number of buffers):
+```
+        /* Update the buffer index. */
+        if(++rx_dma_stream.buf_index == dma_cpu_bufs)
+            rx_dma_stream.buf_index = 0;
+```
+
+After the loops exits, there are two possible states the TX buffer could be in. One is all the packets have been received (packets in RX buffers were less than or equal to `budget`), and the other is that there are still more packets left to receive (packets in the RX buffer were greater than `budget`). What this `nf10_napi_struct_poll()` function does next is dependent on which state it's in:
 
 ```
     /* Check if we processed everything. */
@@ -842,7 +910,7 @@ If all packets have been received in this round, NAPI requires us to make a call
 
 If, on the other hand, there are still more packets left, NAPI requires us to tell it the number of packets that we sent up to the kernel (this is kept track of by `n_rx` in the `nf10_napi_struct_poll()` function). In the driver, this is always equal to `budget` in this case.
 
-This completes the discussion of polling in the driver. If interrupts become available from the hardware in the future, the timer based polling mechanism above can be replaced by registering an interrupt handler, which before scheduling NAPI should first disable interrupts from the card. When after so many rounds of receiving packets the RX buffer is finally drained, interrupts should then be re-enabled, thereby taking utilizing the interrupt mitigation feature of NAPI, preventing the driver from being inundated with interrupts.
+This completes the discussion on receiving packets in the driver. As a side note, if interrupts become available from the hardware in the future, the timer based polling mechanism above can be replaced by registering an interrupt handler, which before scheduling NAPI should first disable interrupts from the card. When after so many rounds of receiving packets the RX buffer is finally drained, interrupts should then be re-enabled, thereby taking utilizing the interrupt mitigation feature of NAPI, preventing the driver from being inundated with interrupts.
 
 ## Reading and Writing Registers
 This section documents how registers in the NetFPGA-10G design are read and written.
