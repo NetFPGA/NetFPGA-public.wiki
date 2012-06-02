@@ -1,10 +1,9 @@
 # NIC Driver Technical Documentation
+For questions, comments, reporting errors / documentation bugs, etc., please send e-mail to:
+Jonathan Ellithorpe
+![](ellitron_email_address.png)
 
-Author: Jonathan Ellithorpe
-
-E-mail: ![](ellitron_email_address.png)
-
-Please direct inquiries to above address.
+***
 
 This documentation on the NetFPGA-10G Reference NIC Linux Driver covers the following:
 
