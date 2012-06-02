@@ -842,12 +842,10 @@ Therefore the code runs in a loop receiving packets, each time checking against 
 
 Packet receiving works in the following steps:
 
-1. Figure out which net_device to deliver the packet to:
+1. Figure out which net_device to deliver the packet to. Here `rx_get_dst_iface()` is the function for translating the opcode field of the metadata to the target net_device (see section on Packet Buffering, Structure and Management):
 ```
         dst_iface = rx_get_dst_iface(rx_dma_stream.metadata[buf_index].opCode);
 ```
-
-Here `rx_get_dst_iface()` is the function for translating the opcode field of the metadata to the target net_device (see section on Packet Buffering, Structure and Management).
 
 2. Allocate a new socket buffer, put the packet in the buffer, set the socket buffer's net_device interface, and send the packet to the network stack:
 ```
