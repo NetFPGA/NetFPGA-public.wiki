@@ -775,9 +775,9 @@ Here is an example of receiving a packet (suppose we used a polling mechanism to
 ```
 
 ## Polling for Packets
-This section goes into some detail on how polling is done in the driver.
+Although the driver was originally intended to work with an interrupt based hardware NIC in the FPGA, due to the lack of interrupt functionality from the hardware during design time the following timer based polling mechanism was developed as a temporary substitute to detect packets before starting NAPI. This section of documentation goes into some detail on how this polling mechanism works in the driver, as well as the use of NAPI.
 
-As described in the section Driver and Device Initialization, a NAPI structure is registered with the 0th net_device in the driver, and at the end of `probe()`, if the device has been initialized successfully, a polling timer is started:
+As described in the section Driver and Device Initialization, a NAPI structure is registered with the 0th net_device in the driver during initialization, and at the end of `probe()`, if the device has been initialized successfully, a polling timer is started:
 
 ```
     /* Start the polling timer for receiving packets. */
@@ -817,7 +817,7 @@ When packets are found, a NAPI polling event is scheduled using a call to the ke
 /* Slurp up packets. */
 static int nf10_napi_struct_poll(struct napi_struct *napi, int budget)
 {
-    ... /* Code omitted */ ...
+    ... /* Code omitted. See section on Life of a Packet, Receiving and Transmitting */ ...
 }
 ```
 
@@ -839,5 +839,6 @@ Here the `budget` argument is how many packets the poll function is allowed to h
 
 If all packets have been received in this round, NAPI requires us to make a call to `napi_complete()` and return 0. In this case the driver will additionally restart the polling timer.
 
-If, on the other hand, there are still more packets left, NAPI requires us to tell is the number of packets that we sent up to the kernel (this is kept track of by `n_rx` in the `nf10_napi_struct_poll()` function). In the driver, this is always equal to `budget` in this case.
+If, on the other hand, there are still more packets left, NAPI requires us to tell it the number of packets that we sent up to the kernel (this is kept track of by `n_rx` in the `nf10_napi_struct_poll()` function). In the driver, this is always equal to `budget` in this case.
 
+This completes the discussion of polling in the driver. If interrupts become available from the hardware in the future, the timer based polling mechanism above can be replaced by registering an interrupt handler, which before scheduling NAPI should first disable interrupts from the card. When after so many rounds of receiving packets the RX buffer is finally drained, interrupts should then be re-enabled, thereby taking utilizing the interrupt mitigation feature of NAPI, preventing the driver from being inundated with interrupts.
