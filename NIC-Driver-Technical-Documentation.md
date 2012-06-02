@@ -6,6 +6,7 @@ This documentation on the NetFPGA-10G Reference NIC Linux Driver covers the foll
 * DMA Engine Architecture, Starting the Engine
 * Packet Buffers, Structure and Management
 * Life of a Packet, Receiving and Transmitting
+* Polling for Packets
 * Locks in the Driver
 * Reading and Writing Registers
 
@@ -85,7 +86,7 @@ Following on, the driver will add a NAPI polling mechanism to the 0th network de
     netif_napi_add(nf10_netdevs[0], &nf10_napi_struct, nf10_napi_struct_poll, RX_POLL_WEIGHT);
 ```
 
-NAPI stands for "New API" and is a mechanism used for interrupt mitigation and efficient packet throttling when receiving packets on high speed networking devices (see here: [NAPI](http://www.linuxfoundation.org/collaborate/workgroups/networking/napi)). In summary NAPI helps to suppress floods of interrupts on 10G devices (a single 10G interface could potentially receive ~20Mpps of traffic) as well as provide a mechanism for the kernel's networking stack to apply back pressure at the driver level when it gets overloaded (it's more efficient for the system to drop packets earlier in the stages of processing if it already knows it can't handle them, otherwise it's wasting effort). Given the NetFPGA-10G's potential for receiving 40G of traffic at once, NAPI was therefore chosen as the high performance packet receiving mechanism in the driver. Please note, however, that since interrupts at the time of writing have yet to be implemented in the hardware, a polling mechanism is used in its place until interrupts are available. How this all works is beyond the discussion of initialization so a detailed explanation is not provided here. To learn about how NAPI has been implemented and used in the driver, however, please see the section on receiving packets.
+NAPI stands for "New API" and is a mechanism used for interrupt mitigation and efficient packet throttling when receiving packets on high speed networking devices (see here: [NAPI](http://www.linuxfoundation.org/collaborate/workgroups/networking/napi)). In summary NAPI helps to suppress floods of interrupts on 10G devices (a single 10G interface could potentially receive ~20Mpps of traffic) as well as provide a mechanism for the kernel's networking stack to apply back pressure at the driver level when it gets overloaded (it's more efficient for the system to drop packets earlier in the stages of processing if it already knows it can't handle them, otherwise it's wasting effort). Given the NetFPGA-10G's potential for receiving 40G of traffic at once, NAPI was therefore chosen as the high performance packet receiving mechanism in the driver. Please note, however, that since interrupts at the time of writing have yet to be implemented in the hardware, a polling mechanism is used in its place until interrupts are available. How this all works is beyond the discussion of initialization so a detailed explanation is not provided here. To learn about how NAPI has been implemented and used in the driver, however, please see the section on Polling for Packets.
 
 After calling the above function, the callback `nf10_napi_struct_poll` is registered to the `nf10_napi_struct` structure (struct napi_struct), and the `nf10_napi_struct` structure is registered to the 0th net_device structure in the driver. The relationship between the `nf10_napi_struct` and the net_device to which it's registered is actually arbitrary. The important thing to know is that when the driver's polling mechanism discovers packets ready to be received, the driver will schedule a NAPI polling event using the `nf10_napi_struct` structure like this:
 
@@ -491,6 +492,25 @@ In actual code error checking is done against the result OCCP_SUCCESS_RESULT, or
 
 After that, both the driver and device are fully initialized.
 
+There are a few last things that are done at the end of `probe()` here to complete initialization. First is:
+
+```
+    /* Hardware has been successfully initialized. */
+    hw_state |= HW_INIT;
+```
+
+Which sets the bit in `hw_state` indicating successful initialization of hardware.
+
+The second is:
+
+```
+    /* Start the polling timer for receiving packets. */
+    rx_poll_timer.expires = jiffies + RX_POLL_INTERVAL;
+    add_timer(&rx_poll_timer);
+```
+
+Which starts an RX packet polling timer. Each time the timer fires it will check for packets in the RX buffer, and if packets are found, will schedule a NAPI polling event with there kernel. See the section Polling for Packets for details on how this works in the driver.
+
 ## DMA Engine Architecture, Starting the Engine
 The NetFPGA-10G reference NIC's DMA engine is the product of a very specific application of a technology called OpenCPI (see [OpenCPI](http://opencpi.org) website for full details, particularly the [Documentation](http://opencpi.org/documentation.php) section for technical details outside of what's mentioned here). In short, OpenCPI, or Open Component Portability Infrastructure, is a general framework for "glueing" together IP of both hardware and software variety in a seamless way by leveraging a consistent set of interface standards. Each piece of IP is called a "worker" in OpenCPI terminology, and a network of workers stitch together to form a design. It is entirely open-source and its IP library of workers is actively used in both commercial and governmental applications. For the NetFPGA-10G reference NIC application, the OpenCPI framework was used to compose a PCIe DMA communication path between the driver and the NetFPGA-10G application residing on the FPGA. In the FPGA the design looks like the following network of workers:
 
@@ -707,7 +727,7 @@ Here is an example of sending a packet:
         tx_dma_stream.buf_index = 0;
 ```
 
-Here is an example of receiving a packet (suppose we used a polling mechanism to discover that a packet has filled the buffer indexed by buf_index of `rx_dma_stream` for the RX buffer):
+Here is an example of receiving a packet (suppose we used a polling mechanism to discover that a packet has filled the buffer indexed by buf_index of `rx_dma_stream` for the RX buffer. To see how this actually works in the driver, see the section on Polling for Packets):
 
 1. Figure out which net_device to deliver the packet to:
 ```
@@ -753,3 +773,71 @@ Here is an example of receiving a packet (suppose we used a polling mechanism to
         if(++rx_dma_stream.buf_index == dma_cpu_bufs)
             rx_dma_stream.buf_index = 0;
 ```
+
+## Polling for Packets
+This section goes into some detail on how polling is done in the driver.
+
+As described in the section Driver and Device Initialization, a NAPI structure is registered with the 0th net_device in the driver, and at the end of `probe()`, if the device has been initialized successfully, a polling timer is started:
+
+```
+    /* Start the polling timer for receiving packets. */
+    rx_poll_timer.expires = jiffies + RX_POLL_INTERVAL;
+    add_timer(&rx_poll_timer);
+```
+
+Here `jiffies` is a measure of the current time in the kernel, and `RX_POLL_INTERVAL` is the number of jiffies in the future the timer should fire. At the time of writing `RX_POLL_INTERVAL` is set to 1 to poll at the fastest possible rate. The length of a jiffy varies by machine (see [Here](http://en.wikipedia.org/wiki/Jiffy_(time))) but is likely on the order of 1's of milliseconds. 
+
+`rx_poll_timer` is initialized as a global at the top of nf10_eth_driver_main.c:
+
+```
+/* Polling timer for received packets. */
+struct timer_list rx_poll_timer = TIMER_INITIALIZER(rx_poll_timer_cb, 0, 0);
+```
+
+And is registered with the callback `rx_poll_timer_cb`, which is called each time the timer fires:
+
+```
+/* Callback function for the rx_poll_timer. */
+static void rx_poll_timer_cb(unsigned long arg)
+{
+    /* Check for received packets. */
+    if(rx_dma_stream.flags[rx_dma_stream.buf_index] == 1) {
+        /* Schedule a poll. */
+        napi_schedule(&nf10_napi_struct);
+    } else {
+        rx_poll_timer.expires += RX_POLL_INTERVAL;
+        add_timer(&rx_poll_timer);
+    }
+}
+```
+
+When packets are found, a NAPI polling event is scheduled using a call to the kernel's `napi_schedule()` function, handing it the `nf10_napi_struct`, with which the callback function `nf10_napi_struct_poll()` is registered:
+
+```
+/* Slurp up packets. */
+static int nf10_napi_struct_poll(struct napi_struct *napi, int budget)
+{
+    ... /* Code omitted */ ...
+}
+```
+
+Here the `budget` argument is how many packets the poll function is allowed to hand up to kernel in one session (see here: [NAPI](http://www.linuxfoundation.org/collaborate/workgroups/networking/napi), particularly the section on NAPI Driver Design). It's the kernel's way of applying back-pressure at the level of the driver when the system gets overloaded. Therefore there's two possible outcomes at the return of this function. One is all the packets have been received (packets in RX buffers were less than or equal to `budget`), and the other is that there are still more packets left to receive (packets in the RX buffer were greater than `budget`). See the following snippet of code from the end of `nf10_napi_struct_poll()`:
+
+```
+    /* Check if we processed everything. */
+    if(rx_dma_stream.flags[buf_index] == 0) {
+        PDEBUG("nf10_napi_struct_poll(): Slurped up all the packets there were to slurp!\n");
+        napi_complete(napi);
+        rx_poll_timer.expires = jiffies + RX_POLL_INTERVAL;
+        add_timer(&rx_poll_timer);
+        return 0;
+    } else {
+        PDEBUG("nf10_napi_struct_poll(): Slurped %d packets but still more left...\n", n_rx);
+        return n_rx;
+    }
+```
+
+If all packets have been received in this round, NAPI requires us to make a call to `napi_complete()` and return 0. In this case the driver will additionally restart the polling timer.
+
+If, on the other hand, there are still more packets left, NAPI requires us to tell is the number of packets that we sent up to the kernel (this is kept track of by `n_rx` in the `nf10_napi_struct_poll()` function). In the driver, this is always equal to `budget` in this case.
+
