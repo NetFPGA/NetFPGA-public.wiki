@@ -530,18 +530,18 @@ The organization of BAR0 is fully documented in [OpenCPI_HDL_Infrastructure.pdf]
 
 First, the overall organization of BAR0 looks like the following:
 
-![](opencpi_bar0_organization_toplevel.png)
+[[opencpi_bar0_organization_toplevel.png|align=center]]
 
 It is divided up into 16x 1MB regions. The lower 15MBs are the 15x 1MB configuration spaces for each worker 0-14. Configuration space is simply a register space for that worker (and in cases like the SMA workers acts as a way for software to configure the operation of the worker, as is seen later). Reads and writes to those registers are directed to the corresponding worker in the design (functionality provided by the OpenCPI uNOC). See the section on "Reading and Writing Registers" to see how this works for accessing registers in the NetFPGA design (in brief, the NetFPGA worker is worker number `WORKER_NF10` as seen in the driver code, and at the time of writing this value is 0, and all reads/writes into WORKER_NF10's configuration space are directed to the NetFPGA design. Note that since the registers for NetFPGA-10G exceed 1MB, a key-holing mechanism is used to access all of them).
 
 The upper 1MB of BAR0, however, is special. It, rather, is divided up into 16x 64KB regions, where the lower 15 slots are the 15x 64KB control spaces for each worker 0-14. Control spaces, unlike configuration spaces, are the same for every worker and provides a standard control interface for the workers. For instance, every worker has an initialize, start, and stop register, allowing workers to be controlled independently in an OpenCPI design. The register layout of this control space is seen below:
 
-![](opencpi_bar0_organization_control_regs.png)
+[[opencpi_bar0_organization_control_regs.png|align=center]]
 
 Of special note in the control space for workers is the "Worker Control Register". The bitwise use of this register is seen below (most importantly, bit 31 is used to reset the worker):
 
 
-![](opencpi_bar0_organization_control_regs_ctrl.png)
+[[opencpi_bar0_organization_control_regs_ctrl.png|align=center]]
 
 The highest order bit is a low reset, meaning that to reset the worker, a 0 is written to this bit. The operation is "sticky", meaning that after a 0 is written, worker will be "in reset" until a 1 is written to this bit, taking the device "out of reset". The lower 5 bits of this register is for defining how long each worker has to respond to various commands from OpenCPI (including register reads and writes). [OpenCPI_HDL_Infrastructure.pdf](https://github.com/opencpi/opencpi/raw/master/doc/OpenCPI_HDL_Infrastructure.pdf) section 5.3.2 contains a very good explanation of what this field means and is reproduced here:
 
@@ -573,13 +573,13 @@ For OpenCPI DMA engine used in the reference NIC, the workers that must be confi
 
 The configuration space for a Stream Message Adapter looks like the following:
 
-![](opencpi_bar0_organization_config_sma.png)
+[[opencpi_bar0_organization_config_sma.png|align=center]]
 
 The only part of this configuration space that the driver needs to be concerned about is the "mode" field of the control register "smaCtrl", which must be set to 1 for SMA0 and to 2 for SMA1. As the lower part of the diagram documents, the meaning of this mode field pertains to the type of interface conversion (WMI and WSI are types of interfaces, -S means slave, -M means master) being requested. Because these SMAs have polar opposite data flow directions with respect to the NetFPGA worker, their conversions are set oppositely. Other than this configuration bit, no other configuration is necessary for the SMA workers.
 
 The configuration space for a Data Plane is much more complicated, and looks like this:
 
-![](opencpi_bar0_organization_config_dp.png)
+[[opencpi_bar0_organization_config_dp.png|align=center]]
 
 The Data Plane workers, being responsible for moving DMA messages between FPGA and host memory, must be configured to know:
 
@@ -639,7 +639,7 @@ This completes the discussion on DMA architecture as it pertains to the implemen
 
 There are two packet buffers in the driver. One is the RX buffer for receiving packets from the FPGA, and the other is the TX buffer for sending packets to the FPGA. While their use is slightly different between TX and RX, their structure is exactly the same:
 
-![](driver_rxtx_buffer.png)
+[[driver_rxtx_buffer.png|align=center]]
 
 Here every packet in the buffer is accompanied by metadata and a flag. In the RX buffer for receiving packets, a flag of "1" indicates that the buffer is full with a packet ready to be sent up the networking stack. In the TX buffer for sending packets to the network, a flag of "1" indicates that the corresponding buffer is empty, ready to have a packet written to it for transmit. 
 
