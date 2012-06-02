@@ -1,4 +1,6 @@
 # NIC Driver Technical Documentation
+Author: Jonathan Ellithorpe
+E-mail: 
 This documentation on the NetFPGA-10G Reference NIC Linux Driver covers the following:
 
 * Foreword: Documentation Scope and Audience
