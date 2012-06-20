@@ -35,6 +35,7 @@ contrib-projects/openflowswitch
   * [Driver and User Apps](NIC-driver)
 
 ## Description
+This is a hardware portion of OpenFlow1.0 Switch on NetFPGA-10G. The main role of the hardware portion is to modify packet header fields and forward it from one port to another/other port(s) at a line rate, with referring to flow tables residing in hardware. For overall view including its associated software, see the attached design document.
 
 ## Block Diagram
 
@@ -44,24 +45,6 @@ contrib-projects/openflowswitch
 
 ** **
 
-## Testing
-
-
-### Testing Hardware
-
-
-### Build and Install the NetFPGA-10G NIC Driver
-
-
-### Setup IP address
-
-
-
-### Test 1: Ping
-
-
-
-### Test 2: iperf
-
-
+## Installation
+Carefully follow the installation part (section6 and 7) of the attached design document.
 ** **
