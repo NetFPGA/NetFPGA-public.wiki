@@ -41,5 +41,8 @@ This is a hardware portion of OpenFlow1.0 Switch on NetFPGA-10G. The main role o
 ![](of_10g_diagram_1.png)
 
 ## Installation
-Carefully follow the installation part (section6 and 7) of the attached design document.
+Carefully follow the installation part (section6 and 7) of the attached design document found in Details section.
+
+## Details
+See the [design document](OpenFlow1.0_on_NetFPGA-10G_Design_Document.pdf).
 ** **
