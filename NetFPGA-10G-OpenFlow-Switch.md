@@ -6,6 +6,15 @@ openflowswitch
 
 contrib-projects/openflowswitch
 
+## Design Document
+See the [design document](https://docs.google.com/document/d/1ZwHXQZocKwQls6Ted8VZO8h9MjBtu9WxV2fAY44eOgE/edit) for the full documentation, including the installation.
+
+## Installation
+Carefully follow the installation part (Section 6 and 7) of the [design document](https://docs.google.com/document/d/1ZwHXQZocKwQls6Ted8VZO8h9MjBtu9WxV2fAY44eOgE/edit).
+
+## Software
+You may find the OpenFlow agent from [here](https://github.com/eastzone/openflow/tree/netfpga-10g). Again, make sure you read the Section 7 of the [design document](https://docs.google.com/document/d/1ZwHXQZocKwQls6Ted8VZO8h9MjBtu9WxV2fAY44eOgE/edit) before checking out the code.
+
 ## IP Cores
 
   * Project Specific cores
@@ -30,19 +39,8 @@ contrib-projects/openflowswitch
   * Other
     * [diff_input_buf](http://www.xilinx.com/support/answers/19539.htm)
 
-## Software
-
-  * [Driver and User Apps](NIC-driver)
-
 ## Description
 This is a hardware portion of OpenFlow1.0 Switch on NetFPGA-10G. The main role of the hardware portion is to modify packet header fields and forward it from one port to another/other port(s) at a line rate, with referring to flow tables residing in hardware. For overall view including its associated software, see the attached design document.
 
 ## Block Diagram
 ![](of_10g_diagram_1.png)
-
-## Installation
-Carefully follow the installation part (section6 and 7) of the attached design document found in Details section.
-
-## Details
-See the [design document](https://docs.google.com/document/d/1ZwHXQZocKwQls6Ted8VZO8h9MjBtu9WxV2fAY44eOgE/edit).
-** **
