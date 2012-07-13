@@ -154,6 +154,7 @@ promgen -c -u 0 ../production_test/bitfiles/prod_test_no_rldram.bit -p bin -w -d
 **Write Flash Images to Flash ICs**
 
   1- Unplug the JTAG programming cable from the NetFPGA-10G and restart your PC. This causes the PCIe bus to be re-scanned.
+
   2- Enumerate the devices on the PCIe bus:  
   
 lspci | grep Xilinx  
@@ -163,6 +164,7 @@ You should see something like:
 03:00.0 RAM memory: Xilinx Corporation Device 4243 (rev 02)  
   
 If you don't, the FPGA was not configured correctly with the bootstrap design. Go back to "Configure the FPGA and CPLD" and re-try those steps before proceeding.
+
   3- Load the NetFPGA-10G NIC driver (if it is not already loaded). If you're unsure whether the driver is currently loaded, do:  
   
 lsmod | grep nf10  
