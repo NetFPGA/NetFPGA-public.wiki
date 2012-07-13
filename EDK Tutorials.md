@@ -1,4 +1,4 @@
-Xilinx EDK
+### Xilinx EDK
 
 The Xilinx EDK is a development environment for embedded system. NetFPGA-10G is largely built upon the EDK, in which modules are organized as pcores and most projects are standard EDK project. Although not NetFPGA-10G specific, the following documents and videos may help you understand EDK concepts and normal practice.
 
