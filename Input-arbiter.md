@@ -9,6 +9,7 @@ v1.00a
 ## Author
 
 Adam Covington (gcoving_at_stanford.edu) 
+
 James Hongyi Zeng (hyzeng_at_stanford.edu) 
 
 ## Type
