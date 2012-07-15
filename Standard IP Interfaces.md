@@ -2,11 +2,6 @@
 
 This document describes the standard set of interfaces used by NetFPGA-10G platform IP.
 
-# Reference Documentation
-
-AMBA 4 AXI4-Stream Protocol Specification v 1.0
-UG761 AXI Reference Guide
-
 # Background
 
 Use of interface standards is essential to the platform's goal of enabling rapid prototyping of networking applications. It increases IP interoperability, and therefore IP reuse. Developers are strongly encouraged to employ these interfaces whenever possible.
