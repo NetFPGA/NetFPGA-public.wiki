@@ -2,8 +2,6 @@
 
 This document describes the standard set of interfaces used by NetFPGA-10G platform IP.
 
-Version: 0.6
-
 # Reference Documentation
 
 AMBA 4 AXI4-Stream Protocol Specification v 1.0
