@@ -12,8 +12,7 @@ For an example of how to use the library, see the 10G Reference NIC's sw/host/ap
 
 NOTE: Before linking programs with the library, make sure you have compiled and installed the NF10 register library with the following commands in the driver's root directory:
 
-make
-
-sudo make install_nf10_reg_lib
+    make
+    sudo make install_nf10_reg_lib
 
 Otherwise your system will not be able to find the library at compile time, nor will it be able to load the library at runtime.
