@@ -7,10 +7,9 @@ nf1g_nic_port
 v1.00a
 
 ## Author
+Muhammad Shahbaz (muhammad.shahbaz_at_cl.cam.ac.uk)
 
 Gianni Anitchi (gianni.antichi_at_iet.unipi.it)
-
-Muhammad Shahbaz (muhammad.shahbaz_at_cl.cam.ac.uk)
 
 ## Type
 
