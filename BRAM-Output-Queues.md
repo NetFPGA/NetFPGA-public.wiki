@@ -9,6 +9,7 @@ v1.00a
 ## Author
 
 James Hongyi Zeng (hyzeng_at_stanford.edu)
+
 Karthik Swamy, Algo-Logic (kswamy2012_at_gmail.com)
 
 ## Type
