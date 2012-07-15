@@ -20,7 +20,7 @@ OPED provides a Gen1 x8 PCIe endpoint facing upstream. OPED provides the followi
 
 The figure below shows in internal block diagram of OPED component.
 
-![]()  
+![]() -- missing!
 
 
 The PCIe endpoint moves PCIe transaction-level (TL) packets to and from the NoC. External access to the AXI4-Lite Master is achieved by the control-plane and W0, a WCI-to-AXI4-Lite bridge. Messages moving downstream from the host to Ethernet advance from W13 (dp0), through W2, and exit on the AXI4-Stream Master on W3. Messages moving upstream from Ethernet to the host enter at the AXI4-Stream Slave on W3, through W4, and to W14 (dp1).
