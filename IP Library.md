@@ -26,4 +26,3 @@ Here is some information that may be useful for IP development
   * [NetFPGA-1G Switch Port](NetFPGA-1G-Switch-Port)
   * [NetFPGA-1G Port Template](NetFPGA-1G-Port-Template)
   * [DMA Engine](Dma-engine)
-  * [Openflow Switch](NetFPGA-10G-OpenFlow-Switch)
