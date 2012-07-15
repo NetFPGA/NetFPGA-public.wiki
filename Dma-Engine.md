@@ -6,6 +6,10 @@ DMA
 
 v1.00a
 
+## Author
+
+Mario Flajslik (mariof_at_stanford.edu)
+
 ## Type
 
 pcore (HW)
