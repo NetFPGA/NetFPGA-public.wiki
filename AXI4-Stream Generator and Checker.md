@@ -62,7 +62,7 @@ Currently the generator generates bit-wise shifted pattern. No valid packet patt
 
 ## Software:
 
-##  The registers can be read/write using Xil_In32 and Xil_Out32. This is an example
+The registers can be read/write using Xil_In32 and Xil_Out32. Here is an example:
 
 value = Xil_In32(XPAR_NF10_AXIS_GEN_CHECK_0_BASEADDR+0x0);
 
