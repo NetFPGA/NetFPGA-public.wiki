@@ -1,8 +1,8 @@
 | Name | Description | Target Release | 
 |:----:|:-----------:|:--------------:|
-| SRAM Output Queues | AXI stream to SRAM for queuing | 16 July '12 | 
-| OpenFlow | 1.0 running at 10G | 16 July '12 | 
-| Register System | EDK based automated system for generating header files | 16 July '12 | 
+| SRAM Output Queues | AXI stream to SRAM for queuing | 18 July '12 | 
+| OpenFlow | 1.0 running at 10G | 18 July '12 | 
+| Register System | EDK based automated system for generating header files | 18 July '12 | 
 | DRAM streaming interface | AXI stream to DRAM for queuing | N/A | 
 | 1G to 10G wrapper | Converts 1G modules to 10G AXI interface | 8 May '12 - **Released** | 
 | DMA v2.0 | Small and quick DMA | 8 May '12 - **Released** | 
