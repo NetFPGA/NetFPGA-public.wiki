@@ -64,8 +64,7 @@ Currently the generator generates bit-wise shifted pattern. No valid packet patt
 
 The registers can be read/write using Xil_In32 and Xil_Out32. Here is an example:
 
-value = Xil_In32(XPAR_NF10_AXIS_GEN_CHECK_0_BASEADDR+0x0);
-
-Xil_Out32(XPAR_NF10_AXIS_GEN_CHECK_0_BASEADDR+0x3, 0x1);
+    value = Xil_In32(XPAR_NF10_AXIS_GEN_CHECK_0_BASEADDR+0x0);
+    Xil_Out32(XPAR_NF10_AXIS_GEN_CHECK_0_BASEADDR+0x3, 0x1);
 
 For complete examples, please refer to the embedded software of the [loopback_test](NetFPGA-10G+10G+Ethernet+Interface+Loopback+Test) project.
