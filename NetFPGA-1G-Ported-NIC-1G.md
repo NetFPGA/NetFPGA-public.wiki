@@ -68,11 +68,11 @@ Here is a [Quick Start](NIC%20Driver%20Quick%20Start).
 
 On Machine A
 
-sudo ifconfig nf0 192.168.0.1
+    sudo ifconfig nf0 192.168.0.1
 
 On Machine B
 
-sudo ifconfig eth1 192.168.0.2
+    sudo ifconfig eth1 192.168.0.2
 
 ### Test 1: Ping
 
