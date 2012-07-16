@@ -22,7 +22,7 @@ In order to access a register/memory from host, two sets of information are requ
 
 The register address is calculated as: _**Register address (RA) = BA + RO**_
 
-So, the purpose of the register system is to collect this base address and register offset information and provide them as software accessible C/C++ code files. The next section provides instructions for the user and the developer in using the register system and providing relevant register (offset) information in the form of a driver/library respectively.
+So, the purpose of the register system is to collect this base address and register offset information and provide them as software accessible C/C++ code files. The next section provides instructions for users and developers on using the register system and providing relevant register (offset) information in the form of a driver/library respectively.
 
 ## Workflow
 
