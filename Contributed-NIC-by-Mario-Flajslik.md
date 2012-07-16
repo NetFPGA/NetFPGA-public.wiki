@@ -68,11 +68,11 @@ If everything went smoothly dmesg will output that nf10 device is ready.
 
 On Machine A
 
-sudo ifconfig nf0 192.168.0.1
+    sudo ifconfig nf0 192.168.0.1
 
 On Machine B
 
-sudo ifconfig eth1 192.168.0.2
+    sudo ifconfig eth1 192.168.0.2
 
 ### Test 1: Ping
 
