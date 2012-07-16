@@ -15,13 +15,15 @@ cp $(HW)/implementation/download.bit bitfiles/
 
 2) In the _project/hw/Makefile_ add the following under the _exporttosdk_ target:
 
-    exporttosdk: $(SYSTEM_HW_HANDOFF_DEP)
-	appguru -hw $(SDK_EXPORT_DIR)/$(SYSTEM).xml -app empty_application $(PROJECT_SEARCHPATHOPT)../sw/ -od $(SDK_EXPORT_DIR)/../empty_application
-	@mkdir -p $(SDK_EXPORT_DIR)/../libs
-	libgen -mhs $(MHSFILE) -p $(DEVICE) $(PROJECT_SEARCHPATHOPT) $(PROJECT_SEARCHPATHOPT)../sw/ -lib -od $(SDK_EXPORT_DIR)/../libs $(SDK_EXPORT_DIR)/../empty_application/$(SYSTEM).mss
-	@mkdir -p $(SDK_EXPORT_DIR)/../../../host/include/
-	@cp -rf $(SDK_EXPORT_DIR)/../libs/microblaze_0/include/* $(SDK_EXPORT_DIR)/../../../host/include/
-	@cp -rf $(SDK_EXPORT_DIR)/../libs/microblaze_0/libsrc $(SDK_EXPORT_DIR)/../../../host/include/
+```bash
+exporttosdk: $(SYSTEM_HW_HANDOFF_DEP)
+appguru -hw $(SDK_EXPORT_DIR)/$(SYSTEM).xml -app empty_application $(PROJECT_SEARCHPATHOPT)../sw/ -od $(SDK_EXPORT_DIR)/../empty_application
+@mkdir -p $(SDK_EXPORT_DIR)/../libs
+libgen -mhs $(MHSFILE) -p $(DEVICE) $(PROJECT_SEARCHPATHOPT) $(PROJECT_SEARCHPATHOPT)../sw/ -lib -od $(SDK_EXPORT_DIR)/../libs $(SDK_EXPORT_DIR)/../empty_application/$(SYSTEM).mss
+@mkdir -p $(SDK_EXPORT_DIR)/../../../host/include/
+@cp -rf $(SDK_EXPORT_DIR)/../libs/microblaze_0/include/* $(SDK_EXPORT_DIR)/../../../host/include/
+@cp -rf $(SDK_EXPORT_DIR)/../libs/microblaze_0/libsrc $(SDK_EXPORT_DIR)/../../../host/include/
+```
      
 After updating the makefiles, start the build process by running _make_ under the project directory.
 
