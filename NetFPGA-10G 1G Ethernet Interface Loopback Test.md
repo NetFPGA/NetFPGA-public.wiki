@@ -44,7 +44,4 @@ This example project shows the usage of the 1G Ethernet interface on NetFPGA-10G
 
 ## Block Diagram
 
-## ** **
-
-**![](loopback_test_1g.png)  
-**
+![](loopback_test_1g.png)  
