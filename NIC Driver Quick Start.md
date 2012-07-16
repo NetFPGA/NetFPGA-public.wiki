@@ -53,7 +53,7 @@ To use the driver, first make sure that you have programmed the NetFPGA-10G hard
 
 At the time of writing, you should see something like the following:
 
-03:00.0 RAM memory: Xilinx Corporation Device 4243 (rev 02)
+`03:00.0 RAM memory: Xilinx Corporation Device 4243 (rev 02)`
 
 If you don't see anything like this then you'll want to resolve this issue first before proceeding.
 
@@ -67,6 +67,7 @@ Then check the output messages with this command:
 
 At the time of writing, you should see something similar to this:
 
+```
 [13393.029644] nf10_eth_driver: Found NetFPGA-10G device with vendor_id: 0x10ee, device_id: 0x4243
 
 [13393.029665] nf10_eth_driver: pci_driver 0000:03:00.0: PCI INT A -> GSI 16 (level, low) -> IRQ 16
@@ -74,10 +75,11 @@ At the time of writing, you should see something similar to this:
 [13393.029676] nf10_eth_driver: pci_driver 0000:03:00.0: setting latency timer to 64
 
 [13393.036086] nf10_eth_driver: NetFPGA-10G Ethernet Driver version 1.1.9 Loaded.
+```
 
 If everything looks ok, bring up the interfaces with the following commands:
 
-```
+```bash
 sudo ifconfig nf0 up
 
 sudo ifconfig nf1 up
@@ -97,7 +99,7 @@ Check that the interfaces are up by looking at the output of this command:
 
 You should see all the interfaces displayed there. It should look something like this:
 
-```
+```bash
 nf0  Link encap:Ethernet  HWaddr 00:4E:46:30:00:00 
 
 inet6 addr: fe80::24e:46ff:fe30:0/64 Scope:Link
