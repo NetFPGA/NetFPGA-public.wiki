@@ -116,9 +116,10 @@ During installation, the make script will generate the NGC netlist with coregen 
 
 **Warning:** These commands will erase any files you have created that are not yet added to your local repository! Back up sources that are important to you, and/or add them to your local index with git add.
 
+```bash
 cd netfpga-10g/lib/ && git clean -df .
-
 cd netfpga-10g/ && make install
+```
 
 **Q: When I try to generate simulation HDL, I get warnings and/or errors similar to the following:**
 
