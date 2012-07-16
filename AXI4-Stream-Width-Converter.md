@@ -24,14 +24,19 @@ AXI4-Stream
 ## Busses
    
 S_AXIS:  Slave AXI4-Stream bus, Variable width
+
 M_AXIS:  Master AXI4-Stream bus, Variable width
 
 ## Parameters
    
 C_M_AXIS_DATA_WIDTH: Data width of the master AXI4-Stream bus.
+
 C_S_AXIS_DATA_WIDTH: Data width of the slave AXI4-Stream bus. 
+
 C_DEFAULT_VALUE_ENABLE: Enable default DPT and SPT metadata
+
 C_DEFAULT_DST_PORT: Default Destination port
+
 C_DEFAULT_SRC_PORT: Default source port
 
 ## Register map
