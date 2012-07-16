@@ -6,7 +6,7 @@ DMA
 
 [v1.00a](https://github.com/NetFPGA/NetFPGA-10G-live/tree/master/lib/hw/contrib/pcores/dma_v1_00_a)
 
-[v1.10a](https://github.com/NetFPGA/NetFPGA-10G-live/tree/master/lib/hw/contrib/pcores/dma_v1_10_a)
+**[v1.10a](https://github.com/NetFPGA/NetFPGA-10G-live/tree/master/lib/hw/contrib/pcores/dma_v1_10_a)** _new!_
 
 ## Author
 
