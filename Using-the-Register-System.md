@@ -5,11 +5,13 @@ As a user of the register system, one only requires to update the makefile of th
 To enable the register system, user must ensure that following exists:
 
 1) In the _project/Makefile_ add the _exporttosdk_ flag under the _all_ target. For example:
-     
-    all:
-	$(MAKE) -C $(HW) init_bram exporttosdk
-	mkdir -p bitfiles
-	cp $(HW)/implementation/download.bit bitfiles/ 
+
+```bash
+all:
+$(MAKE) -C $(HW) init_bram exporttosdk
+mkdir -p bitfiles
+cp $(HW)/implementation/download.bit bitfiles/ 
+```
 
 2) In the _project/hw/Makefile_ add the following under the _exporttosdk_ target:
 
