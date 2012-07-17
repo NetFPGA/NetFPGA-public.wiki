@@ -44,7 +44,9 @@ The current developers code base is available as a git repository hosted on [Git
 
 After you have gained access to the repository, change into the desired directory and execute the following command:
 
+```
 git clone git@github.com:NetFPGA/NetFPGA-10G-live.git
+```
 
 For more information about git and github in general, please consult [github help](http://help.github.com/).
 
