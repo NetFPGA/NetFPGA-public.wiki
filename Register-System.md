@@ -4,7 +4,7 @@ This page describes the register system that is introduced with the NetFPGA-10G 
 
 The register system collates and generates addresses for all the registers and memories in an NF10 project. The system (as may perceived from its name) is not limited to generating base address information only but can be used to provide logic (core)  specific software api's and libraries. The system utilises Xilinx EDK suite - library generation utility [1][2] to collect and create software level api's and register information for a project.
 
-Each project in NetFPGA-10G is composed of multiple peripheral cores (pcores) connected together using interfaces based on AXI4, AXI-LITE _(for memory mapped IO)_ or AXIS _(for data streaming)_ protocols. For the register system, we are only concern with the memory mapped IOs over AXI4 and AXI-LITE interfaces. For more information on project organisation and directory structure click [here](Code-Base-Organization-and-Use). 
+Each project in NetFPGA-10G is composed of multiple peripheral cores (pcores) connected together using interfaces based on AXI4, AXI-LITE _(for memory mapped IO)_ or AXIS _(for data streaming)_ protocols. For the register system, we are only concern with the memory mapped IOs over AXI4 and AXI-LITE interfaces. For more information on project organisation and directory structure visit [here](Code-Base-Organization-and-Use). 
 
 ## Accessing Register/Memory
 
