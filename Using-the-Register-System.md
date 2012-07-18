@@ -26,7 +26,9 @@ all:
 	cp $(SW)/result/download.bit bitfiles/
 ```
 
-2) In the _project/hw/Makefile_ make sure that following exisits:
+The _exporttosdk_ flag is used to inform EDK tool-chain to generate software repositories for a given project.
+
+2) In the _project/hw/Makefile_ add the following (if not already present):
 
 _**exporttosdk**_ target:
 
@@ -49,14 +51,14 @@ regsclean:
 	rm -rf $(SDK_EXPORT_DIR)/../../../host/include/
 ```
 
-Make sure that it's listed in the _clean_ target.
+Make sure that _regsclean_ is listed in the _clean_ target.
 
 ```bash
 clean: hwclean regsclean simclean
-       ...
+...
 ```
      
-After updating the makefiles, start the build process by running _make_ under the project directory.
+After updating the makefiles, start the build process by running _make_ under the project's top level directory.
 
 ## Using C/C++ header/code files in a user-space application
 
@@ -75,7 +77,7 @@ This is an example taken from the [Contributed Flash](Contributed-Flash-by-Muham
 
 ## Examples
 
-Following are some of the functional examples provided with the NetFPGA-10G platform:
+Following are some functional examples provided with the NetFPGA-10G platform:
 
 1. [Contributed Flash](Contributed-Flash-by-Muhammad-Shahbaz)
 
