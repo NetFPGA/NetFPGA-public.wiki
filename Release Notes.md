@@ -2,7 +2,7 @@
 
 This is yet another release in the series of releases for the NetFPGA-10G beta community. It provides following new features:
 
-  * Openflow Switch v1.0 
+  * OpenFlow Switch v1.0 
   * Register System (based on EDK workflow)
   * SRAM FIFO
   * Official support for Xilinx 13.4 suite
