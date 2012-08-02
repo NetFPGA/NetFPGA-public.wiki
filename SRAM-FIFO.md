@@ -48,4 +48,4 @@ M_AXIS_3:  Master AXI4-Stream bus, 256 Bit width
 No registers are implemented for v1.00a.
 
 ## Description
-The function of this block is to dispatch packets from multiple input streams to a number of output streams All input interfaces need to have the same bandwidth (and therefore width) as the output stream to ensure that maximum throughput can be achieved.  To run at narrower bit-widths, use a stream converter module.
+The function of this block is to dispatch packets from multiple input streams to a number of output streams, passing data through the QDR-II SRAM.  Four large queues are implemented within this memory, which is divided into four equal sections, one for each queue. All input interfaces need to have the same bandwidth (and therefore width) as the output stream to ensure that maximum throughput can be achieved.  To run at narrower bit-widths, use a stream converter module.
