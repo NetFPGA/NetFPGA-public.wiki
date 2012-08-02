@@ -22,15 +22,22 @@ netfpga-10g/lib/hw/std/pcores/nf10_sram_fifo_v1_00_a/
 
 AXI4-Stream
 
-## Busses
+## Buses
 
 S_AXIS_0:  Slave AXI4-Stream bus, 256 Bit width
+
 S_AXIS_1:  Slave AXI4-Stream bus, 256 Bit width
+
 S_AXIS_2:  Slave AXI4-Stream bus, 256 Bit width
+
 S_AXIS_3:  Slave AXI4-Stream bus, 256 Bit width
+
 M_AXIS_0:  Master AXI4-Stream bus, 256 Bit width
+
 M_AXIS_1:  Master AXI4-Stream bus, 256 Bit width
+
 M_AXIS_2:  Master AXI4-Stream bus, 256 Bit width
+
 M_AXIS_3:  Master AXI4-Stream bus, 256 Bit width
 
 ## Parameters
