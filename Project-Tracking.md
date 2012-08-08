@@ -1,6 +1,8 @@
 | Name | Description | Target Release | 
 |:----:|:-----------:|:--------------:|
-| DRAM streaming interface | AXI stream to DRAM for queuing | N/A | 
+| DRAM streaming interface | AXI stream to DRAM for queuing | 31 August '12 | 
+| Learning CAM switch | Native 10G implementation | 31 August '12 |
+|||
 | SRAM Output Queues | AXI stream to SRAM for queuing | 23 July '12 - **Released** | 
 | OpenFlow | 1.0 running at 10G | 23 July '12 - **Released** | 
 | Register System | EDK based automated system for generating header/code files | 23 July '12 - **Released** | 
