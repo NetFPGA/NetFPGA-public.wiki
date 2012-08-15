@@ -38,7 +38,7 @@ github permits access to the releases as branches of the live code repository, d
 
 The community wiki is co-located with the live repository. If you have access to this page, you also have access to the community wiki.
 
-## Section 2b - Downloading the Live Code Base (Developers and people who wish to use unstabile code)
+## Section 2b - Downloading the Live Code Base (Developers and people who wish to use unstable code)
 
 The current developers code base is available as a git repository hosted on [GitHub](https://github.com/NetFPGA)
 
