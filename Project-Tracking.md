@@ -1,7 +1,7 @@
 | Name | Description | Target Release | 
 |:----:|:-----------:|:--------------:|
-| DRAM streaming interface | AXI stream to DRAM for queuing | 15 August '12 | 
-| Learning CAM switch | Native 10G implementation | 15 August '12 |
+| DRAM streaming interface | AXI stream to DRAM for queuing | 15 September '12 | 
+| Learning CAM switch | Native 10G implementation | 15 September '12 |
 |||
 | SRAM Output Queues | AXI stream to SRAM for queuing | 23 July '12 - **Released** | 
 | OpenFlow | 1.0 running at 10G | 23 July '12 - **Released** | 
