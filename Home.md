@@ -11,10 +11,10 @@ The NetFPGA-10G Platform is fully documented on this wiki and we hope you find i
   * [IP Library](wiki/IP-Library)
   * [Standard IP Interfaces](wiki/Standard-IP-Interfaces)
   * Running [NetFPGA 10G Simulations](wiki/NetFPGA%2010G%20Simulations)
-  * **[Register System](wiki/Register-System)** _new!_
+  * [Register System](wiki/Register-System)
   * [Licensing](wiki/Licensing)
   * [NetFPGA-10G Board](wiki/NetFPGA-10G-Board)
   * [Code Base Version Numbering](wiki/Code-Base-Version-Numbering)
   * [EDK Tutorials](wiki/EDK-Tutorials)
   * Performance results: [NIC Benchmarks](wiki/NIC's%20Benchmark)
-  * **[Release Notes](wiki/Release-Notes)**
+  * [Release Notes](wiki/Release-Notes)
