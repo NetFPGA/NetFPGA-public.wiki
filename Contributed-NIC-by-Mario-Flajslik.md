@@ -11,7 +11,7 @@ contrib-projects/nic
   * NetFPGA-10G Specific cores
     * [nf10_10g_interface](10G%20MAC%20Interface)
     * [nf10_mdio](MDIO-Engine)
-    * **[dma](Dma-engine)** _updated!_
+    * [dma](Dma-engine)
     * [nf10_nic_output_port_lookup](NIC%20Output%20Port%20Lookup)
     * [nf10_bram_output_queues](BRAM-Output-Queues)
     * [nf10_input_arbiter](Input-Arbiter)
