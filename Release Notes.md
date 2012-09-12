@@ -1,4 +1,15 @@
-## _NetFPGA 10G v4.5_
+## _NetFPGA 10G v4.6_
+
+This is the forth release in the series of releases for the NetFPGA-10G beta community. It includes following new features:
+
+  * Reference 10G Learning CAM Switch 
+  * Simple 10G Switch 
+
+Few of the limitations that still persist are:
+
+  * FPGA only boots from flash if the written image (bitstream) is created using start-up clock (CCLK) during the bitgen process. In EDK, this process is hidden but you can verify this in the <project>/hw/implementation/bitgen.ut file. The '-g StartUpClk:' option should be set to CCLK for proper working.
+
+## NetFPGA 10G v4.5
 
 This is yet another release in the series of releases for the NetFPGA-10G beta community. It provides following new features:
 
