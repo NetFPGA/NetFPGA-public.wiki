@@ -12,7 +12,7 @@ IP cores with a "nf10_" prefix were developed by the NetFPGA team, while those w
   * [OPED](OPED)
   * [AXI4-Stream Width Converter](AXI4-Stream-Width-Converter)
   * [SRAM FIFO](SRAM-FIFO)
-  * [Switch Output Port Lookup](Switch-Output-Port-Lookup)
+  * [Switch Output Port Lookup](Switch-Output-Port-Lookup) _new!_
 
 Here is some information that may be useful for IP development
 
@@ -28,3 +28,4 @@ Here is some information that may be useful for IP development
   * [NetFPGA-1G Switch Port](NetFPGA-1G-Switch-Port)
   * [NetFPGA-1G Port Template](NetFPGA-1G-Port-Template)
   * [DMA Engine](Dma-engine)
+  * [Simple Switch](Simple-Switch) _new!_
