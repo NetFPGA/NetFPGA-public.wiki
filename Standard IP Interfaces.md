@@ -120,7 +120,7 @@ The TUSER field is allocated in the following way:
     TUSER[23:16]:   source port: identifies the port at which the packet was received. Note that each port is one-hot, _i.e._ encoded as an individual bit (and a maximum of 8ports is supported.)
     TUSER[31:24]:   destination port: identifies the port from which the packet is to be transmitted. Note one-hot encoding, and that multicast is possible as each port is associated with each bit. (A maximum of 8 ports is supported.)
     TUSER[47:32]:   user definable meta data slot 0
-    TUSER[63:32]:   user definable meta data slot 1
+    TUSER[63:48]:   user definable meta data slot 1
     TUSER[79:64]:   user definable meta data slot 2
     TUSER[95:80]:   user definable meta data slot 3
     TUSER[111:96]:  user definable meta data slot 4
