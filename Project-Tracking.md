@@ -1,7 +1,8 @@
 | Name | Description | Owner | Target Release | Status |
 |:----:|:-----------:|:-----:|:--------------:|:------:|
-| IPv4 Reference Native | reimplement/port a native 10G functional IPv4 router | M.Shahbaz / G. Antichi | 15 October '12 ||
-| DRAM streaming interface | AXI stream to DRAM for queuing | M.Shahbaz | 15 October '12 || 
+| IPv4 Reference Native | reimplement/port a native 10G functional IPv4 router | M.Shahbaz / G. Antichi | 31 October '12 ||
+| DRAM streaming interface | AXI stream to RLDRAM II for queuing | M.Shahbaz | 31 October '12 || 
+| NetFPGA-10G patch for XAPP852 | RLDRAM II regression testing | M.Shahbaz | 31 October '12 || 
 ||||
 | Learning CAM switch | Native 10G implementation | M.Shahbaz / G. Antichi |15 September '12 | **Released** |
 | Simple switch | Native 10G implementation | Michaela Blott |15 September '12 | **Released** |
