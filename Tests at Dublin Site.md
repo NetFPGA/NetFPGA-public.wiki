@@ -23,37 +23,21 @@ This control test measures the performance of the Myricom Myri-10G 10G-PCIE2-8C2
 
 ### 
 
-**Test **
-**Result **
-
-tcp_stream_script 1.1.1.2 CPU
-[nicresultsdublin_myri_a_tx_myri_b_rx_10g_tcp_default.txt](nicresultsdublin_myri_a_tx_myri_b_rx_10g_tcp_default.txt)
-
-udp_stream_script 1.1.1.2 CPU
-[nicresultsdublin_myri_a_tx_myri_b_rx_10g_udp_default.txt](nicresultsdublin_myri_a_tx_myri_b_rx_10g_udp_default.txt)
-
-tcp_stream_script 1.1.1.2 CPU -T1,1
-[nicresultsdublin_myri_a_tx_myri_b_rx_10g_tcp_affinity.txt](nicresultsdublin_myri_a_tx_myri_b_rx_10g_tcp_affinity.txt)
-
-udp_stream_script 1.1.1.2 CPU -T1,1
-[nicresultsdublin_myri_a_tx_myri_b_rx_10g_udp_affinity.txt](nicresultsdublin_myri_a_tx_myri_b_rx_10g_udp_affinity.txt)
+| Test | Result |
+|:----:|:-----------:|
+| tcp_stream_script 1.1.1.2 CPU | [nicresultsdublin_myri_a_tx_myri_b_rx_10g_tcp_default.txt](nicresultsdublin_myri_a_tx_myri_b_rx_10g_tcp_default.txt) |
+| udp_stream_script 1.1.1.2 CPU | [nicresultsdublin_myri_a_tx_myri_b_rx_10g_udp_default.txt](nicresultsdublin_myri_a_tx_myri_b_rx_10g_udp_default.txt) |
+| tcp_stream_script 1.1.1.2 CPU -T1,1 | [nicresultsdublin_myri_a_tx_myri_b_rx_10g_tcp_affinity.txt](nicresultsdublin_myri_a_tx_myri_b_rx_10g_tcp_affinity.txt) |
+| udp_stream_script 1.1.1.2 CPU -T1,1 | [nicresultsdublin_myri_a_tx_myri_b_rx_10g_udp_affinity.txt](nicresultsdublin_myri_a_tx_myri_b_rx_10g_udp_affinity.txt) |
 
 ### Traffic from Host B (Myricom 10G NIC) to Host A (Myricom 10G NIC)
 
-**Test **
-**Result **
-
-tcp_stream_script 1.1.1.1 CPU
-[nicresultsdublin_myri_a_rx_myri_b_tx_10g_tcp_default.txt](nicresultsdublin_myri_a_rx_myri_b_tx_10g_tcp_default.txt)
-
-udp_stream_script 1.1.1.1 CPU
-[nicresultsdublin_myri_a_rx_myri_b_tx_10g_udp_default.txt](nicresultsdublin_myri_a_rx_myri_b_tx_10g_udp_default.txt)
-
-tcp_stream_script 1.1.1.1 CPU -T1,1
-[nicresultsdublin_myri_a_rx_myri_b_tx_10g_tcp_affinity.txt](nicresultsdublin_myri_a_rx_myri_b_tx_10g_tcp_affinity.txt)
-
-udp_stream_script 1.1.1.1 CPU -T1,1
-[nicresultsdublin_myri_a_rx_myri_b_tx_10g_udp_affinity.txt](nicresultsdublin_myri_a_rx_myri_b_tx_10g_udp_affinity.txt)  
+| Test | Result |
+|:----:|:-----------:|
+| tcp_stream_script 1.1.1.1 CPU | [nicresultsdublin_myri_a_rx_myri_b_tx_10g_tcp_default.txt](nicresultsdublin_myri_a_rx_myri_b_tx_10g_tcp_default.txt) |
+| udp_stream_script 1.1.1.1 CPU | [nicresultsdublin_myri_a_rx_myri_b_tx_10g_udp_default.txt](nicresultsdublin_myri_a_rx_myri_b_tx_10g_udp_default.txt) |
+| tcp_stream_script 1.1.1.1 CPU -T1,1 | [nicresultsdublin_myri_a_rx_myri_b_tx_10g_tcp_affinity.txt](nicresultsdublin_myri_a_rx_myri_b_tx_10g_tcp_affinity.txt) |
+| udp_stream_script 1.1.1.1 CPU -T1,1 | [nicresultsdublin_myri_a_rx_myri_b_tx_10g_udp_affinity.txt](nicresultsdublin_myri_a_rx_myri_b_tx_10g_udp_affinity.txt)  |
 
 
 ## Myricom Myri-10G NIC to/from NetFPGA-10G (10G Reference NIC)
@@ -74,39 +58,21 @@ This test measures the performance of the NetFPGA-10G (10G Reference NIC) connec
 
 ### 
 
-**Test **
-**Result **
-
-tcp_stream_script 1.1.1.2 CPU
-[nicresultsdublin_myri_tx_nf10_rx_10g_tcp_default.txt](nicresultsdublin_myri_tx_nf10_rx_10g_tcp_default.txt)
-
-udp_stream_script 1.1.1.2 CPU
-[nicresultsdublin_myri_tx_nf10_rx_10g_udp_default.txt](nicresultsdublin_myri_tx_nf10_rx_10g_udp_default.txt)
-
-tcp_stream_script 1.1.1.2 CPU -T1,1
-[nicresultsdublin_myri_tx_nf10_rx_10g_tcp_affinity.txt](nicresultsdublin_myri_tx_nf10_rx_10g_tcp_affinity.txt)
-
-udp_stream_script 1.1.1.2 CPU -T1,1
-[nicresultsdublin_myri_tx_nf10_rx_10g_udp_affinity.txt](nicresultsdublin_myri_tx_nf10_rx_10g_udp_affinity.txt)
+| Test | Result |
+|:----:|:-----------:|
+| tcp_stream_script 1.1.1.2 CPU | [nicresultsdublin_myri_tx_nf10_rx_10g_tcp_default.txt](nicresultsdublin_myri_tx_nf10_rx_10g_tcp_default.txt) |
+| udp_stream_script 1.1.1.2 CPU | [nicresultsdublin_myri_tx_nf10_rx_10g_udp_default.txt](nicresultsdublin_myri_tx_nf10_rx_10g_udp_default.txt) |
+| tcp_stream_script 1.1.1.2 CPU -T1,1 | [nicresultsdublin_myri_tx_nf10_rx_10g_tcp_affinity.txt](nicresultsdublin_myri_tx_nf10_rx_10g_tcp_affinity.txt) |
+| udp_stream_script 1.1.1.2 CPU -T1,1 | [nicresultsdublin_myri_tx_nf10_rx_10g_udp_affinity.txt](nicresultsdublin_myri_tx_nf10_rx_10g_udp_affinity.txt) |
 
 ### Traffic from Host B (NetFPGA-10G 10G Reference NIC) to Host A (Myricom 10G NIC)
 
-**Test **
-**Result **
-
-tcp_stream_script 1.1.1.1 CPU
-[nicresultsdublin_myri_rx_nf10_tx_10g_tcp_default.txt](nicresultsdublin_myri_rx_nf10_tx_10g_tcp_default.txt)
-
-udp_stream_script 1.1.1.1 CPU
-[nicresultsdublin_myri_rx_nf10_tx_10g_udp_default.txt](nicresultsdublin_myri_rx_nf10_tx_10g_udp_default.txt)  
-
-
-tcp_stream_script 1.1.1.1 CPU -T1,1
-[nicresultsdublin_myri_rx_nf10_tx_10g_tcp_affinity.txt](nicresultsdublin_myri_rx_nf10_tx_10g_tcp_affinity.txt)  
-
-
-udp_stream_script 1.1.1.1 CPU -T1,1
-[nicresultsdublin_myri_rx_nf10_tx_10g_udp_affinity.txt](nicresultsdublin_myri_rx_nf10_tx_10g_udp_affinity.txt)  
+| Test | Result |
+|:----:|:-----------:|
+| tcp_stream_script 1.1.1.1 CPU | [nicresultsdublin_myri_rx_nf10_tx_10g_tcp_default.txt](nicresultsdublin_myri_rx_nf10_tx_10g_tcp_default.txt) |
+| udp_stream_script 1.1.1.1 CPU | [nicresultsdublin_myri_rx_nf10_tx_10g_udp_default.txt](nicresultsdublin_myri_rx_nf10_tx_10g_udp_default.txt) |  
+| tcp_stream_script 1.1.1.1 CPU -T1,1 | [nicresultsdublin_myri_rx_nf10_tx_10g_tcp_affinity.txt](nicresultsdublin_myri_rx_nf10_tx_10g_tcp_affinity.txt) |  
+| udp_stream_script 1.1.1.1 CPU -T1,1 | [nicresultsdublin_myri_rx_nf10_tx_10g_udp_affinity.txt](nicresultsdublin_myri_rx_nf10_tx_10g_udp_affinity.txt) |  
 
 
 # 
@@ -149,42 +115,23 @@ This control test measures the performance of the RealTek RTL8111/8168B NICs bui
 
 ### 
 
-**Test **
-**Result **
-
-tcp_stream_script 1.1.1.2 CPU
-[nicresultsdublin_rltk_a_tx_rltk_b_rx_1g_tcp_default.txt](nicresultsdublin_rltk_a_tx_rltk_b_rx_1g_tcp_default.txt)
-
-udp_stream_script 1.1.1.2 CPU
-[nicresultsdublin_rltk_a_tx_rltk_b_rx_1g_udp_default.txt](nicresultsdublin_rltk_a_tx_rltk_b_rx_1g_udp_default.txt)  
-
-
-tcp_stream_script 1.1.1.2 CPU -T1,1
-[nicresultsdublin_rltk_a_tx_rltk_b_rx_1g_tcp_affinity.txt](nicresultsdublin_rltk_a_tx_rltk_b_rx_1g_tcp_affinity.txt)   
-
-
-udp_stream_script 1.1.1.2 CPU -T1,1
-[nicresultsdublin_rltk_a_tx_rltk_b_rx_1g_udp_affinity.txt](nicresultsdublin_rltk_a_tx_rltk_b_rx_1g_udp_affinity.txt)   
+| Test | Result |
+|:----:|:-----------:|
+| tcp_stream_script 1.1.1.2 CPU | [nicresultsdublin_rltk_a_tx_rltk_b_rx_1g_tcp_default.txt](nicresultsdublin_rltk_a_tx_rltk_b_rx_1g_tcp_default.txt) |
+| udp_stream_script 1.1.1.2 CPU | [nicresultsdublin_rltk_a_tx_rltk_b_rx_1g_udp_default.txt](nicresultsdublin_rltk_a_tx_rltk_b_rx_1g_udp_default.txt) |  
+| tcp_stream_script 1.1.1.2 CPU -T1,1 | [nicresultsdublin_rltk_a_tx_rltk_b_rx_1g_tcp_affinity.txt](nicresultsdublin_rltk_a_tx_rltk_b_rx_1g_tcp_affinity.txt) |  
+| udp_stream_script 1.1.1.2 CPU -T1,1 | [nicresultsdublin_rltk_a_tx_rltk_b_rx_1g_udp_affinity.txt](nicresultsdublin_rltk_a_tx_rltk_b_rx_1g_udp_affinity.txt) |   
 
 
 ### Traffic from Host B (NetFPGA-10G 1G Reference NIC) to Host A (RealTek 1G NIC)
 
-**Test **
-**Result **
 
-tcp_stream_script 1.1.1.1 CPU
-[nicresultsdublin_rltk_a_rx_rltk_b_tx_1g_tcp_default.txt](nicresultsdublin_rltk_a_rx_rltk_b_tx_1g_tcp_default.txt)
-
-udp_stream_script 1.1.1.1 CPU
-[nicresultsdublin_rltk_a_rx_rltk_b_tx_1g_udp_default.txt](nicresultsdublin_rltk_a_rx_rltk_b_tx_1g_udp_default.txt)   
-
-
-tcp_stream_script 1.1.1.1 CPU -T1,1
-[nicresultsdublin_rltk_a_rx_rltk_b_tx_1g_tcp_affinity.txt](nicresultsdublin_rltk_a_rx_rltk_b_tx_1g_tcp_affinity.txt)   
-
-
-udp_stream_script 1.1.1.1 CPU -T1,1
-[nicresultsdublin_rltk_a_rx_rltk_b_tx_1g_udp_affinity.txt](nicresultsdublin_rltk_a_rx_rltk_b_tx_1g_udp_affinity.txt)   
+| Test | Result |
+|:----:|:-----------:|
+| tcp_stream_script 1.1.1.1 CPU | [nicresultsdublin_rltk_a_rx_rltk_b_tx_1g_tcp_default.txt](nicresultsdublin_rltk_a_rx_rltk_b_tx_1g_tcp_default.txt) |
+| udp_stream_script 1.1.1.1 CPU | [nicresultsdublin_rltk_a_rx_rltk_b_tx_1g_udp_default.txt](nicresultsdublin_rltk_a_rx_rltk_b_tx_1g_udp_default.txt) |  
+| tcp_stream_script 1.1.1.1 CPU -T1,1 | [nicresultsdublin_rltk_a_rx_rltk_b_tx_1g_tcp_affinity.txt](nicresultsdublin_rltk_a_rx_rltk_b_tx_1g_tcp_affinity.txt) |   
+| udp_stream_script 1.1.1.1 CPU -T1,1 | [nicresultsdublin_rltk_a_rx_rltk_b_tx_1g_udp_affinity.txt](nicresultsdublin_rltk_a_rx_rltk_b_tx_1g_udp_affinity.txt) |  
 
 
 ## 
@@ -206,43 +153,24 @@ This test measures the performance of the NetFPGA-10G (1G Reference NIC) connect
 ### Traffic from Host A (RealTek 1G NIC) to Host B (NetFPGA-10G 1G Reference NIC)
 
 ### 
+  
 
-**Test **
-**Result **
-
-tcp_stream_script 1.1.1.2 CPU
-[nicresultsdublin_rltk_tx_nf10_rx_1g_tcp_default.txt](nicresultsdublin_rltk_tx_nf10_rx_1g_tcp_default.txt)
-
-udp_stream_script 1.1.1.2 CPU
-[nicresultsdublin_rltk_tx_nf10_rx_1g_udp_default.txt](nicresultsdublin_rltk_tx_nf10_rx_1g_udp_default.txt)  
-
-
-tcp_stream_script 1.1.1.2 CPU -T1,1
-[nicresultsdublin_rltk_tx_nf10_rx_1g_tcp_affinity.txt](nicresultsdublin_rltk_tx_nf10_rx_1g_tcp_affinity.txt)  
-
-
-udp_stream_script 1.1.1.2 CPU -T1,1
-[nicresultsdublin_rltk_tx_nf10_rx_1g_udp_affinity.txt](nicresultsdublin_rltk_tx_nf10_rx_1g_udp_affinity.txt)  
+| Test | Result |
+|:----:|:-----------:|
+| tcp_stream_script 1.1.1.2 CPU | [nicresultsdublin_rltk_tx_nf10_rx_1g_tcp_default.txt](nicresultsdublin_rltk_tx_nf10_rx_1g_tcp_default.txt) |
+| udp_stream_script 1.1.1.2 CPU | [nicresultsdublin_rltk_tx_nf10_rx_1g_udp_default.txt](nicresultsdublin_rltk_tx_nf10_rx_1g_udp_default.txt) |  
+| tcp_stream_script 1.1.1.2 CPU -T1,1 | [nicresultsdublin_rltk_tx_nf10_rx_1g_tcp_affinity.txt](nicresultsdublin_rltk_tx_nf10_rx_1g_tcp_affinity.txt) | 
+| udp_stream_script 1.1.1.2 CPU -T1,1 | [nicresultsdublin_rltk_tx_nf10_rx_1g_udp_affinity.txt](nicresultsdublin_rltk_tx_nf10_rx_1g_udp_affinity.txt) |  
 
 
 ### Traffic from Host B (NetFPGA-10G 1G Reference NIC) to Host A (RealTek 1G NIC)
 
-**Test **
-**Result **
-
-tcp_stream_script 1.1.1.1 CPU
-[nicresultsdublin_rltk_rx_nf10_tx_1g_tcp_default.txt](nicresultsdublin_rltk_rx_nf10_tx_1g_tcp_default.txt)
-
-udp_stream_script 1.1.1.1 CPU
-[nicresultsdublin_rltk_rx_nf10_tx_1g_udp_default.txt](nicresultsdublin_rltk_rx_nf10_tx_1g_udp_default.txt)  
-
-
-tcp_stream_script 1.1.1.1 CPU -T1,1
-[nicresultsdublin_rltk_rx_nf10_tx_1g_tcp_affinity.txt](nicresultsdublin_rltk_rx_nf10_tx_1g_tcp_affinity.txt)  
-
-
-udp_stream_script 1.1.1.1 CPU -T1,1
-[nicresultsdublin_rltk_rx_nf10_tx_1g_udp_affinity.txt](nicresultsdublin_rltk_rx_nf10_tx_1g_udp_affinity.txt)  
+| Test | Result |
+|:----:|:-----------:|
+| tcp_stream_script 1.1.1.1 CPU | [nicresultsdublin_rltk_rx_nf10_tx_1g_tcp_default.txt](nicresultsdublin_rltk_rx_nf10_tx_1g_tcp_default.txt) |
+| udp_stream_script 1.1.1.1 CPU | [nicresultsdublin_rltk_rx_nf10_tx_1g_udp_default.txt](nicresultsdublin_rltk_rx_nf10_tx_1g_udp_default.txt) |  
+| tcp_stream_script 1.1.1.1 CPU -T1,1 | [nicresultsdublin_rltk_rx_nf10_tx_1g_tcp_affinity.txt](nicresultsdublin_rltk_rx_nf10_tx_1g_tcp_affinity.txt) |  
+| udp_stream_script 1.1.1.1 CPU -T1,1 | [nicresultsdublin_rltk_rx_nf10_tx_1g_udp_affinity.txt](nicresultsdublin_rltk_rx_nf10_tx_1g_udp_affinity.txt) |  
 
 
 The graph below illustrates the recorded performance from netperf UDP stream tests in 1G mode. The X axis depicts message size (in bytes). The Y axis plots the recorded average throughput (Mb/s). The Realtek 1G NIC back-to-back test results are shown in green and purple. The results from the NetFPGA-10G 1G Reference NIC back-to-back with the Realtek 1G NIC are shown in blue and red. The NetFPGA-10G 1G Reference NIC achieves a maximum throughput of around 900 Mb/s in this test. The back-to-back Realtek tests record slightly slower figures.
