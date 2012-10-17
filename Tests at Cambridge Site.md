@@ -70,12 +70,9 @@ This test measures the performance of the NetFPGA-10G (10G Reference NIC) connec
 
 ### Traffic from Host B (Intel 10G NIC) to Host A (NetFPGA-10G 10G Reference NIC)
 
-**Test **
-**Result **
-
-tcp_stream_script 192.168.0.1 CPU
-
-[cam_intel10G_to_nf10_tcp_default.txt](cam_intel10G_to_nf10_tcp_default.txt)
+| Test | Result |
+|:----:|:-----------:|
+| tcp_stream_script 192.168.0.1 CPU | [cam_intel10G_to_nf10_tcp_default.txt](cam_intel10G_to_nf10_tcp_default.txt) |
 
 udp_stream_script 192.168.0.1 CPU
 [c](cam_intel10G_to_nf10_udp_default.txt)[am_intel10G_to_nf10_udp_default.txt](cam_intel10G_to_nf10_udp_default.txt)  
