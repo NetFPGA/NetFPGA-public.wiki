@@ -61,20 +61,16 @@ This test measures the performance of the NetFPGA-10G (10G Reference NIC) connec
 | Test | Result |
 |:----:|:-----------:|
 
-|tcp_stream_script 192.168.0.2 CPU|
-[cam_nf10_to_intel10G_tcp_default.txt](cam_nf10_to_intel10G_tcp_default.txt) | 
+|tcp_stream_script 192.168.0.2 CPU|[cam_nf10_to_intel10G_tcp_default.txt](cam_nf10_to_intel10G_tcp_default.txt) | 
 
 
-|udp_stream_script 192.168.0.2 CPU|
-[cam_nf10_to_intel10G_udp_default.txt](cam_nf10_to_intel10G_udp_default.txt) | 
+|udp_stream_script 192.168.0.2 CPU|[cam_nf10_to_intel10G_udp_default.txt](cam_nf10_to_intel10G_udp_default.txt) | 
 
 
-|tcp_stream_script 192.168.0.2 CPU -T1,1 |
-[cam_nf10_to_intel10G_tcp_affinity.txt](cam_nf10_to_intel10G_tcp_affinity.txt)|  
+|tcp_stream_script 192.168.0.2 CPU -T1,1 |[cam_nf10_to_intel10G_tcp_affinity.txt](cam_nf10_to_intel10G_tcp_affinity.txt)|  
 
 
-|udp_stream_script 192.168.0.2 CPU -T1,1 |
-[cam_nf10_to_intel10G_udp_affinity.txt](cam_nf10_to_intel10G_udp_affinity.txt)|  
+|udp_stream_script 192.168.0.2 CPU -T1,1 |[cam_nf10_to_intel10G_udp_affinity.txt](cam_nf10_to_intel10G_udp_affinity.txt)|  
 
 
 ### 
