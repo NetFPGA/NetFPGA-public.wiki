@@ -28,7 +28,7 @@ This test measures the performance of the NetFPGA-10G (10G Reference NIC) connec
 |:----:|:-----------:|
 | tcp_stream_script 192.168.3.2 CPU | [stanford_tcp_nicto10g.txt](stanford_tcp_nicto10g.txt)|   
 | udp_stream_script 192.168.3.2 CPU | [stanford_udp_nicto10g.txt](stanford_udp_nicto10g.txt) |   
-| tcp_stream_script 192.168.3.2 CPU -T1,1 | [stanford_tcp_nicto10g_affinity.txt (stanford_tcp_nicto10g_affinity.txt) |  
+| tcp_stream_script 192.168.3.2 CPU -T1,1 | [stanford_tcp_nicto10g_affinity.txt] (stanford_tcp_nicto10g_affinity.txt) |  
 | udp_stream_script 192.168.3.2 CPU -T1,1 | [stanford_udp_nicto10g_affinity.txt](stanford_udp_nicto10g_affinity.txt) |  
 
 
