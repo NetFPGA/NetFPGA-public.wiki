@@ -108,23 +108,16 @@ Please see below.
 
 ### Traffic from Host B (Intel 1G NIC) to Host A (Intel 1G NIC)
 
-**Test **
-**Result **
-
-tcp_stream_script 192.168.0.1 CPU
-cam_intel1G_to_intelG_tcp_default.txt  
-
-
-udp_stream_script 192.168.0.1 CPU
-cam_intel1G_to_intel1G_udp_default.txt  
-
-
-tcp_stream_script 192.168.0.1 CPU -T1,1
-cam_intel1G_to_intel1G_tcp_affinity.txt  
-
-
-udp_stream_script 192.168.0.1 CPU -T1,1
-cam_intel1G_to_intel1G_udp_affinity.txt  
+| Test | Result |
+|:----:|:-----------:|
+| tcp_stream_script 192.168.0.1 CPU |
+cam_intel1G_to_intelG_tcp_default.txt|  
+| udp_stream_script 192.168.0.1 CPU |
+cam_intel1G_to_intel1G_udp_default.txt|  
+| tcp_stream_script 192.168.0.1 CPU -T1,1 |
+cam_intel1G_to_intel1G_tcp_affinity.txt|  
+| udp_stream_script 192.168.0.1 CPU -T1,1 |
+cam_intel1G_to_intel1G_udp_affinity.txt  |
 
 
 ## 
