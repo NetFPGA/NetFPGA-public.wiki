@@ -29,10 +29,7 @@ Please see below.
 
 ### 
 
-**Test **
-**Result **
-
-| Test | Output |
+| Test | Result |
 |:----:|:-----------:|
 | tcp_stream_script 192.168.0.1 CPU | [cam_intel10G_to_intel10G_tcp_default.txt](cam_intel10G_to_intel10G_tcp_default.txt) | 
 | udp_stream_script 192.168.0.1 CPU | [cam_intel10G_to_intel10G_udp_default.txt](cam_intel10G_to_intel10G_udp_default.txt) | 
