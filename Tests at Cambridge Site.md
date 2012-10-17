@@ -32,21 +32,12 @@ Please see below.
 **Test **
 **Result **
 
-tcp_stream_script 192.168.0.1 CPU
-[cam_intel10G_to_intel10G_tcp_default.txt](cam_intel10G_to_intel10G_tcp_default.txt)  
-
-
-udp_stream_script 192.168.0.1 CPU
-[cam_intel10G_to_intel10G_udp_default.txt](cam_intel10G_to_intel10G_udp_default.txt)  
-
-
-tcp_stream_script 192.168.0.1 CPU -T1,1
-[cam_intel10G_to_intel10G_tcp_affinity.txt](cam_intel10G_to_intel10G_tcp_affinity.txt)  
-
-
-udp_stream_script 1.1.1.2 CPU -T1,1
-[cam_intel10G_to_intel10G_udp_affinity.txt](cam_intel10G_to_intel10G_udp_affinity.txt)  
-
+| Test | Output |
+|:----:|:-----------:|
+| tcp_stream_script 192.168.0.1 CPU | [cam_intel10G_to_intel10G_tcp_default.txt](cam_intel10G_to_intel10G_tcp_default.txt) | 
+| udp_stream_script 192.168.0.1 CPU | [cam_intel10G_to_intel10G_udp_default.txt](cam_intel10G_to_intel10G_udp_default.txt) | 
+| tcp_stream_script 192.168.0.1 CPU -T1,1 | [cam_intel10G_to_intel10G_tcp_affinity.txt](cam_intel10G_to_intel10G_tcp_affinity.txt) | 
+| udp_stream_script 1.1.1.2 CPU -T1,1 | [cam_intel10G_to_intel10G_udp_affinity.txt](cam_intel10G_to_intel10G_udp_affinity.txt) | 
 
 ## 
 
