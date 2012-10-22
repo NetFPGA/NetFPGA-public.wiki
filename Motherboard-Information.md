@@ -54,6 +54,11 @@ Please add the release version used in testing
         <td>University of PISA</td>
         <td>No Notes</td>
     </tr>
+    <tr>
+       <td><a href="http://www.asus.com/Motherboards/Intel_Socket_1366/P6T7_WS_SuperComputer/">ASUS P6T7</a></td>
+      <td>University of Paderborn</td>
+      <td>No Notes</td>
+    </tr>
 </table>
 
 
