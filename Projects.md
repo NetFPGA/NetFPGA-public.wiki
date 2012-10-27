@@ -22,3 +22,4 @@ The following is a list of links to the documentation for each of the reference 
   * [OpenFlow Switch](NetFPGA-10G-OpenFlow-Switch)
   * [NIC (SRAM)](NIC-SRAM)
   * [Simple 10G Switch]()
+  * [NetFlow simple 10G Bram](NetFlow-simple-10G-Bram)
