@@ -3,11 +3,11 @@
 | Updated Testbenches/Unit tests | Unified and general testbenches for projects and pcores | Neels | TBD || 
 | DRAM streaming interface | AXI stream to RLDRAM II for queuing | TBD |||
 | Generic Regs and Tables in HW | demonstrates regsiter and table access using generic implementation | M.Shahbaz | 31 November '12 ||
-| IPv4 Reference Native | reimplement/port a native 10G functional IPv4 router | M.Shahbaz / G. Antichi | 31 November '12 || 
+| IPv4 Router | reimplement/port a native 10G functional IPv4 router | M.Shahbaz / G. Antichi | 31 November '12 || 
 | DRAM memory-mapped interface | AXI4 to RLDRAM II for data/instruction memory | M.Shahbaz | 31 November '12 || 
 | NetFPGA-10G patch for XAPP852 | RLDRAM II regression testing | M.Shahbaz | 31 November '12 || 
 ||||
-| Learning CAM switch | Native 10G implementation | M.Shahbaz / G. Antichi |15 September '12 | **Released** |
+| Learning CAM switch | Native implementation | G. Antichi / M.Shahbaz |15 September '12 | **Released** |
 | Simple switch | Native 10G implementation | Michaela Blott |15 September '12 | **Released** |
 | SRAM Output Queues | AXI stream to SRAM for queuing | Sam D'Amico |23 July '12 | **Released** | 
 | OpenFlow | 1.0 running at 10G | Tatsuya Yabe |23 July '12 | **Released** | 
