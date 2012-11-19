@@ -23,8 +23,7 @@ motherboards](Motherboard-Information). Beware that some motherbaords
 are known not to work with the NetFPGA 10G boards.
   6. **Other Stuff** - A Xilinx Programming Cable such as [this one](http://www.xilinx.com/products/devkits/HW-USB-II-G.htm) is required to program the board at least once. Later on the configuration over PCIe feature of the Skellig release can be used to program the FPGA. At this time, an [RS232 **Null Modem**](http://en.wikipedia.org/wiki/Null_modem) cable is also needed in some of the projects to interact with the MicroBlaze embedded processor for register read/write.
 
-##   
-Section 2 - Registering for the Beta Program
+## Section 2 - Registering for the Beta Program
 
 If you have got here, we've added your GitHub username to the access list or the pbworks username to the community wiki:
 
