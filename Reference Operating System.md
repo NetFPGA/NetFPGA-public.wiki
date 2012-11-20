@@ -29,7 +29,8 @@ proxy=http://_(proxy address)_:_(port number)_/
 **Version**
 **How to Install**
 **Used for **
-
+| Package | Version | How to Install | Used for | 
+|:----:|:-----------:|:----:|:-----------:|
 lrzsz
 lrzsz.x86_64 0.12.20-27.fc12
 Download an RPM from [pkgs.org](http://pkgs.org/fedora-14/fedora-x86_64/lrzsz-0.12.20-27.fc12.x86_64.rpm.html)
