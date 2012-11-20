@@ -89,7 +89,7 @@ For users on Red Hat Enterprise Linux 4.x/5.x or CentOS 4.x/5.x, you will need t
   * **bison**
   * **byacc**
   * **flex**
-  * **glibc.i686 **(on 64-bit systems)
+  * **glibc.i686 (on 64-bit systems) **
   * **kernel-devel**
   * **libusb-devel**
 
