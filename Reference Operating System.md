@@ -25,10 +25,6 @@ proxy=http://_(proxy address)_:_(port number)_/
 
 (Replace <proxy address> with the IP address or name of the HTTP proxy server. Replace <port number> with the port number for HTTP requests.)
 
-**Package**
-**Version**
-**How to Install**
-**Used for **
 | Package | Version | How to Install | Used for | 
 |:----:|:-----------:|:----:|:-----------:|
 lrzsz
