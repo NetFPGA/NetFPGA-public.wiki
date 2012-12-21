@@ -54,4 +54,4 @@ Base Address+
 
 ## Description
 
-This module is a part of the Openflow tunneling switch data path. It makes the tunnel transparent to ARP protocol.
+This module is a part of the tunneling Openflow switch data path. It makes the tunnel transparent to ARP protocol.
