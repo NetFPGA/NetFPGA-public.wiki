@@ -54,4 +54,4 @@ reg[23:16]: encap_protocol in the IP "protocol" field. This should be the same a
 
 ## Description
 
-This module is a part of the Openflow tunneling switch data path. This module is the counterpart of nf10_encap. It enables tunneling by stripping an IP header according to the configuration register.
+This module is a part of the tunneling Openflow switch data path. This module is the counterpart of nf10_encap. It enables tunneling by stripping an IP header according to the configuration register.
