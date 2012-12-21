@@ -30,3 +30,5 @@ Here is some information that may be useful for IP development
   * [DMA Engine](Dma-engine)
   * [Simple Switch](Simple-Switch) _new!_
   * [ARP Reply] (ARP-Reply) _new!_
+  * [Encap] (Encap) _new!_
+  * [Decap] (Decap) _new!_
