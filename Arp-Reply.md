@@ -46,7 +46,7 @@ Y = 0,1,2,3 represents 4 groups of IP-MAC address pairs.
 
 Base Address+
 
-0xY0: 32 bits IP address
+0xY0: 32-bit IP address
 
 0xY1: The lower 32 bits of the MAC address
 
