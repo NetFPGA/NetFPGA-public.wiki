@@ -22,3 +22,5 @@ The following is a list of links to the documentation for each of the reference 
   * [OpenFlow Switch](NetFPGA-10G-OpenFlow-Switch)
   * [NIC (SRAM)](NIC-SRAM)
   * [Simple 10G Switch]()
+  * [ARP Reply] (ARP-Reply-by-Yilong-Geng)
+  * [Encap & Decap] (Encap & Decap-by-Yilong-Geng)
