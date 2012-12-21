@@ -58,6 +58,7 @@ Base Address+
 
 0xY4: The higher 32 bits of the destination MAC address
 
+0x40: [8-bit bitwise encap_ports, 8-bit IP "type of service field", 8-bit IP "ttl" field, 8-bit IP "protocol" field]
 ## Description
 
 This module is a part of the Openflow tunneling switch data path. It enables tunneling by adding an IP header according to the configuration registers.
