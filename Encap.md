@@ -61,4 +61,4 @@ Base Address+
 0x40: [8-bit bitwise encap_ports, 8-bit IP "type of service" field, 8-bit IP "ttl" field, 8-bit IP "protocol" field]
 ## Description
 
-This module is a part of the Openflow tunneling switch data path. It enables tunneling by adding an IP header according to the configuration registers.
+This module is a part of the tunneling Openflow switch data path. It enables tunneling by adding an IP header according to the configuration registers.
