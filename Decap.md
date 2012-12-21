@@ -44,7 +44,13 @@ DST_PORT_POS: The position of the Destination_Port field in TUSER.
 
 ## Register map
 
-This module
+This module has one 32-bit configuration register. It can be accessed via the base address of this module.
+
+reg[0]: Enable bit of the Decap module.
+
+reg[15:8]: 8-bit bit wise decap_ports field.
+
+reg[23:16]: encap_protocol in the IP "protocol" field. This should be the same as the IP "protocol" field set in the nf10_encap module.
 
 ## Description
 
