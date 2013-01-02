@@ -40,7 +40,7 @@ This is a testing project for the arp_reply module. This project added the arp_r
 
 ## Block Diagram
 
-![arp_reply](https://www.dropbox.com/s/s0thsbjvp9jj1v8/BlockDiagram.jpg)
+![arp_reply](https://www.dropbox.com/s/n2nzixrnzx4avfi/BlockDiagram.png)
 
 ## Testing
 
