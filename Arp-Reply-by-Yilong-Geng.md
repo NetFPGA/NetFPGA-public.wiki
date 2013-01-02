@@ -40,9 +40,7 @@ This is a testing project for the arp_reply module. This project added the arp_r
 
 ## Block Diagram
 
-![](contributed-nic.png)
-
-
+![arp_reply](https://www.dropbox.com/lightbox/home/Stanford/MckeownGroup/GithubWikiFiles/ARP_Reply)
 
 ## Testing
 
