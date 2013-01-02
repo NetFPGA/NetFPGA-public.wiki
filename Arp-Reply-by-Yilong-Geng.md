@@ -42,7 +42,7 @@ This is a testing project for the arp_reply module. This project added the arp_r
 
 ![](contributed-nic.png)
 
-![dogdog](http://1.bp.blogspot.com/-1uQRYMklACU/ToQ6aL-5uUI/AAAAAAAAAgQ/9_u0922cL14/s1600/cute-puppy-dog-wallpapers.jpg)
+
 
 ## Testing
 
