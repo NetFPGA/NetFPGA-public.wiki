@@ -75,21 +75,22 @@ On Machine B
 
     sudo ifconfig eth1 192.168.1.2
 
-### Test 1: Read and set the configuration registers.
+### Test 1: Read and set the configuration registers
 
 On Machine A
     
-    [hyzeng@machine_A ~]$ ping 192.168.0.2
-    
-    PING 192.168.0.2 192.168.0.2) 56(84) bytes of data.
-    
-    64 bytes from 192.168.0.2: icmp_req=1 ttl=50 time=1.04 ms
-    
-    64 bytes from 192.168.0.2: icmp_req=2 ttl=50 time=1.04 ms
-    
-    64 bytes from 192.168.0.2: icmp_req=3 ttl=50 time=1.04 ms
-    
-    64 bytes from 192.168.0.2: icmp_req=4 ttl=50 time=1.04 ms
+[gengyl08@hunan apps]$ sudo ./rdaxi 0x78a00000
+
+AXI reg 0x78a00000=0x6401a8c0
+
+[gengyl08@hunan apps]$ sudo ./rdaxi 0x78a00001
+
+AXI reg 0x78a00001=0x33445566
+
+[gengyl08@hunan apps]$ sudo ./rdaxi 0x78a00002
+
+AXI reg 0x78a00002=0x1122
+
 
 ### Test 2: iperf
 
