@@ -45,15 +45,15 @@ This is a testing project for the nf10_encap module and the nf10_decap module. T
 
 ## Testing
 
-In the following sections, we will show how to test the ARP reply module on the NetFPGA.
+In the following sections, we will show how to test the nf10_encap module and the nf10_decap module on the NetFPGA.
 
 ### Testing Hardware
 
 To run the test, you need two machines, A and B. Let's say Machine A is equipped with NetFPGA and Machine B is equipped with a third-party 10G NIC.
 
-Download the arp_reply bitfile from contrib-projects/arp_reply/bitfiles/arp_reply.bit. (Refer to [Production Test Manual](Production%20Test%20Manual) if you don't know how to download the bitfile and/or not setup JTAG cable yet.)
+Download the encap_decap bitfile from contrib-projects/encap_decap/bitfiles/encap_decap.bit. (Refer to [Production Test Manual](Production%20Test%20Manual) if you don't know how to download the bitfile and/or not setup JTAG cable yet.)
 
-Connect Machine A and Machine B using a 10G cable. Assume we use nf0 (the port nearest to the PCI Express) on Machine A and eth1 on Machine B.
+Connect Machine A and Machine B using a 10G cable. Assume we use nf0 (the port nearest to the PCI Express) and nf1 on Machine A and eth1 on Machine B.
 
 ### Build and Install the NIC Driver
 
@@ -72,27 +72,48 @@ On Machine A
 
     sudo ifconfig nf0 192.168.1.1
 
+    sudo ifconfig nf1 192.168.1.2
+
 On Machine B
 
-    sudo ifconfig eth1 192.168.1.2
+    sudo ifconfig eth1 192.168.1.3
 
 ### Test 1: Reading the configuration registers
 
-The base address of the ARP reply module in this project is 0x78a00000.
+The base address of the nf10_encap module in this project is 0x79c00000.
 
-On Machine A, under folder arp_reply/sw/host/apps
+The base address of the nf10_decap module in this project is 0x79c20000.
+
+On Machine A, under folder encap_decap/sw/host/apps
     
-    [gengyl08@machine_A apps]$ sudo ./rdaxi 0x78a00000
+    [gengyl08@hunan apps]$ sudo ./rdaxi 0x79c00000
 
-    AXI reg 0x78a00000=0x6401a8c0
+    AXI reg 0x79c00000=0x6401a8c0
 
-    [gengyl08@machine_A apps]$ sudo ./rdaxi 0x78a00001
+    [gengyl08@hunan apps]$ sudo ./rdaxi 0x79c00001
 
-    AXI reg 0x78a00001=0x33445566
+    AXI reg 0x79c00001=0x6501a8c0
 
-    [gengyl08@machine_A apps]$ sudo ./rdaxi 0x78a00002
+    [gengyl08@hunan apps]$ sudo ./rdaxi 0x79c00002
 
-    AXI reg 0x78a00002=0x1122
+    AXI reg 0x79c00002=0x33445566
+
+    [gengyl08@hunan apps]$ sudo ./rdaxi 0x79c00003
+
+    AXI reg 0x79c00003=0x66771122
+
+    [gengyl08@hunan apps]$ sudo ./rdaxi 0x79c00004
+
+    AXI reg 0x79c00004=0x22334455
+
+    [gengyl08@hunan apps]$ sudo ./rdaxi 0x79c00040
+
+    AXI reg 0x79c00040=0x100ffb2
+
+    [gengyl08@hunan apps]$ sudo ./rdaxi 0x79c20000
+
+    AXI reg 0x79c20000=0xb20501
+
 
 The above says the default first IP-MAC address pair is 192.168.1.100 --- 66:55:44:33:22:11.
 
