@@ -118,84 +118,36 @@ These four registers store the source/destination IP/MAC addresses for the new h
 
     AXI reg 0x79c20000=0xb20501
 
+The above is the configuration register of the nf10_decap module. In this example, the decap module is enabled, traffic coming in from ports nf0 and nf1 are checked to be decapsulated, the "encapsulation protocol" is set to be 0xb2 which is the same as in the encap module.
 
-The above says the default first IP-MAC address pair is 192.168.1.100 --- 66:55:44:33:22:11.
+### Test 2: Encapsulation
 
-Still on machine A, under folder arp_reply/sw/host/apps
+Ping machine B from machine A through nf0.
 
-    [gengyl08@machine_A apps]$ sudo ./rdaxi 0x78a00010
+    [gengyl08@hunan ~]$ ping -I nf0 192.168.1.3
 
-    AXI reg 0x78a00010=0x6501a8c0
+    Warning: cannot bind to specified iface, falling back: Operation not permitted
 
-    [gengyl08@machine_A apps]$ sudo ./rdaxi 0x78a00011
+    PING 192.168.1.3 (192.168.1.3) from 192.168.1.1 nf0: 56(84) bytes of data.
 
-    AXI reg 0x78a00011=0x44556677
+    From 192.168.1.1 icmp_seq=2 Destination Host Unreachable
 
-    [gengyl08@machine_A apps]$ sudo ./rdaxi 0x78a00012
+    From 192.168.1.1 icmp_seq=3 Destination Host Unreachable
 
-    AXI reg 0x78a00012=0x2233
+    From 192.168.1.1 icmp_seq=4 Destination Host Unreachable
 
-The above says the default second IP-MAC address pair is 192.168.1.101 --- 77:66:55:44:33:22.
+    From 192.168.1.1 icmp_seq=6 Destination Host Unreachable
 
-### Test 2: Setting the configuration registers
+    From 192.168.1.1 icmp_seq=7 Destination Host Unreachable
 
-On machine A, under folder arp_reply/sw/host/apps
+    From 192.168.1.1 icmp_seq=8 Destination Host Unreachable
 
-    [gengyl08@machine_A apps]$ sudo ./wraxi 0x78a00010 0x0a01a8c0
+    From 192.168.1.1 icmp_seq=10 Destination Host Unreachable
 
-    [gengyl08@machine_A apps]$ sudo ./wraxi 0x78a00011 0x12345678
+    From 192.168.1.1 icmp_seq=11 Destination Host Unreachable
 
-    [gengyl08@machine_A apps]$ sudo ./wraxi 0x78a00012 0x3210
+    From 192.168.1.1 icmp_seq=12 Destination Host Unreachable
 
-    [gengyl08@machine_A apps]$ sudo ./rdaxi 0x78a00010
+    --- 192.168.1.3 ping statistics ---
 
-    AXI reg 0x78a00010=0xa01a8c0
-
-    [gengyl08@machine_A apps]$ sudo ./rdaxi 0x78a00011
-
-    AXI reg 0x78a00011=0x12345678
-
-    [gengyl08@machine_A apps]$ sudo ./rdaxi 0x78a00012
-
-    AXI reg 0x78a00012=0x3210
-
-The above sets the second IP-MAC address pair to 192.168.1.10 --- 87:65:43:21:10:32 and tests it.
-
-### Test 3: ARP Reply
-
-First ping machine A from machine B to validate the link connectivity.
-
-    [gengyl08@machine_B ~]$ ping 192.168.1.1
-
-    PING 192.168.1.1 (192.168.1.1) 56(84) bytes of data.
-
-    64 bytes from 192.168.1.1: icmp_req=1 ttl=64 time=0.252 ms
-
-    64 bytes from 192.168.1.1: icmp_req=2 ttl=64 time=0.127 ms
-
-    64 bytes from 192.168.1.1: icmp_req=3 ttl=64 time=0.123 ms
-
-Second ping on machine B some IP addresses in or out of the configuration registers in the ARP_Reply module to test its function. In theory, we would get no ICMP replies on machine B. But if the target IP address is in the configuration register, we would capture ARP replies on machine B.
-
-On machine B:
-
-    [gengyl08@machine_B ~]$ ping 192.168.1.50
-
-    PING 192.168.1.50 (192.168.1.50) 56(84) bytes of data.
-
-    From 192.168.1.2 icmp_seq=1 Destination Host Unreachable
-
-    From 192.168.1.2 icmp_seq=2 Destination Host Unreachable
-
-    From 192.168.1.2 icmp_seq=3 Destination Host Unreachable
-
-    From 192.168.1.2 icmp_seq=4 Destination Host Unreachable
-
-
-    [gengyl08@machine_B ~]$ ping 192.168.1.10
-
-    PING 192.168.1.10 (192.168.1.10) 56(84) bytes of data.
-
-    --- 192.168.1.10 ping statistics ---
-
-    10 packets transmitted, 0 received, 100% packet loss, time 8999ms
+    12 packets transmitted, 0 received, +9 errors, 100% packet loss, time 11001ms, pipe 3
