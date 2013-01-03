@@ -79,17 +79,17 @@ On Machine B
 
 On Machine A
     
-[gengyl08@hunan apps]$ sudo ./rdaxi 0x78a00000
+    [gengyl08@hunan apps]$ sudo ./rdaxi 0x78a00000
 
-AXI reg 0x78a00000=0x6401a8c0
+    AXI reg 0x78a00000=0x6401a8c0
 
-[gengyl08@hunan apps]$ sudo ./rdaxi 0x78a00001
+    [gengyl08@hunan apps]$ sudo ./rdaxi 0x78a00001
 
-AXI reg 0x78a00001=0x33445566
+    AXI reg 0x78a00001=0x33445566
 
-[gengyl08@hunan apps]$ sudo ./rdaxi 0x78a00002
+    [gengyl08@hunan apps]$ sudo ./rdaxi 0x78a00002
 
-AXI reg 0x78a00002=0x1122
+    AXI reg 0x78a00002=0x1122
 
 
 ### Test 2: iperf
