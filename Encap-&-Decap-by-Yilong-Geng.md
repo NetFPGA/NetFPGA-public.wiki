@@ -37,11 +37,11 @@ contrib-projects/encap_decap
 
 ## Description
 
-This is a testing project for the arp_reply module. This project added the arp_reply module into the NIC data path. It can reply ARP requests according to the IP-MAC address pairs set in the configuration registers.
+This is a testing project for the nf10_encap module and the nf10_decap module. This project added the nf10_encap module and the nf10_decap module into the NIC data path. It can add an IP header to the packet according to its output port, or remove the additional IP header of an packet if it's using the encapsulation protocol.
 
 ## Block Diagram
 
-![arp_reply](http://priv.hiphotos.baidu.com/album/s%3D1600%3Bq%3D90/sign=d4fe2d27a786c9170c03563ff90d4bbe/21a4462309f79052d9168ee10cf3d7ca7acbd5e0.jpg?psign=df1bfbe728381f302b3bf199a92883696e061d950b7bd833)
+![blockDiagram](http://b.hiphotos.baidu.com/album/s%3D1600%3Bq%3D90/sign=52bc8de19313b07eb9bd540e3ce7aa52/9f510fb30f2442a7707df765d143ad4bd01302fa.jpg)
 
 ## Testing
 
