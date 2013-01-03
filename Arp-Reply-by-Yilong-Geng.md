@@ -44,13 +44,13 @@ This is a testing project for the arp_reply module. This project added the arp_r
 
 ## Testing
 
-The 10G NIC on NetFPGA is similar to other NICs. In the following sections, we will show how to run a iperf test between NetFPGA and another machine.
+In the following sections, we will show how to test the ARP reply module on the NetFPGA.
 
 ### Testing Hardware
 
 To run the test, you need two machines, A and B. Let's say Machine A is equipped with NetFPGA and Machine B is equipped with a third-party 10G NIC.
 
-Download the reference_nic bitfile from contrib-projects/nic/bitfiles/nic.bit. (Refer to [Production Test Manual](Production%20Test%20Manual) if you don't know how to download the bitfile and/or not setup JTAG cable yet.)
+Download the arp_reply bitfile from contrib-projects/arp_reply/bitfiles/arp_reply.bit. (Refer to [Production Test Manual](Production%20Test%20Manual) if you don't know how to download the bitfile and/or not setup JTAG cable yet.)
 
 Connect Machine A and Machine B using a 10G cable. Assume we use nf0 (the port nearest to the PCI Express) on Machine A and eth1 on Machine B.
 
@@ -69,13 +69,13 @@ If everything went smoothly dmesg will output that nf10 device is ready.
 
 On Machine A
 
-    sudo ifconfig nf0 192.168.0.1
+    sudo ifconfig nf0 192.168.1.1
 
 On Machine B
 
-    sudo ifconfig eth1 192.168.0.2
+    sudo ifconfig eth1 192.168.1.2
 
-### Test 1: Ping
+### Test 1: Read and set the configuration registers.
 
 On Machine A
     
