@@ -15,7 +15,8 @@ contrib-projects/encap_decap
     * [nf10_nic_output_port_lookup](NIC%20Output%20Port%20Lookup)
     * [nf10_bram_output_queues](BRAM-Output-Queues)
     * [nf10_input_arbiter](Input-Arbiter)
-    * [nf10_arp_reply](Encap-Decap)
+    * [nf10_encap](Encap)
+    * [nf10_decap](Decap)
   * Xilinx AXI Peripheral
     * [axi_interconnect](http://www.xilinx.com/support/documentation/ip_documentation/ds768_axi_interconnect.pdf)
     * [axi_uartlite](http://www.xilinx.com/support/documentation/ip_documentation/axi_uartlite_ds741.pdf)
@@ -173,4 +174,3 @@ On machine B:
     --- 192.168.1.10 ping statistics ---
 
     10 packets transmitted, 0 received, 100% packet loss, time 8999ms
-
