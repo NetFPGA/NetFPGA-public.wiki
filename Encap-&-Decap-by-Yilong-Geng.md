@@ -1,10 +1,10 @@
 ## Name
 
-arp_reply
+encap_decap
 
 ## Location
 
-contrib-projects/arp_reply
+contrib-projects/encap_decap
 
 ## IP Cores
 
@@ -15,7 +15,7 @@ contrib-projects/arp_reply
     * [nf10_nic_output_port_lookup](NIC%20Output%20Port%20Lookup)
     * [nf10_bram_output_queues](BRAM-Output-Queues)
     * [nf10_input_arbiter](Input-Arbiter)
-    * [nf10_arp_reply](ARP-Reply)
+    * [nf10_arp_reply](Encap-Decap)
   * Xilinx AXI Peripheral
     * [axi_interconnect](http://www.xilinx.com/support/documentation/ip_documentation/ds768_axi_interconnect.pdf)
     * [axi_uartlite](http://www.xilinx.com/support/documentation/ip_documentation/axi_uartlite_ds741.pdf)
