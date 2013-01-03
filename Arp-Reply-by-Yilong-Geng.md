@@ -77,7 +77,9 @@ On Machine B
 
 ### Test 1: Read and set the configuration registers
 
-On Machine A
+The base address of the ARP reply module in this project is 0x78a00000.
+
+On Machine A, under folder arp_reply/sw/host/apps
     
     [gengyl08@hunan apps]$ sudo ./rdaxi 0x78a00000
 
@@ -90,6 +92,9 @@ On Machine A
     [gengyl08@hunan apps]$ sudo ./rdaxi 0x78a00002
 
     AXI reg 0x78a00002=0x1122
+
+The above says the default first IP-MAC address pair is 192.168.1.100 --- 66:55:44:33:22:11.
+
 
 
 ### Test 2: iperf
