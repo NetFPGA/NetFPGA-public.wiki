@@ -90,7 +90,7 @@ On Machine A, under folder encap_decap/sw/host/apps
 
     AXI reg 0x79c00040=0x100ffb2
 
-This says the "protocol" field we use for tunneling encapsulation is 0xb2, the "ttl" is 255, the "type of service" in the new IP header is 0x00. This also means we only encapsulates traffic going out of port nf0.
+Encap_base_address + 0x40 is the configuration register of nf10_encap. This example says the "protocol" field we use for tunneling encapsulation is 0xb2, the "ttl" is 255, the "type of service" in the new IP header is 0x00. This also means we only encapsulate traffic going out of port nf0.
     
     [gengyl08@machine_A apps]$ sudo ./rdaxi 0x79c00000
 
@@ -112,7 +112,7 @@ This says the "protocol" field we use for tunneling encapsulation is 0xb2, the "
 
     AXI reg 0x79c00004=0x22334455
 
-
+These four registers store the source/destination IP/MAC addresses for the new header added to the traffic going out of port nf0. In this example, the source IP address is 192.168.1.100, the destination IP address is 192.168.1.101, the source MAC address is 66:55:44:33:22:11, the destination MAC address is 77:66:55:44:33:22.
 
     [gengyl08@machine_A apps]$ sudo ./rdaxi 0x79c20000
 
