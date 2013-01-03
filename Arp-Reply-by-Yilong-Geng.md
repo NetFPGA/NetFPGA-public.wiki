@@ -167,7 +167,7 @@ On machine B:
 
 ![ping1](http://f.hiphotos.baidu.com/album/s%3D1600%3Bq%3D90/sign=e9e69064a4c27d1ea1263fc22be5961f/242dd42a2834349b3ee24c45c9ea15ce37d3be0d.jpg)
 
-    [gengyl08@nf-build1 ~]$ ping 192.168.1.10
+    [gengyl08@machine_B ~]$ ping 192.168.1.10
 
     PING 192.168.1.10 (192.168.1.10) 56(84) bytes of data.
 
