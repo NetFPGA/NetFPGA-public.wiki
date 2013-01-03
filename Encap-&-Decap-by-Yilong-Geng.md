@@ -85,32 +85,36 @@ The base address of the nf10_encap module in this project is 0x79c00000.
 The base address of the nf10_decap module in this project is 0x79c20000.
 
 On Machine A, under folder encap_decap/sw/host/apps
-    
-    [gengyl08@hunan apps]$ sudo ./rdaxi 0x79c00000
 
-    AXI reg 0x79c00000=0x6401a8c0
-
-    [gengyl08@hunan apps]$ sudo ./rdaxi 0x79c00001
-
-    AXI reg 0x79c00001=0x6501a8c0
-
-    [gengyl08@hunan apps]$ sudo ./rdaxi 0x79c00002
-
-    AXI reg 0x79c00002=0x33445566
-
-    [gengyl08@hunan apps]$ sudo ./rdaxi 0x79c00003
-
-    AXI reg 0x79c00003=0x66771122
-
-    [gengyl08@hunan apps]$ sudo ./rdaxi 0x79c00004
-
-    AXI reg 0x79c00004=0x22334455
-
-    [gengyl08@hunan apps]$ sudo ./rdaxi 0x79c00040
+    [gengyl08@machine_A apps]$ sudo ./rdaxi 0x79c00040
 
     AXI reg 0x79c00040=0x100ffb2
 
-    [gengyl08@hunan apps]$ sudo ./rdaxi 0x79c20000
+This says the "protocol" field we use for tunneling encapsulation is 0xb2, the "ttl" is 255, the "type of service" in the new IP header is 0x00. This also means we only encapsulates traffic going out of port nf0.
+    
+    [gengyl08@machine_A apps]$ sudo ./rdaxi 0x79c00000
+
+    AXI reg 0x79c00000=0x6401a8c0
+
+    [gengyl08@machine_A apps]$ sudo ./rdaxi 0x79c00001
+
+    AXI reg 0x79c00001=0x6501a8c0
+
+    [gengyl08@machine_A apps]$ sudo ./rdaxi 0x79c00002
+
+    AXI reg 0x79c00002=0x33445566
+
+    [gengyl08@machine_A apps]$ sudo ./rdaxi 0x79c00003
+
+    AXI reg 0x79c00003=0x66771122
+
+    [gengyl08@machine_A apps]$ sudo ./rdaxi 0x79c00004
+
+    AXI reg 0x79c00004=0x22334455
+
+
+
+    [gengyl08@machine_A apps]$ sudo ./rdaxi 0x79c20000
 
     AXI reg 0x79c20000=0xb20501
 
