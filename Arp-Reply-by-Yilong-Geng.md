@@ -164,5 +164,3 @@ Setup iperf client on Machine B.
     [ ID] Interval       Transfer     Bandwidth
     
     [  3]  0.0-10.0 sec  9.35 GBytes  935 Mbits/sec
-
-** **
