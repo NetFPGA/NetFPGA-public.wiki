@@ -75,7 +75,7 @@ On Machine B
 
     sudo ifconfig eth1 192.168.1.2
 
-### Test 1: Read and set the configuration registers
+### Test 1: Reading the configuration registers
 
 The base address of the ARP reply module in this project is 0x78a00000.
 
@@ -95,7 +95,45 @@ On Machine A, under folder arp_reply/sw/host/apps
 
 The above says the default first IP-MAC address pair is 192.168.1.100 --- 66:55:44:33:22:11.
 
+Still on machine A, under folder arp_reply/sw/host/apps
 
+    [gengyl08@hunan apps]$ sudo ./rdaxi 0x78a00010
+
+    AXI reg 0x78a00010=0x6501a8c0
+
+    [gengyl08@hunan apps]$ sudo ./rdaxi 0x78a00011
+
+    AXI reg 0x78a00011=0x44556677
+
+    [gengyl08@hunan apps]$ sudo ./rdaxi 0x78a00012
+
+    AXI reg 0x78a00012=0x2233
+
+The above says the default second IP-MAC address pair is 192.168.1.101 --- 77:66:55:44:33:22.
+
+### Test 2: Setting the configuration registers
+
+On machine A, under folder arp_reply/sw/host/apps
+
+    [gengyl08@hunan apps]$ sudo ./wraxi 0x78a00010 0x0a01a8c0
+
+    [gengyl08@hunan apps]$ sudo ./wraxi 0x78a00011 0x12345678
+
+    [gengyl08@hunan apps]$ sudo ./wraxi 0x78a00012 0x3210
+
+    [gengyl08@hunan apps]$ sudo ./rdaxi 0x78a00010
+
+    AXI reg 0x78a00010=0xa01a8c0
+
+    [gengyl08@hunan apps]$ sudo ./rdaxi 0x78a00011
+
+    AXI reg 0x78a00011=0x12345678
+
+    [gengyl08@hunan apps]$ sudo ./rdaxi 0x78a00012
+
+    AXI reg 0x78a00012=0x3210
+
+The above sets the second IP-MAC address pair to 192.168.1.10 --- 87:65:43:21:10:32 and tests it.
 
 ### Test 2: iperf
 
