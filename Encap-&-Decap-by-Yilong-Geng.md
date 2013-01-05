@@ -126,9 +126,7 @@ Ping machine B from machine A through nf0.
 
     [gengyl08@hunan ~]$ ping -I nf0 192.168.1.3
 
-    Warning: cannot bind to specified iface, falling back: Operation not permitted
-
-    PING 192.168.1.3 (192.168.1.3) from 192.168.1.1 nf0: 56(84) bytes of data.
+    PING 192.168.1.3 (192.168.1.3) 56(84) bytes of data.
 
     From 192.168.1.1 icmp_seq=2 Destination Host Unreachable
 
@@ -136,18 +134,9 @@ Ping machine B from machine A through nf0.
 
     From 192.168.1.1 icmp_seq=4 Destination Host Unreachable
 
-    From 192.168.1.1 icmp_seq=6 Destination Host Unreachable
-
-    From 192.168.1.1 icmp_seq=7 Destination Host Unreachable
-
-    From 192.168.1.1 icmp_seq=8 Destination Host Unreachable
-
-    From 192.168.1.1 icmp_seq=10 Destination Host Unreachable
-
-    From 192.168.1.1 icmp_seq=11 Destination Host Unreachable
-
-    From 192.168.1.1 icmp_seq=12 Destination Host Unreachable
-
     --- 192.168.1.3 ping statistics ---
 
-    12 packets transmitted, 0 received, +9 errors, 100% packet loss, time 11001ms, pipe 3
+    5 packets transmitted, 0 received, +3 errors, 100% packet loss, time 4001ms
+
+    pipe 3
+
