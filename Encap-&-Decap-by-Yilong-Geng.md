@@ -140,3 +140,6 @@ Ping machine B from machine A through nf0.
 
     pipe 3
 
+On machine B, we can see that
+
+![encapTest](http://d.hiphotos.baidu.com/album/s%3D1600%3Bq%3D90/sign=2941ea1c2e738bd4c021b63791bbbca7/ae51f3deb48f8c54671b50ee3a292df5e1fe7f23.jpg)
