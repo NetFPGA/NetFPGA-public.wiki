@@ -4,7 +4,10 @@ nf10_switch_output_port_lookup
 
 ## Version
 
-v1.10a
+[v1.00a _(Register based)_](https://github.com/NetFPGA/NetFPGA-10G-live/tree/master/lib/hw/std/pcores/nf10_switch_output_port_lookup_v1_00_a)
+
+[v1.10a _(CAM based)_](https://github.com/NetFPGA/NetFPGA-10G-live/tree/master/lib/hw/std/pcores/nf10_switch_output_port_lookup_v1_10_a)
+
 
 ## Author
 
