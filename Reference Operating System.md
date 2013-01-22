@@ -92,5 +92,7 @@ For users on Red Hat Enterprise Linux 4.x/5.x or CentOS 4.x/5.x, you will need t
   * **glibc.i686** (on 64-bit systems) 
   * **kernel-devel**
   * **libusb-devel**
+  * **libpcap-devel**
+  * **libnet-devel**
 
 This is not an exhaustive list.
