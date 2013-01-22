@@ -28,7 +28,7 @@ contrib-projects/ported_router_10g
   * Contribution
     * [nf10_axis_pbs_bridge](AXI4-Stream-and-Packet-Bus-%28nf1g%29-Bridge)
     * [nf10_axilite_rbs_bridge](AXI4-Lite-and-Register-Bus-%28nf1g%29-Bridge)
-    * [nf1g_switch_port](NetFPGA-1G-Switch-Port)
+    * [nf1g_router_port](NetFPGA-1G-Router-Port)
   * Other
     * [diff_input_buf](http://www.xilinx.com/support/answers/19539.htm)
 
