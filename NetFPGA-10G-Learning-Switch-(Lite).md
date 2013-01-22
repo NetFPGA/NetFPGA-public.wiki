@@ -12,7 +12,7 @@ projects/reference_switch_lite
     * [nf10_10g_interface](10G%20MAC%20Interface)
     * [nf10_mdio](MDIO-Engine)
     * [OPED](OPED)
-    * [nf10_switch_output_port_lookup_v1_00](Switch%20Output%20Port%20Lookup)
+    * [nf10_switch_output_port_lookup _(v1.00a)_](Switch%20Output%20Port%20Lookup)
     * [nf10_bram_output_queues](BRAM-Output-Queues)
     * [nf10_input_arbiter](Input-Arbiter)
   * Xilinx AXI Peripheral
