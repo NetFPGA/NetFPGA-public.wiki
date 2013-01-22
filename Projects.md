@@ -12,6 +12,7 @@ The following is a list of links to the documentation for each of the reference 
   * [NetFPGA-10G Reference NIC 1G ](NetFPGA-10G-Reference-NIC-1G)
   * [NetFPGA-10G Flash Configuration](NetFPGA-10G%20Flash%20Configuration)
   * [NetFPGA-10G Learning CAM Switch](NetFPGA-10G-Learning-CAM-Switch)
+  * [NetFPGA-10G Learning CAM Switch (Lite)](NetFPGA-10G-Learning-Switch-(Lite))
 
 ## Contributions
 
@@ -24,3 +25,4 @@ The following is a list of links to the documentation for each of the reference 
   * [Simple 10G Switch]()
   * [ARP Reply] (ARP-Reply-by-Yilong-Geng)
   * [Encap & Decap] (Encap & Decap-by-Yilong-Geng)
+  * [NetFPGA-1G Ported Router 10G](NetFPGA-1G-Ported-Router-10G)
