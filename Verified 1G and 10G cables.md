@@ -27,6 +27,7 @@ This page summarizes the cables and SFP/SFP+ modules and boards that we have tes
 ## 1G (SFP)
 ### 1000BASE-T
 * Finisar, FCLF-8521-3 active copper SFP : PASSED
+
 ### 1000BASE-X
 * : Planning
 
