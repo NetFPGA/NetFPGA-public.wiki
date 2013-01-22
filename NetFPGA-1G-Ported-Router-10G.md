@@ -140,7 +140,7 @@ In this section, we describe the process of porting the NetFPGA-1G CAM router to
 Three are the main software utilities provided with the router:
    * CLI (Command Line Interface, useful to manage ARP table and Forwarding Table).
    * Router Kit Daemon (simple approach to providing hardware acceleration to an unmodified Linux system) - for more information, refer to : [Router Kit Daemon Web Page](http://wiki.netfpga.org/foswiki/bin/view/NetFPGA/OneGig/RouterKitWalkthrough)
-   * SCONE (Software Component Of NetFPGA, a user level router that performs IPv4 forwarding) - for more information, refer to: [SCONE Web Page](http://wiki.netfpga.org/foswiki/bin/view/NetFPGA/OneGig/SCONEWalkthrough)
+   * SCONE (Software Component of NetFPGA, a user level router that performs IPv4 forwarding) - for more information, refer to: [SCONE Web Page](http://wiki.netfpga.org/foswiki/bin/view/NetFPGA/OneGig/SCONEWalkthrough)
 
 ## Functional Testing
 
