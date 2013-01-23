@@ -2,9 +2,14 @@
 |:----:|:-----------:|:-----:|:--------------:|:------:|
 | Updated Testbenches/Unit tests | Unified and general testbenches for projects and pcores | Neels | TBD || 
 | DRAM streaming interface | AXI stream to RLDRAM II for queuing | TBD |||
+| IPv4 Router | reference implementation of IPv4 router | G. Antichi / M.Shahbaz | 1 Feb '13 ||
+| Reference Switch | line rate learning switch with TCAM | G. Antichi | 22 Jan '13 | **Released** |
+| Reference Switch Lite | line rate learning switch with registers | G. Antichi | 22 Jan '13 | **Released** |
+| SCONE | software portion of the router (includes PW-OSPF) | G. Antichi | 22 Jan '13 | **Released** | 
+| Router Kit | Hardware Acceleration of a Linux system | G. Antichi | 22 Jan '13 | **Released** | 
+| Router CLI | router command line interface | G. Antichi | 22 Jan '13 | **Released** |
 | ARP Reply/Encap/Decap | implementaion of ARP Reply/Encap/Decap | Yilong | 22 Jan '13 | **Released** |
 | Generic Regs and Tables in HW | demonstrates regsiter and table access using generic implementation | M.Shahbaz | 22 Jan '13 | **Released** | 
-| IPv4 Router | reference implementation of IPv4 router | G. Antichi / M.Shahbaz | 1 Feb '13|| 
 | Ported IPv4 Router | ported implementation of IPv4 router | M.Shahbaz / G. Antichi | 22 Jan '13 | **Released** | 
 | DRAM memory-mapped interface | AXI4 to RLDRAM II for data/instruction memory | M.Shahbaz | 22 Jan '13 | **Released** | 
 | NetFPGA-10G patch for XAPP852 | RLDRAM II regression testing | M.Shahbaz | 22 Jan '13 | **Released** | 
