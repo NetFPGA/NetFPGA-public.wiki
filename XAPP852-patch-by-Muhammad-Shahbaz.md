@@ -10,29 +10,29 @@ This project implements a patch for simulating and running the Xilinx Applicatio
 
 ## Steps to simulate and implement rldram_xapp852:
 
-1. Download the application note from Xilinx website [(XAPP852)](http://www.xilinx.com/support/documentation/application_notes/xapp852.pdf)
+1.) Download the application note from Xilinx website [(XAPP852)](http://www.xilinx.com/support/documentation/application_notes/xapp852.pdf)
 
-2. Copy verilog and Chipscope folders from the freshly downloaded XAPP852 to nf10_rldram_xapp852/
+2) Copy verilog and Chipscope folders from the freshly downloaded XAPP852 to nf10_rldram_xapp852/
 
-3. Change directory to nf10_rldram_xapp852/ folder and apply the patch (nf10_rldram.patch)
+3) Change directory to nf10_rldram_xapp852/ folder and apply the patch (nf10_rldram.patch)
 
-    `patch -d verilog/ < nf10_rldram.patch`
+    patch -d verilog/ < nf10_rldram.patch
 
 # Running Simulation
 
-1. Download the rldram2 [memory model](http://www.micron.com/~/media/Documents/Products/Sim%20Model/DRAM/DRAM/4085576Mb_rldram2.zip)
+1) Download the rldram2 [memory model](http://www.micron.com/~/media/Documents/Products/Sim%20Model/DRAM/DRAM/4085576Mb_rldram2.zip)
 
-2. Copy rldram2.v and rldram2_parameters.vh into the nf10_rldram_xapp852/sim folder
+2) Copy rldram2.v and rldram2_parameters.vh into the nf10_rldram_xapp852/sim folder
 	
-3. Run isim_run.bat under the sim/ folder
+3) Run isim_run.bat under the sim/ folder
 
-    `sh ./isim_run.bat`
+    sh ./isim_run.bat
 
 # Running Implementation 
 
-1. Change directory to the run/ folder (Note: current clock speed - 250MHz)
+1) Change directory to the run/ folder (Note: current clock speed - 250MHz)
 
-2. Run `xtclsh run4rld_A run_process` for RLDRAM A 
+2) Run `xtclsh run4rld_A run_process` for RLDRAM A 
 
    or
 
