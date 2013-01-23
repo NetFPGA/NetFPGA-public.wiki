@@ -66,18 +66,24 @@ Read(s)/write(s) can also be performed using the 'wraxi' and 'rdaxi' utilities. 
 
 **Registers**
 
+Four registers are instantiated in the design (Register [0-4]). Each register is mapped to different addresses (shown below) with varying access permissions.
+
 _Memory Map_
 
     bar0 base address = 0x78220000
 
-    bar0 + 0x00 ->[WO]-> Register 0  
-    bar0 + 0x04 ->[WO]-> Register 1  
+    bar0 + 0x00 --[WO]-> Register 0  
+    bar0 + 0x04 --[WO]-> Register 1  
     bar0 + 0x08 -<[RW]-> Register 2  
     bar0 + 0x0C -<[RW]-> Register 3  
     bar0 + 0x10 -<[RO]-- Register 2  
     bar0 + 0x14 -<[RO]-- Register 3  
     bar0 + 0x18 -<[RO]-- Register 0  
     bar0 + 0x1C -<[RO]-- Register 1
+
+* --[WO]->, means write only registers
+* -<[RW]->, means read/write registers
+* -<[RO]--, means read only registers
 
 _read(s)/write(s)_
 
@@ -86,7 +92,7 @@ _read(s)/write(s)_
 
 **Tables**
 
-The table consists of x4 Rows and x4 Cols.
+The table consists of 4 Cells (i.e. rows) and each Cell has 4 columns. In order to write a Cell in a table, you first have to fill up the columns inside the Cell and then update the Write Row Index register. For reads, follow this in reverse.
 
 _Memory Map_
 
@@ -96,19 +102,21 @@ _Memory Map_
     bar1 + 0x04 -<[RW]-> Cell[Current Row Index][1]
     bar1 + 0x08 -<[RW]-> Cell[Current Row Index][2]
     bar1 + 0x0C -<[RW]-> Cell[Current Row Index][3]
-    bar1 + 0x10 -<[RW]-> Current Row Index - to write to
-    bar1 + 0x14 -<[RW]-> Current Row Index - to read from
+    bar1 + 0x10 -<[RW]-> Current Write Row Index
+    bar1 + 0x14 -<[RW]-> Current Read Row Index
+
+* -<[RW]-> , means read/write registers
 
 _read(s)/write(s)_
 
-    ./wraxi 78200000 12340001 # Write 1st column in the Current Row
-    ./wraxi 78200004 12340002 # Write 2nd column in the Current Row
-    ./wraxi 78200008 12340003 # Write 3rd column in the Current Row
-    ./wraxi 7820000C 12340004 # Write 4th column in the Current Row
+    ./wraxi 78200000 12340001 # Write 1st column in the Cell
+    ./wraxi 78200004 12340002 # Write 2nd column in the Cell
+    ./wraxi 78200008 12340003 # Write 3rd column in the Cell
+    ./wraxi 7820000C 12340004 # Write 4th column in the Cell
     ./wraxi 78200010 2        # Write Current Row at index 2 in the table
 
     ./wraxi 78200014 2        # Read Current Row at index 2 from the table
-    ./rdaxi 78200000          # Read 1st column in the Current Row
-    ./rdaxi 78200004          # Read 2nd column in the Current Row
-    ./rdaxi 78200008          # Read 3rd column in the Current Row
-    ./rdaxi 7820000C          # Read 4th column in the Current Row
+    ./rdaxi 78200000          # Read 1st column in the Cell
+    ./rdaxi 78200004          # Read 2nd column in the Cell
+    ./rdaxi 78200008          # Read 3rd column in the Cell
+    ./rdaxi 7820000C          # Read 4th column in the Cell
