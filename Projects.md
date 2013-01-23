@@ -28,4 +28,4 @@ The following is a list of links to the documentation for each of the reference 
   * [NetFPGA-1G Ported Router 10G](NetFPGA-1G-Ported-Router-10G) _new!_
   * [XAPP852 patch for RLDRAM](XAPP852-patch-by-Muhammad-Shahbaz) _new!_
   * [Memory Mapped RLDRAM](Memory-Mapped-RLDRAM-by-Muhammad-Shahbaz) _new!_
-  * [Register IO _(template)_]() _new!_
+  * [Register IO _(sample)_]() _new!_
