@@ -92,7 +92,7 @@ _read(s)/write(s)_
 
 **Tables**
 
-The table consists of 4 Cells (i.e. rows) and each Cell has 4 columns. In order to write a Cell in a table, you first have to fill up the columns inside the Cell and then update the Write Row Index register. For reads, follow this in reverse.
+The table consists of 4 Cells (i.e. rows) and each Cell has 4 columns. In order to write a Cell in a table, you first have to fill up the columns inside the Cell and then update the write Row Index register. For reads, follow this in reverse.
 
 _Memory Map_
 
@@ -102,8 +102,8 @@ _Memory Map_
     bar1 + 0x04 -<[RW]-> Cell[Current Row Index][1]
     bar1 + 0x08 -<[RW]-> Cell[Current Row Index][2]
     bar1 + 0x0C -<[RW]-> Cell[Current Row Index][3]
-    bar1 + 0x10 -<[RW]-> Current Write Row Index
-    bar1 + 0x14 -<[RW]-> Current Read Row Index
+    bar1 + 0x10 -<[RW]-> Current Row Index (Write)
+    bar1 + 0x14 -<[RW]-> Current Row Index (Read)
 
 * -<[RW]-> , means read/write registers
 
