@@ -4,7 +4,7 @@
 | DRAM streaming interface | AXI stream to RLDRAM II for queuing | TBD |||
 | IPv4 Router | reference implementation of IPv4 router | G. Antichi / M.Shahbaz | 1 Feb '13 ||
 | Reference Switch | line rate learning switch with TCAM | G. Antichi | 22 Jan '13 | **Released** |
-| Reference Switch Lite | line rate learning switch with registers | G. Antichi | 22 Jan '13 | **Released** |
+| Reference Switch Lite | line rate learning switch with registers | M.Shahbaz/G. Antichi | 22 Jan '13 | **Released** |
 | SCONE | software portion of the router (includes PW-OSPF) | G. Antichi | 22 Jan '13 | **Released** | 
 | Router Kit | Hardware Acceleration of a Linux system | G. Antichi | 22 Jan '13 | **Released** | 
 | Router CLI | router command line interface | G. Antichi | 22 Jan '13 | **Released** |
