@@ -1,4 +1,37 @@
-## _NetFPGA 10G v4.6_
+## _NetFPGA 10G v4.7_
+
+This is the fifth release in the series of releases for the NetFPGA-10G beta community. It has the following new features:
+
+   * Reference Switch
+      - Learning switch with TCAM (doesn't support full learning at 40G
+      line rate for small packets, i.e. 64KB)
+   * Reference Switch Lite
+      - Learning switch with Registers (40G line rate)
+   * Ported IPv4 Router
+      - 10G IPv4 router using the NetFPGA 1G pipeline
+   * SCONE
+      - Port of SCONE for the 10G router designs
+   * Router Kit
+      - Port of Router Kit for 10G router designs
+   * Router CLI
+      - Port of the CLI for 10G router Designs
+   * Generic Regs and Tables in HW
+      - Register and table access using generic implementation
+   * NetFPGA-10G patch for XAPP852
+      - RLDRAM II regression testing
+   * DRAM memory-mapped interface
+      - AXI4 to RLDRAM II for data/instruction memory
+   * ARP Reply
+      - AXI implementation of ARP reply with example project
+   * Encap/Decap
+      - AXI implementation of Encap/Decap with example project and GUI
+
+Few of the limitations that still persist are:
+
+  * FPGA only boots from flash if the written image (bitstream) is created using start-up clock (CCLK) during the bitgen process. In EDK, this process is hidden but you can verify this in the <project>/hw/implementation/bitgen.ut file. The '-g StartUpClk:' option should be set to CCLK for proper working.
+
+
+## NetFPGA 10G v4.6
 
 This is the forth release in the series of releases for the NetFPGA-10G beta community. It includes following new features:
 
