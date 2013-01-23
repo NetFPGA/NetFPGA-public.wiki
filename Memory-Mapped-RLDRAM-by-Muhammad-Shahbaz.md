@@ -29,7 +29,7 @@ This is a memory mapped RLDRAM project using the DMA engine. It includes many of
 
 ![](rldram_mmap.png)
 
-## Steps to implement rldram_mmap
+## Steps to implement _rldram_mmap_
 
 1) Download the application note from Xilinx website [(XAPP852)](http://www.xilinx.com/support/documentation/application_notes/xapp852.pdf)
 
