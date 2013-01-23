@@ -32,3 +32,4 @@ Here is some information that may be useful for IP development
   * [ARP Reply] (ARP-Reply) _new!_
   * [Encap] (Encap) _new!_
   * [Decap] (Decap) _new!_
+  * [Register IO _(template)_]() _new!_
