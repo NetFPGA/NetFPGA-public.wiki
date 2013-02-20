@@ -59,6 +59,12 @@ Please add the release version used in testing
       <td>University of Paderborn</td>
       <td>No Notes</td>
     </tr>
+
+    <tr>
+       <td><a href="http://www.intel.co.uk/content/www/us/en/motherboards/server-motherboards/server-board-s2600ip.html">Intel® Server Board S2600IP4</a></td>
+      <td>University of Cambridge</td>
+      <td>No Notes</td>
+    </tr>
 </table>
 
 
