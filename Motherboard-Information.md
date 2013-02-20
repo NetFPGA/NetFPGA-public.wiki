@@ -11,6 +11,11 @@ Please add the release version used in testing
         <td><b>Notes</b></td>
     </tr>
     <tr>
+       <td><a href="http://www.intel.co.uk/content/www/us/en/motherboards/server-motherboards/server-board-s2600ip.html">Intel® Server Board S2600IP4</a></td>
+      <td>University of Cambridge</td>
+      <td> Tested in February 2013</td>
+    </tr>
+    <tr>
         <td><a href="http://www.evga.com/products/moreinfo.asp?pn=132-GT-E768-KR">eVGA 132-GT-E768</a></td>  
         <td><p>Stanford University
 <p>Cambridge University
@@ -57,12 +62,6 @@ Please add the release version used in testing
     <tr>
        <td><a href="http://www.asus.com/Motherboards/Intel_Socket_1366/P6T7_WS_SuperComputer/">ASUS P6T7</a></td>
       <td>University of Paderborn</td>
-      <td>No Notes</td>
-    </tr>
-
-    <tr>
-       <td><a href="http://www.intel.co.uk/content/www/us/en/motherboards/server-motherboards/server-board-s2600ip.html">Intel® Server Board S2600IP4</a></td>
-      <td>University of Cambridge</td>
       <td>No Notes</td>
     </tr>
 </table>
