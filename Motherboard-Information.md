@@ -98,7 +98,8 @@ power connector) <b>incomplete test</b>
 </td>
     </tr>
     <tr>
-        <td><a href="http://www.dell.com/uk/enterprise/p/poweredge-t620/pd">Dell T620</a></td>  
+        <td><a href="http://www.dell.com/uk/enterprise/p/poweredge-t620/pd">Dell 
+PowerEdge T620 Tower Server</a></td>  
         <td> University of Cambridge </td>
         <td>(detection failed) <b>incomplete test</b>
 </td>
