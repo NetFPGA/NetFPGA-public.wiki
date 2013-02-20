@@ -76,6 +76,13 @@ These motherboards are known to be **incompatible** or have suffered some other 
         <td><b>Details of failure</b></td>
     </tr>
     <tr>
+        <td><a href="http://www.dell.com/uk/enterprise/p/poweredge-t620/pd">Dell 
+PowerEdge T620 Tower Server</a></td>  
+        <td> University of Cambridge </td>
+        <td> incompatible as on Feb 2013. Errors: PCIe Training error: Slot {number}, Core instruction fetch unit error (indicating that the server is unstable) <b> board detection failed </b>
+</td>
+    </tr>
+    <tr>
         <td><a href="http://www.asrock.com/mb/overview.asp?Model=X58%20EXTREME">ASRock X58 Extreme</a></td>  
         <td>Xilinx Dublin</td>
         <td><p>Board detection - passed
@@ -102,13 +109,5 @@ does not have a 4-pin
 power connector) <b>incomplete test</b>
 </td>
     </tr>
-    <tr>
-        <td><a href="http://www.dell.com/uk/enterprise/p/poweredge-t620/pd">Dell 
-PowerEdge T620 Tower Server</a></td>  
-        <td> University of Cambridge </td>
-        <td> incompatible as on Feb 2013. Errors: PCIe Training error: Slot {number}, Core instruction fetch unit error (indicating that the server is unstable) <b> board detection failed </b>
-</td>
-    </tr>
-
 </table>
 
