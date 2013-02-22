@@ -16,6 +16,11 @@ Please add the release version used in testing
       <td> Tested in February 2013</td>
     </tr>
     <tr>
+       <td><a href="http://www.dell.com/uk/enterprise/p/poweredge-r815/pd">Dell PowerEdge R815 Rack Server</a></td>
+      <td> </td>
+      <td>Had to modify power adaptors</td>
+    </tr>
+    <tr>
         <td><a href="http://www.evga.com/products/moreinfo.asp?pn=132-GT-E768-KR">eVGA 132-GT-E768</a></td>  
         <td><p>Stanford University
 <p>Cambridge University
