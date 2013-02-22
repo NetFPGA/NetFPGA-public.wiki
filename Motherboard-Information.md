@@ -13,7 +13,7 @@ Please add the release version used in testing
     <tr>
        <td><a href="http://www.asus.com/Commercial_Server_Workstation/Z8PED12X/">ASUS Z8PE-D12X</a></td>
       <td>Dublin City University</td>
-      <td> Tested in February 2013</td>
+      <td> Production test passed.Tested in February 2013</td>
     </tr>
     <tr>
        <td><a href="http://www.intel.co.uk/content/www/us/en/motherboards/server-motherboards/server-board-s2600ip.html">Intel® Server Board S2600IP4</a></td>
