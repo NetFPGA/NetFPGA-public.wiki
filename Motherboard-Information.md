@@ -11,7 +11,7 @@ Please add the release version used in testing
         <td><b>Notes</b></td>
     </tr>
     <tr>
-       <td><a href="http://www.asus.com/Commercial_Server_Workstation/Z8PED12X/">ASUS Z8PE-D12X</a></td>
+       <td><a href="http://www.asus.com/Commercial_Server_Workstation/Z8PED12X/">Asus Z8PE-D12X</a></td>
       <td>Dublin City University</td>
       <td> Production test passed.Tested in February 2013</td>
     </tr>
