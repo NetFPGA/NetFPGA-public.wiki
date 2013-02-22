@@ -21,6 +21,11 @@ Please add the release version used in testing
       <td>Had to modify power adaptors</td>
     </tr>
     <tr>
+       <td><a href="http://www.dell.com/uk/business/p/poweredge-r710/pd">Dell PowerEdge R710</a></td>
+      <td> </td>
+      <td>Had to modify power adaptors</td>
+    </tr>
+    <tr>
         <td><a href="http://www.evga.com/products/moreinfo.asp?pn=132-GT-E768-KR">eVGA 132-GT-E768</a></td>  
         <td><p>Stanford University
 <p>Cambridge University
