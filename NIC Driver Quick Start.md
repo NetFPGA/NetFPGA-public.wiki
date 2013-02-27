@@ -22,12 +22,15 @@ The driver comes with some other nifty stuff that you can use to do things like 
 
 `sudo yum install libnl3-devel`
 
-Alternatively, you can build it yourself.
+Alternatively, you can build it yourself:
 
-cd lib/libnl-3.0/
-./configure
-make
-sudo make install`
+`cd lib/libnl-3.0/`
+
+`./configure`
+
+`make`
+
+`sudo make install`
 
 Once this finishes successfully the libraries have been compiled and installed into /usr/local/lib on your system. To use them you need to tell software where to find them by setting the LD_LIBRARY_PATH environment variable, which you can do with the following command:
 
