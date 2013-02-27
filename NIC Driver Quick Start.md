@@ -22,9 +22,9 @@ The driver comes with some other nifty stuff that you can use to do things like 
 
 `sudo yum install libnl3-devel`
 
-Alternatively, you can build it yourself:
+Alternatively, you can build it yourself.
 
-`cd lib/libnl-3.0/
+cd lib/libnl-3.0/
 ./configure
 make
 sudo make install`
