@@ -11,6 +11,12 @@ Please add the release version used in testing
         <td><b>Notes</b></td>
     </tr>
     <tr>
+       <td><a href="http://h10010.www1.hp.com/wwpc/us/en/sm/WF05a/15351-15351-3328412-241644-3328421-4091396.html?dnr=1&jumpid=reg_R1002_USEN">HP ProLiant DL165 G7</a></td>
+      <td>National Cheng Kung University, Taiwan</td>
+      <td> No Notes </td>
+    </tr>
+
+    <tr>
        <td><a href="http://h10010.www1.hp.com/wwpc/uk/en/sm/WF06/15351-15351-241434-3328424-3328424-3884323.html?dnr=1">HP ProLiant ML150 G6</a></td>
       <td>National Cheng Kung University, Taiwan</td>
       <td> No notes </td>
