@@ -11,6 +11,13 @@ Please add the release version used in testing
         <td><b>Notes</b></td>
     </tr>
     <tr>
+       <td><a href="http://h10010.www1.hp.com/wwpc/uk/en/sm/WF06/15351-15351-241434-3328424-3328424-3884323.html?dnr=1">HP ProLiant ML150 G6</a></td>
+      <td>National Cheng Kung University, Taiwan</td>
+      <td> No notes </td>
+    </tr>
+    <tr>
+
+    <tr>
        <td><a href="http://www.asus.com/Commercial_Server_Workstation/Z8PED12X/">Asus Z8PE-D12X</a></td>
       <td>Dublin City University</td>
       <td> Production test passed.Tested in February 2013</td>
