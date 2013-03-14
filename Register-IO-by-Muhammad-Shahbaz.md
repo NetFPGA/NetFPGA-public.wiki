@@ -56,7 +56,9 @@ Run the nf10_reg_io utility under the contrib-projects/reg_io/sw/host/nf10_reg_i
 
     ./nf10_reg_io
 
-This utility uses functions provided in the associated driver for the nf10_reg_io core. For more information about the drivers and their usage see [Register System](https://github.com/NetFPGA/NetFPGA-10G-live/wiki/Register-System).
+This utility uses functions provided in the associated driver for the
+nf10_reg_io core. For more information about the drivers and their usage
+see [Register System](https://github.com/NetFPGA/NetFPGA-public/wiki/Register-System).
 
 ### using _wraxi_ and _rdaxi_ utilities
 
