@@ -43,7 +43,7 @@ The Tx queues are analogous to the Rx queues and they send packets out of the IO
 
 _Note: Actually, the reference switch is not able to support the fully 40G line rate in the worst case scenario._
 
-### HOW TO: CAM generation
+### How to: CAM generation
 all the informations could be found [here](https://github.com/NetFPGA/NetFPGA-10G-live/blob/master/lib/hw/std/pcores/nf10_switch_output_port_lookup_v1_10_a/README).
 
 
