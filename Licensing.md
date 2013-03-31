@@ -1,4 +1,4 @@
-The NetFPGA-10G code base is covered under version 3 or greater of the [GNU LGPL](http://www.gnu.org/licenses/lgpl.html). Xilinx IP, however, is an exception to this and covered under Xilinx licenses. The following is information on how to obtain a license for various Xilinx IP:
+The NetFPGA-10G code base is covered under version 2.1 of the [GNU LGPL](http://www.gnu.org/licenses/lgpl.html). Xilinx IP, however, is an exception to this and covered under Xilinx licenses. The following is information on how to obtain a license for various Xilinx IP:
 
 ### Xilinx 10 Gigabit Ethernet Media Access Controller
 Anybody can get an [evaluation license](http://www.xilinx.com/ipcenter/ipevaluation/10ge_mac_evaluation.htm) for free which allows the end-user to simulate the system, however bitstream generation is limited. For a full hardware license, academic end-users can request a donation through the Xilinx University Program. Other end-users have to purchase a "SignOnce" license. Evaluation license or the full license can get obtained through the links on the [10G MAC page](http://www.xilinx.com/products/ipcenter/DO-DI-10GEMAC.htm).
