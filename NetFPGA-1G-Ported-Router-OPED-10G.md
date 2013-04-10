@@ -1,10 +1,10 @@
 ## Name
 
-ported_router_10g
+ported_router_oped_10g
 
 ## Location
 
-contrib-projects/ported_router_10g
+contrib-projects/ported_router_oped_10g
 
 ## IP Cores
 
