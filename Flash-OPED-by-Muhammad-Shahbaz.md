@@ -7,7 +7,7 @@ netfpga-10g/contrib-projects/flash
 ## IP Cores
 
   * NetFPGA-10G Specific cores
-    * [DMA](Dma-engine)
+    * [OPED](OPED)
   * Xilinx AXI Peripheral
     * [axi_interconnect](http://www.xilinx.com/support/documentation/ip_documentation/ds768_axi_interconnect.pdf)
     * [axi_emc](http://www.xilinx.com/support/documentation/ip_documentation/axi_emc/v1_01_a/ds762_axi_emc.pdf)
