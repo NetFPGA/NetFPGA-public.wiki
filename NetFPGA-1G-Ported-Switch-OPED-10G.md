@@ -1,10 +1,10 @@
 ## Name
 
-ported_switch_10g
+ported_switch_oped_10g
 
 ## Location
 
-contrib-projects/ported_switch_10g
+contrib-projects/ported_switch_oped_10g
 
 ## IP Cores
 
