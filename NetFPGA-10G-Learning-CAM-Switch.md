@@ -11,7 +11,7 @@ projects/reference_switch
   * NetFPGA-10G Specific cores
     * [nf10_10g_interface](10G%20MAC%20Interface)
     * [nf10_mdio](MDIO-Engine)
-    * [OPED](OPED)
+    * [DMA](Dma Engine)
     * [nf10_switch_output_port_lookup _(v1.10a)_](Switch%20Output%20Port%20Lookup)
     * [nf10_bram_output_queues](BRAM-Output-Queues)
     * [nf10_input_arbiter](Input-Arbiter)
