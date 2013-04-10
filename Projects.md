@@ -25,7 +25,7 @@ The following is a list of links to the documentation for each of the reference 
   * [Simple 10G Switch]()
   * [ARP Reply] (ARP-Reply-by-Yilong-Geng) _new!_
   * [Encap & Decap] (Encap & Decap-by-Yilong-Geng) _new!_
-  * [NetFPGA-1G Ported Router 10G](NetFPGA-1G-Ported-Router-10G) _new!_
+  * [NetFPGA-1G Ported Router OPED 10G](NetFPGA 1G Ported Router OPED 10G) _new!_
   * [XAPP852 patch for RLDRAM](XAPP852-patch-by-Muhammad-Shahbaz) _new!_
   * [Memory Mapped RLDRAM](Memory-Mapped-RLDRAM-by-Muhammad-Shahbaz) _new!_
   * [Register IO](Register-IO-by-Muhammad-Shahbaz) _new!_
