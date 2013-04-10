@@ -18,8 +18,8 @@ The following is a list of links to the documentation for each of the reference 
 
   * [NetFPGA-1G Ported Switch 10G](NetFPGA-1G-Ported-Switch-10G)
   * [NetFPGA-1G Ported NIC 1G](NetFPGA-1G-Ported-NIC-1G)
-  * [NIC](Contributed-NIC-by-Mario-Flajslik)
-  * [Flash](Contributed-Flash-by-Muhammad-Shahbaz)
+  * [NIC_OPED](NIC OPED by Mario-Flajslik)
+  * [Flash_OPED](Flash OPED by Muhammad Shahbaz)
   * [OpenFlow Switch](NetFPGA-10G-OpenFlow-Switch)
   * [NIC (SRAM)](NIC-SRAM)
   * [Simple 10G Switch]()
