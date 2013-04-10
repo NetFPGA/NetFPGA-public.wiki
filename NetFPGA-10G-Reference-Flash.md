@@ -2,7 +2,7 @@
 
 ## Location﻿
 
-netfpga-10g/projects/flash_configuration
+netfpga-10g/projects/reference_flash
 
 ## IP Cores
 
