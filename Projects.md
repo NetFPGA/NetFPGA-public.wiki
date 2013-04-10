@@ -10,7 +10,7 @@ The following is a list of links to the documentation for each of the reference 
   * [NetFPGA-10G 1G Ethernet Interface Loopback Test](NetFPGA-10G-1G-Ethernet-Interface-Loopback-Test)
   * [NetFPGA-10G Reference NIC](NetFPGA-10G-Reference-NIC)
   * [NetFPGA-10G Reference NIC 1G ](NetFPGA-10G-Reference-NIC-1G)
-  * [NetFPGA-10G Flash Configuration](NetFPGA-10G%20Flash%20Configuration)
+  * [NetFPGA-10G Reference Flash ](NetFPGA-10G%20Flash%20Configuration)
   * [NetFPGA-10G Learning CAM Switch](NetFPGA-10G-Learning-CAM-Switch) _updates!_
   * [NetFPGA-10G Learning Switch (Lite)](NetFPGA-10G-Learning-Switch-%28Lite%29) _new!_
 
