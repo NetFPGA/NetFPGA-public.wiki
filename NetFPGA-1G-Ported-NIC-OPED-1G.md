@@ -1,10 +1,10 @@
 ## Name
 
-ported_nic_1g
+ported_nic_oped_1g
 
 ## Location
 
-contrib-projects/ported_nic_1g
+contrib-projects/ported_nic_oped_1g
 
 ## IP Cores
 
