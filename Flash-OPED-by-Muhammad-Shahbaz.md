@@ -2,7 +2,7 @@
 
 ## Location﻿
 
-netfpga-10g/contrib-projects/flash
+netfpga-10g/contrib-projects/flash_oped
 
 ## IP Cores
 
