@@ -4,7 +4,7 @@ nic
 
 ## Location
 
-contrib-projects/nic
+contrib-projects/nic_oped
 
 ## IP Cores
 
