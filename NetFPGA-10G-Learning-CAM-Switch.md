@@ -11,7 +11,7 @@ projects/reference_switch
   * NetFPGA-10G Specific cores
     * [nf10_10g_interface](10G%20MAC%20Interface)
     * [nf10_mdio](MDIO-Engine)
-    * [OPED](OPED)
+    * [DMA](Dma Engine)
     * [nf10_switch_output_port_lookup _(v1.10a)_](Switch%20Output%20Port%20Lookup)
     * [nf10_bram_output_queues](BRAM-Output-Queues)
     * [nf10_input_arbiter](Input-Arbiter)
@@ -42,6 +42,10 @@ In the main datapath, the first module a packet passes through is the Input Arbi
 The Tx queues are analogous to the Rx queues and they send packets out of the IO ports instead of receiving.
 
 _Note: Actually, the reference switch is not able to support the fully 40G line rate in the worst case scenario._
+
+### How to: CAM generation
+all the informations could be found [here](https://github.com/NetFPGA/NetFPGA-10G-live/blob/master/lib/hw/std/pcores/nf10_switch_output_port_lookup_v1_10_a/README).
+
 
 ### Testing Hardware
 To run the test, you need two machines, A and B. Let's say Machine A is equipped with NetFPGA and Machine B is equipped with a third-party 10G dual-port NIC.
