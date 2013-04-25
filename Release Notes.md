@@ -9,13 +9,16 @@ This is the sixth release in the series of releases for the NetFPGA-10G beta com
      release_4.7.1 (utilizing the OPED core) has been moved to the contrib_projects as nic_oped.
 
 * SW update (nf10_switch) for Reference Switch and Reference Switch Lite
+
    - New software tools to read the LUT hit and miss registers can be found inside the the specific project's 
      /sw/host/nf10_switch folder.
 
 * Production test
+
    - Updated the config file and production scripts to support different com ports for UART testing
 
 * New naming convention to identify projects using OPED core in the contrib_projects
+
    - "{project_name}_oped" postfix has been added to projects utilizing the OPED core. 
 
 * Reference Router
