@@ -4,14 +4,11 @@ This is the sixth release in the series of releases for the NetFPGA-10G beta com
 
 * Updated DMA core for Reference projects
 
-   - The reference projects (reference_nic, reference_nic_1G, reference_switch, reference_switch_lite and  
-     reference_flash) have been updated with a new DMA core. The reference_nic project in the previous 
-     release_4.7.1 (utilizing the OPED core) has been moved to the contrib_projects as nic_oped.
+   - The reference projects (reference_nic, reference_nic_1G, reference_switch, reference_switch_lite and  reference_flash) have been updated with a new DMA core. The reference_nic project in the previous release_4.7.1 (utilizing the OPED core) has been moved to the contrib_projects as nic_oped.
 
 * SW update (nf10_switch) for Reference Switch and Reference Switch Lite
 
-   - New software tools to read the LUT hit and miss registers can be found inside the the specific project's 
-     /sw/host/nf10_switch folder.
+   - New software tools to read the LUT hit and miss registers can be found inside the the specific project's /sw/host/nf10_switch folder.
 
 * Production test
 
@@ -23,8 +20,7 @@ This is the sixth release in the series of releases for the NetFPGA-10G beta com
 
 * Reference Router
 
-   - Reference_router project is under the testing phase and requires some SW update. We are working on it and 
-     planning for its release shortly.
+   - Reference_router project is under the testing phase and requires some SW update. We are working on it and planning for its release shortly.
 
 
 ## _NetFPGA 10G v4.7_
