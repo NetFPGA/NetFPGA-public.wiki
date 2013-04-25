@@ -1,9 +1,6 @@
 ## _NetFPGA 10G v4.8_
 
 This is the sixth release in the series of releases for the NetFPGA-10G beta community. It has the following new features:
-   * Reference Switch
-      - Learning switch with TCAM (doesn't support full learning at 40G
-      line rate for small packets, i.e. 64KB)
    * Updated DMA core for Reference projects
       - The reference projects (reference_nic,reference_nic_1G,reference_switch,reference_switch_lite and      reference_flash) have been updated with a new DMA core. The reference_nic project in the previous release_4.7.1 (utilizing the OPED core) has been moved to the contrib_projects as nic_oped
 
