@@ -57,7 +57,7 @@ Follow the instructions in the _Server Mode_ section of the [Production Test Man
 
   2) In your local NetFPGA-10G tree, navigate to the CPLD subdirectory of the configuration project and launch Xilinx ISE:  
   
-    cd netfpga-10g/projects/flash_configuration/cpld/  
+    cd Netfpga-10G-live/projects/reference_flash/cpld/  
     ise cpld.xise &  
 
   3) In the design window, double-click "Implement Design" option as shown below:  
@@ -69,7 +69,7 @@ The ISE flow produces a JEDEC bitstream called "cpld.jed".
 
   1) Navigate to the configuration project directory  
   
-    cd netfpga-10g/projects/flash_configuration/  
+    cd Netfpga-10G-live/projects/reference_flash/  
   
   2) Build the FPGA bootstrap design bitstream:  
   
@@ -91,14 +91,14 @@ Programming with the JTAG cable is required only once to allow the bootstrap bit
 
   1) Ensure that the NetFPGA-10G NIC [Driver](NIC%20Driver%20Quick%20Start) and [Register Library](NIC%20Driver%20Register%20Library) are installed.
 
-  2) Ensure that 'include' folder is located under the 'projects/flash_configuration/sw/host' directory. If not, run the project makefile:
+  2) Ensure that 'include' folder is located under the 'projects/reference_flash/sw/host' directory. If not, run the project makefile:
 
     cd netfpga-10g/projects/flash_configuration
     make
 
   3) Navigate to the directory in which the nf10_configure tool is stored:  
   
-    cd netfpga-10g/projects/flash_configuration/sw/host/nf10_configure  
+    cd Netfpga-10G-live/projects/reference_flash/sw/host/nf10_configure  
   
   4) Build the software tool:  
   
@@ -116,7 +116,7 @@ We will first create a flash binary from the FPGA bootstrap design. This must be
 
   1) Use the Xilinx promgen tool to convert the FPGA bootstrap design into a Flash-compatible binary image. Navigate to the configuration project root:  
   
-    cd netfpga-10g/projects/flash_configuration/  
+    cd Netfpga-10G/projects/reference_flash/  
   
   2) Convert the FPGA bootstrap design bitstream into a Platform Flash-compatible binary using Xilinx PromGen:   
   
@@ -160,7 +160,7 @@ You should see a line beginning with nf10_eth_driver. If not, follow the instruc
 
   4) Navigate to the nf10_configure directory and write the FPGA bootstrap design into Flash A:  
   
-    cd netfpga-10g/projects/flash_configuration/sw/host/nf10_configure/bin  
+    cd Netfpga-10G-live/projects/reference_flash/sw/host/nf10_configure/bin  
     ./nf10_configure -b ../../../../bitfiles/download.bin -f a  
   
 The output from nf10_configure should look like this:  
@@ -194,7 +194,7 @@ or
 
   9) In a shell, navigate to where the nf10_configure binary is stored and request the CPLD to reconfigure the FPGA from Flash B:  
   
-    cd netfpga-10g/projects/flash_configuration/sw/host/nf10_configure/bin  
+    cd Netfpga-10G-live/projects/reference_flash/sw/host/nf10_configure  
     ./nf10_configure -i  
   
 You should see:  
