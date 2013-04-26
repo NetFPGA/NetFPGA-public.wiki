@@ -53,12 +53,12 @@ The **DMA** module serves as a DMA engine for the reference NIC design. It inclu
 The reference NIC design implements a Xilinx Microblaze subsystem, including also a BRAM memory block
 and its controller. For more information, please refer to the Microblaze reference links provided above.
 
-In addition to the PCIe interface (in the DMA block), there are two additional communication interfaces implemented in the design: a UART interface, for debug purposes, and the MDIO block. The MDIO block, which is a slim version of Xilinx's MDIO core, is mostly used to access and configure the 10G PHY devices (AEL2005) used on the board.
+In addition to the PCIe interface (in the DMA block), there are two additional communication interfaces implemented in the design: a UART interface, for debug purposes, and the MDIO block. The MDIO block, which is a slim version of Xilinx's MDIO core, is mostly used to access and configure the 10G PHY devices (AEL2005) used on the board. Last, a watchdog timer module is implemented as well.
 
 
 ## Block Diagram
 
-![](NetFPGA%2010G%20reference%201G%20NIC.png)
+![](contributed-nic.png)
 
 ** **
 
