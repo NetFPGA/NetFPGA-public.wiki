@@ -4,9 +4,9 @@ The NetFPGA-10G team develops on the Fedora 14 (x86_64) platform. The instructio
 
 # Building the Driver
 
-To build the driver, simply enter the driver's root directory and type the following:
+To build the driver, simply enter the driver's root directory (e.g. reference_nic/sw/host/host/driver/) and type the following:
 
-`make nf10_eth_driver`
+`make`
 
 At the end of the build process you'll find the driver (*.ko file) in the bin/ directory. If you're interested in the intermediate outputs of the build process, you can find them in the build/$(shell date +%Y%m%d_%H%M)/ directory, named according to the time of the build.
 
@@ -16,9 +16,10 @@ To clean up a make, do:
 
 Which will erase everything in the bin/ and build/ directories.
 
+
 # Building the Driver's Tools and Utilities (Optional)
 
-The driver comes with some other nifty stuff that you can use to do things like read and write registers from userspace. This nifty stuff, however, depends on a generic netlink library that facilitates communication with the driver. Therefore to compile the driver's tools and utilities, we must first compile and install this library.
+The driver comes with some other nifty stuff that you can use to do things like read and write registers from userspace. This nifty stuff, however, depends on a generic netlink library that facilitates communication with the driver. Therefore to compile the driver's tools and utilities, we must first compile and install this library (Note: in latest releases the these tools are already installed).
 
 `sudo yum install libnl3-devel`
 
@@ -62,7 +63,7 @@ If you don't see anything like this then you'll want to resolve this issue first
 
 Now insert the driver into the kernel with the following command:
 
-`sudo insmod bin/nf10_eth_driver.ko`
+`sudo insmod nf10.ko`
 
 Then check the output messages with this command:
 
