@@ -53,7 +53,7 @@ For more information about git and github in general, please consult [github hel
 
 When you have the code in place, you will need to run a one-time installation script:
 
-  1. Make sure you have Xilinx ISE installed and **$XILINX**, **$XILINX_EDK** environment variables are set correctly.
+  1. Make sure you have Xilinx ISE installed and **$XILINX**, **$XILINX_EDK** environment variables are set correctly. Check that the environment variable **$LD_PRELOAD** is **not** set.
   2. Make sure the 10G MAC is correctly licensed. You may run "xlicmgr status -c ten_gig_eth_mac". Only "**Full**" or "**Hardware Evaluation**" will allow you to build the bitfile.
   3. Go to the top-level NetFPGA-10G directory
   4. Run "make cores"
