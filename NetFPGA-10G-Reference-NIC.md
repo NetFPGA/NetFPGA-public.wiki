@@ -40,15 +40,17 @@ The division of the hardware into modules was hinted at in the previous section.
 Packets first enter the device through the **nf10_10g_interface** module, which is an IP that combines Xilinx XAUI and 10G MAC IP cores, in addition to an AXI4-Stream adapter. The are 4 such module instances in the design, one per port. The packets arriving from the external 10G PHY over the XAUI interface are firstly transformed into XGMII signals by Xilinx XAUI core, those are next read in by Xilinx 10G MAC and finally transformed into AXI4-Stream. The TX side follows the exact same path but in the opposite direction.
 
 The nf10_10g_interface modules RX connect next to the **input arbiter** module. The input arbiter has five input interfaces: four from the nf10_10g_interface modules and one from a DMA module (to be described later on). Each input to the arbiter connects to an input queue, which is in fact a small fall-through FIFO. 
-The simple arbiter rotates between all the input queues in a round robin manner, each time selecting a non-empty queue and writing one full packet from it to the next stage in the data-path.
+The simple arbiter rotates between all the input queues in a round robin manner, each time selecting a non-empty queue and writing one full packet from it to the next stage in the data-path, which is the **output port lookup module**.
+
+**The output port lookup module** is responsible for deciding which port a packet goes out of. After that decision is made, the packet is then handed to the output queues module. The lookup module implements a very basic lookup scheme, sending all packets from 10G ports to the CPU and vice versa, based on the source port indicated in the packet's header. Notice that although we only have one physical DMA module in Verilog, there are 4 **virtual** DMA ports. The  virtual DMA ports are distinguished by SRC_PORT/DST_PORT field. 
+
+Once a packet arrives to the **nf10_bram_output_queues** module, it already has a marked destination (provided on a side channel). According to the destination it is entered to a dedicated output queue.
+There are five such output queues: one per each 10G port and one to the DMA block. Note that a packet may 
+be dropped if its output queue is full or almost full. When a packet reaches the head of its output queue, it is sent to the corresponding output port, being either an **nf10_10g_interface** module or the DMA module. The output queues are arranged in an interleaved order: one physical Ethernet port, one DMA port etc. Even queues are therefore assigned to physical Ethernet ports, and odd queues are assigned to the virtual DMA ports.
+
+The **DMA** module serves as a DMA engine for the reference NIC design. It includes Xilinx' PCIe core and AXI4-LITE master module. To the other NetFPGA modules it exposes AXIS (master+slave) interfaces for sending/receiving packets, as well as a AXI4-LITE master interface through which all AXI registers can be accessed from the host (over PCIe). To this end it connects to the axi_interconnect module. 
 
 
-
- Notice that although we only have one physical DMA queue in Verilog, the 4 **virtual** DMA queues are distinguished by SRC_PORT/DST_PORT field in TUSER. See [standard IP interface spec](Standard-IP-Interfaces) for more information. Packets that arrive into CPU DMA virtual Rx Queue X are packets that have been sent by the software out of interface nf10cX.
-
-In the main datapath, the first module a packet passes through is the [Input Arbiter](Input-Arbiter). The input arbiter decides which Rx queue to service next, and pulls the packet from that Rx queue and hands it to the next module in the pipeline: The output port lookup module. The output port lookup module is responsible for deciding which port a packet goes out of. After that decision is made, the packet is then handed to the output queues module which stores the packet in the output queues corresponding to the output port until the Tx queue is ready to accept the packet for transmission. For more information regarding output port lookup, please see here.
-
-The Tx queues are analogous to the Rx queues and they send packets out of the IO ports instead of receiving. Tx queues are also interleaved so that packets sent out of User Data Path port 0 are sent to Ethernet Tx queue 0, and packets sent out of User Data Path port 1 are sent to CPU DMA Tx queue 0, and so on. Packets that are handed to **virtual** DMA Tx queue X pop out of interface nf2cX through OPED TX.
 
 ## Block Diagram
 
