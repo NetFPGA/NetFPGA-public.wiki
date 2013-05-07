@@ -25,21 +25,23 @@ are known not to work with the NetFPGA 10G boards.
 
 ## Section 2 - Registering for the Beta Program
 
-If you have got here, we've added your GitHub username to the access list or the pbworks username to the community wiki:
+Prior to accessing code we need people to [register](https://github.com/NetFPGA/NetFPGA-public/wiki/Getting-Started-Guide).  We do this to understand who is using NetFPGA so please give as complete answers as your able. The better usage we can show the more support we can motivate sponsors to provide.
 
-## Section 2a - Downloading the Code Base (Beta Users)
+Feel free to explore the wiki; it is publicly readable. 
+
+Continue on from here once your registered
+
+## Section 2a - Downloading the Code Base
 
 The Beta code release is available to the Beta community as either a git repository or tarball.
 
-If you wish to use a stabile release, the most recent stabile release is 4.3 available as a tarball [here](https://github.com/NetFPGA/NetFPGA-10G-live/tarball/release_4.3)
+If you wish to use a stabile release, the most recent stabile release is available as a tarball from the list [here](https://github.com/NetFPGA/NetFPGA-10G-live/tags). The latest release is the tag at the top.
 
-github permits access to the releases as branches of the live code repository, details for accessing the live code repository are in the next section.
+Edit access to this community wiki is co-located with the live repository. If you have access to the repository, you also have access to this wiki.
 
-The community wiki is co-located with the live repository. If you have access to this page, you also have access to the community wiki.
+## Section 2b - Downloading the Live Code Base (Developers and people who wish to use potentially unstable code)
 
-## Section 2b - Downloading the Live Code Base (Developers and people who wish to use unstable code)
-
-The current developers code base is available as a git repository hosted on [GitHub](https://github.com/NetFPGA)
+The current developers code base is available as a git repository hosted on [GitHub](https://github.com/NetFPGA/NetFPGA-10G-live)
 
 After you have gained access to the repository, change into the desired directory and execute the following command:
 
