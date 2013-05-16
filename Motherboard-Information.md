@@ -135,7 +135,11 @@ PowerEdge T620 Tower Server</a></td>
 specialized power supply
 does not have a 4-pin
 power connector) <b>incomplete test</b>
+    </tr>
+    <tr>
+        <td><a href="http://www.intel.com/content/www/us/en/motherboards/desktop-motherboards/desktop-board-dh77df.html?wapkw=intel+desktop+board+dh77df">Intel DH77DF</a></td>  
+        <td>University of Science and Technology of China</td>
+        <td>Board detection <b>failed</b></td>
 </td>
     </tr>
 </table>
-
