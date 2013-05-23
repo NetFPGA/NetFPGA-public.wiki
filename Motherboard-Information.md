@@ -123,7 +123,7 @@ These motherboards are known to be **incompatible** or have suffered some other 
     <tr>
         <td><a href="http://www.dell.com/uk/enterprise/p/poweredge-t620/pd">Dell 
 PowerEdge T620 Tower Server</a></td>  
-      <td> No BIOS information</td>
+      <td> BIOS  01.06.0002, ME     02.01.05.107, BMC   01.17.r4151, FRU SDR 1.09</td>
         <td> University of Cambridge </td>
         <td> incompatible as on Feb 2013. Errors: PCIe Training error: Slot {number}, Core instruction fetch unit error (indicating that the server is unstable) <b> board detection failed </b>
 </td>
