@@ -94,6 +94,7 @@ proxy=http://_(proxy address)_:_(port number)_/
 | libusb-devel | libusb-devel.x86_64 | yum install libusb-devel | Third-party driver for Xilinx JTAG programming cable |
 | glibc.i686 | glibc.i686 2.12.90-17 | yum install glibc.i686 |32-bit statically-linked Microblaze compiler and binutils |
 | scapy | scapy.noarch 2.0.0.10-4.fc14 | yum install scapy | NetFPGA-10G simulations
+| perl-Net-RawIP | perl-Net-RawIP.x86_64 | yum install perl-Net-RawIP.x86_64 | Perl extension for manipulating raw ip packets using libpcap |
 
 ## Installing Xilinx ISE Design Suite on Fedora 14
 
@@ -118,8 +119,28 @@ If local policy demands that SElinux should be enforcing, or you simply prefer t
 ![](refos_iseinst_step2.png)
   6. Install the tools to the default location in /opt/Xilinx/.  
 ![](refos_iseinst_step3.png)
-  7. If you intend to use a Xilinx USB JTAG programming cable, download the libusb-based third-party driver written by Michael Gernoth, which is available from [rmdir.de/~michael/xilinx/](http://git.zerfleddert.de/cgi-bin/gitweb.cgi/usb-driver?a=snapshot;h=HEAD;sf=tgz)
-  8. Attach your Xilinx USB JTAG programming cable to the computer and follow all the installation instructions in the README included with the third-party driver.
+  7. Please untick the box indicating " import tool preference from previous version ". This is necessary to run the Xilinx tool chain in batch mode.
+  8. If you intend to use a Xilinx USB JTAG programming cable, download the libusb-based third-party driver written by Michael Gernoth, which is available from [rmdir.de/~michael/xilinx/](http://git.zerfleddert.de/cgi-bin/gitweb.cgi/usb-driver?a=snapshot;h=HEAD;sf=tgz)
+  9. Attach your Xilinx USB JTAG programming cable to the computer and follow all the installation instructions in the README included with the third-party driver. Please refer below
+
+```
+tar -xvf usb-driver-HEAD-xxxxxxx.tar.gz 
+cd usb-driver-HEAD-xxxxxxx
+source /opt/Xilinx/13.4/ISE_DS/settings64.sh
+make
+./setup_pcusb
+cp libusb-driver.so /usr/local/lib/libusb-jtag-driver.so
+export LD_PRELOAD=/usr/local/lib/libusb-jtag-driver.so
+```
+* make script for impact
+
+```
+cd $(dirname $(which impact))
+mv impact impact.bin
+echo >impact LD_PRELOAD=/usr/local/lib/libusb-jtag-driver.so impact.bin
+chmod a+x impact
+
+```
   9. To run the Xilinx tools, start a new shell and run the Xilinx ISE Design Suite settings script:  
 source /opt/Xilinx/13.2/ISE_DS/settings64.sh  
 This defines a number of environment variables needed to run the ISE Design Suite.
