@@ -95,6 +95,7 @@ proxy=http://_(proxy address)_:_(port number)_/
 | glibc.i686 | glibc.i686 2.12.90-17 | yum install glibc.i686 |32-bit statically-linked Microblaze compiler and binutils |
 | scapy | scapy.noarch 2.0.0.10-4.fc14 | yum install scapy | NetFPGA-10G simulations
 | perl-Net-RawIP | perl-Net-RawIP.x86_64 | yum install perl-Net-RawIP.x86_64 | Perl extension for manipulating raw ip packets using libpcap |
+| xterm | xterm | yum install xterm | used for isim simulation |
 
 ## Installing Xilinx ISE Design Suite on Fedora 14
 
