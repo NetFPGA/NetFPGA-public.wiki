@@ -17,6 +17,68 @@ We are providing this guide to setting up a Fedora 14 machine for NetFPGA-10G de
 ![](refos_install_tasksel.png)
   * Complete the installation and add any device drivers that are required to make your system usable
 
+  * Disable SELinux as it interferes with Xilinx tools
+
+```
+       vi /etc/sysconfig/selinux 
+```
+       and set the value of SELINUX to disabled.
+  * Configure gdm to allow root login,to do this comment the line
+```
+       auth required pam_succeed_if.so user != root quiet
+```
+       in the following files by placing a # operator before.
+```
+       vim /etc/pam.d/gdm 
+       vim /etc/pam.d/gdm-password 
+       vim /etc/pam.d/gdm-fingerprint 
+```
+  * After this Logout and login as root. A warning message pops up indicating the vulnerabilities of               
+       providing a root login in the gdm. Accept this. Delete the user account.
+```
+       userdel <username>
+```
+  * Configure services disable those not required and enable those required.
+```
+       chkconfig abrtd off 
+       chkconfig avahi-daemon off 
+       chkconfig bluetooth off 
+       chkconfig cpuspeed off 
+       chkconfig nfslock off 
+       chkconfig pcscd off 
+       chkconfig rpcgssd off 
+       chkconfig rpcidmapd off 
+       chkconfig sendmail off 
+       chkconfig ip6tables off 
+       chkconfig NetworkManager off 
+       chkconfig httpd on 
+       chkconfig network on 
+```
+  * Tweak all network interface configuration files /etc/sysconfig/network-scripts/ifcfg-*:
+
+```
+       set NM_CONTROLLED to no
+       set ONBOOT to yes
+```
+  * Disable IPv6
+```
+       Add to /etc/sysctl.conf: 
+       # Disable ipv6 altogether
+       net.ipv6.conf.all.disable_ipv6=1
+```
+  * Install the required packages
+```
+       yum update
+       yum install gcc gcc-c++ 
+       yum install minicom 
+       yum install libusb-devel 
+       yum install glibc.i686 
+       yum install scapy 
+       yum install perl-Net-RawIP.x86_64 
+
+       yum install libXp emacs java-devel libnet-devel iperf screen vnc-server mplayer openmotif
+```
+
 ## Additional Required Installation Packages
 
 Once you have a working Fedora 14 system, a number of additional software packages must be installed. These are required for hosting the NetFPGA-10G card and building the reference NIC driver. You should use Fedora's built-in package manager (yum) to install these packages where possible. If yum can't find a package for you, use the links provided below to obtain RedHat installation package files (RPMs) which you can install manually using rpm -i <package>. Note that if you use yum behind a HTTP proxy server, you may need to modify yum's configuration file (/etc/yum.conf) to add a line like this:
