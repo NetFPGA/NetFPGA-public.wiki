@@ -108,6 +108,12 @@ Please add the release version used in testing
       <td>University of Paderborn</td>
       <td>No Notes</td>
     </tr>
+    <tr>
+       <td><a href="http://www.dell.com/us/dfb/p/optiplex-760/pd">Dell Optiplex 760</a></td>
+      <td> No BIOS information</td>
+      <td>University of Paderborn</td>
+      <td>No Notes</td>
+    </tr>
 </table>
 
 
