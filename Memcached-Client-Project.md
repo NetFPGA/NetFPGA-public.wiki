@@ -11,6 +11,7 @@ contrib-projects/memcached_client
   * NetFPGA-10G Specific cores
     * [nf10_10g_interface](10G%20MAC%20Interface)
     * [nf10_mdio](MDIO-Engine)
+    * [nf10_axis_memcached](Memcached-Client)
   * Xilinx AXI Peripheral
     * [axi_interconnect](http://www.xilinx.com/support/documentation/ip_documentation/ds768_axi_interconnect.pdf)
     * [axi_uartlite](http://www.xilinx.com/support/documentation/ip_documentation/axi_uartlite_ds741.pdf)
@@ -24,7 +25,6 @@ contrib-projects/memcached_client
     * [clock_generator](http://www.xilinx.com/support/documentation/ip_documentation/clock_generator.pdf)
   * Other
     * [diff_input_buf](http://www.xilinx.com/support/answers/19539.htm)
-    * [memcached_client](Memcached-Client)
 
 ## Software
 
