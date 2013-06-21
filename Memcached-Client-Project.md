@@ -9,7 +9,7 @@ contrib-projects/memcached_client
 ## IP Cores
 
   * NetFPGA-10G Specific cores
-    * [nf10_10g_interface](10G%20MAC%20Interface)
+    * [nf10_10g_interface](10G MAC Interface)
     * [nf10_mdio](MDIO-Engine)
     * [nf10_axis_memcached](Memcached-Client)
   * Xilinx AXI Peripheral
@@ -28,7 +28,7 @@ contrib-projects/memcached_client
 
 ## Software
 
-  * [Linux Ethernet Driver](NetFPGA-10G%20Reference%20NIC%20Ethernet%20Driver)
+  * [Linux Ethernet Driver](NetFPGA 10G Reference NIC Ethernet Driver)
 
 host.py  - control terminal and python library
 selftest.py - selftest and automation example script
