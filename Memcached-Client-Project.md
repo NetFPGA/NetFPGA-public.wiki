@@ -24,12 +24,10 @@ contrib-projects/memcached_client
     * [clock_generator](http://www.xilinx.com/support/documentation/ip_documentation/clock_generator.pdf)
   * Other
     * [diff_input_buf](http://www.xilinx.com/support/answers/19539.htm)
-
-nf_axis_memcached missing?
+    * [memcached_client](Memcached-Client)
 
 ## Software
 
-NOTHING HERE??????
   * [Linux Ethernet Driver](NetFPGA-10G%20Reference%20NIC%20Ethernet%20Driver)
 
 host.py  - control terminal and python library
