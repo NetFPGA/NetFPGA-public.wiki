@@ -208,3 +208,34 @@ The upper 8bits of the 16bit data bus are incorrectly assigned on the board to F
 **Q: Can I use the SamTec interface for my own purposes?**
 
 Yes, but be aware that Virtex 5 GTX transceiver clock compensation logic is broken in certain circumstances. Be sure to read [Xilinx Answer Record #32164](http://www.xilinx.com/support/answers/32164.htm) for details. It is perhaps best to stick to Xilinx protocols like Aurora which avoid the problem.
+
+**Q. Project implementation results report timing violation. How can I resolve the timing violation errors?**
+
+A: Constraints and options of all projects are optimized to meet timing closure. But, adding a new PCORE or logics to the project can cause of occurring setup violation. When users have timing issues, at first users need to look at the added designs whether they are created by using proper clock, signals, etc. If there are no problems, users can implement with different options in a file of xflow.opt that can be found in a directory /hw/nf10/ of each projects. In the options of the file, you can see mapping options like on below.
+
+```#
+  # Options for Mapper
+  #
+  # Type "map -h <arch>" for a detailed list of map command line options
+  #
+  Program map
+  -mt 4;                   # James: Use 4 cores if possible
+  -o <design>_map.ncd;     # Output Mapped ncd file
+  -w;			 # Overwrite output files.
+  -pr b;                   # Pack internal FF/latches into IOBs
+  #-fp <design>.mfp;       # Floorplan file
+  -xe n;
+  -ol high;
+  #-cm speed;
+  -t 7;
+  -register_duplication on;
+  -logic_opt on;
+  -timing;
+  -detail;
+  <inputdir><design>.ngd;  # Input NGD file
+  <inputdir><design>.pcf;  # Physical constraints file
+  END Program map
+```
+
+Most of the options are optimized without giving any timing violations. Therefore, users don’t need to modify the options. However, implementation with different –t (Placer Cost Table) values are sometimes effective to elimination the timing errors. [The values are possible to change from 1 to 100.] (http://www.xilinx.com/support/documentation/sw_manuals/xilinx13_1/devref.pdf).  Thus, if users can not find out any problems from  additional cores and logics, implementation with different Placer Cost Table values will help to meet timing required. 
+
