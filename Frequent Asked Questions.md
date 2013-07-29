@@ -195,6 +195,12 @@ Yes: before you reprogramme the FPGA, save the PCI configuration space with pci_
 
 A: The NF10 card at revision 4 connects the PCIe signal WAKE#_B11 to the FPGA through 0 ohm resistor R13. When the power to the FPGA is removed, the voltage is low-enough to trigger the WAKE motherboard system function (as in wake-on-LAN). Future revisions of NF10 may remove (or not stuff) R13 which would prevent this "self-waking" behavior.
 
+**Q: How to configure minicom for UART testing in production test?**
+
+A:  We have seen that the users prefer to use different ports (some use serial others use usb with serial adapters) to connect to serial port on NetFPGA board. So in 4.8.1, we have allowed the user to configure the port. 
+
+So you should configure the port you are using for running minicom (minicom -s). The file minirc.prod_test_cfg, found inside projects/production_test/sw/config has the configuration information contains the configuration information. So update this file with your settings (based on what serial port you are connecting) and that should be sufficient to run the UART test.
+
 **Q: What is the part number for the Samtec cable?**
 
 A: A loopback cable can be ordered from www.samtec.com. Part number is: HQDP-020-05.00-STL-SBR-2
