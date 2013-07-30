@@ -199,7 +199,15 @@ A: The NF10 card at revision 4 connects the PCIe signal WAKE#_B11 to the FPGA th
 
 A:  We have seen that the users prefer to use different ports (some use serial others use usb with serial adapters) to connect to serial port on NetFPGA board. So in 4.8.1, we have allowed the user to configure the port. 
 
-So you should configure the port you are using for running minicom (minicom -s). The file minirc.prod_test_cfg, found inside projects/production_test/sw/config has the configuration information contains the configuration information. So update this file with your settings (based on what serial port you are connecting) and that should be sufficient to run the UART test.
+So you should configure the port you are using for running minicom (minicom -s). The file minirc.prod_test_cfg, found inside projects/production_test/sw/config and the production_test.py has the configuration information. So update this file with your settings (based on what serial port you are connecting) and that should be sufficient to run the UART test.
+
+Here are the steps to be followed as far as UART testing is concerned
+
+1. dmesg | grep tty to identity the serial port which is going to be used for the UART test.
+2. Then you will have to update minirc.prod_test_cfg and production_test.py based on this port.
+3. Follow the instructions as mentioned in the production test and the production test manual
+
+If I were you, I would also try the production test of an earlier release where the ports were hardcoded (the test expects UART to be on /dev/ttyUSB0).This is just to identify if the issue is beyond the script environment. 
 
 **Q: What is the part number for the Samtec cable?**
 
@@ -244,4 +252,3 @@ A: Constraints and options of all projects are optimized to meet timing closure.
 ```
 
 Most of the options are optimized without giving any timing violations. Therefore, users don’t need to modify the options. However, implementation with different –t (Placer Cost Table) values are sometimes effective to elimination the timing errors. [The values are possible to change from 1 to 100.] (http://www.xilinx.com/support/documentation/sw_manuals/xilinx13_1/devref.pdf).  Thus, if users can not find out any problems from  additional cores and logics, implementation with different Placer Cost Table values will help to meet timing required. 
-
