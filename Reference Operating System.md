@@ -94,7 +94,6 @@ proxy=http://_(proxy address)_:_(port number)_/
 | libusb-devel | libusb-devel.x86_64 | yum install libusb-devel | Third-party driver for Xilinx JTAG programming cable |
 | glibc.i686 | glibc.i686 2.12.90-17 | yum install glibc.i686 |32-bit statically-linked Microblaze compiler and binutils |
 | scapy | scapy.noarch 2.0.0.10-4.fc14 | yum install scapy | NetFPGA-10G simulations
-| perl-Net-RawIP | perl-Net-RawIP.x86_64 | yum install perl-Net-RawIP.x86_64 | Perl extension for manipulating raw ip packets using libpcap |
 | xterm | xterm | yum install xterm | used for isim simulation |
 
 ## Installing Xilinx ISE Design Suite on Fedora 14
@@ -132,15 +131,6 @@ make
 ./setup_pcusb
 cp libusb-driver.so /usr/local/lib/libusb-jtag-driver.so
 export LD_PRELOAD=/usr/local/lib/libusb-jtag-driver.so
-```
-* make script for impact
-
-```
-cd $(dirname $(which impact))
-mv impact impact.bin
-echo >impact LD_PRELOAD=/usr/local/lib/libusb-jtag-driver.so impact.bin
-chmod a+x impact
-
 ```
   9. To run the Xilinx tools, start a new shell and run the Xilinx ISE Design Suite settings script:  
 source /opt/Xilinx/13.2/ISE_DS/settings64.sh  
