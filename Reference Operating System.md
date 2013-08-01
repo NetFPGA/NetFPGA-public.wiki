@@ -115,11 +115,11 @@ If local policy demands that SElinux should be enforcing, or you simply prefer t
   3. Download the ISE Design Suite Linux installation tarball from the Xilinx website's [Downloads](http://www.xilinx.com/support/download/index.htm) section.
   4. Follow the installation instructions in the [Xilinx ISE Design Suite Installation and Licensing Guide](http://www.xilinx.com/support/documentation/sw_manuals/xilinx13_2/iil.pdf). Select "System Edition" to install the complete set of tools.  
 ![](refos_iseinst_step1.png)
-  5. Enable "Install Cable Drivers".  
+  5. Disable "Install Cable Drivers". **So untick the option shown in the image**.   
 ![](refos_iseinst_step2.png)
   6. Install the tools to the default location in /opt/Xilinx/.  
 ![](refos_iseinst_step3.png)
-  7. Please untick the box indicating " import tool preference from previous version ". This is necessary to run the Xilinx tool chain in batch mode.
+  7. **Please untick the box indicating " import tool preference from previous version ". This is necessary to run the Xilinx tool chain in batch mode**.
   8. If you intend to use a Xilinx USB JTAG programming cable, download the libusb-based third-party driver written by Michael Gernoth, which is available from [rmdir.de/~michael/xilinx/](http://git.zerfleddert.de/cgi-bin/gitweb.cgi/usb-driver?a=snapshot;h=HEAD;sf=tgz)
   9. Attach your Xilinx USB JTAG programming cable to the computer and follow all the installation instructions in the README included with the third-party driver. Please refer below
 
