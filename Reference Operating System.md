@@ -66,18 +66,6 @@ We are providing this guide to setting up a Fedora 14 machine for NetFPGA-10G de
        # Disable ipv6 altogether
        net.ipv6.conf.all.disable_ipv6=1
 ```
-  * Install the required packages
-```
-       yum update
-       yum install gcc gcc-c++ 
-       yum install minicom 
-       yum install libusb-devel 
-       yum install glibc.i686 
-       yum install scapy 
-       yum install perl-Net-RawIP.x86_64 
-
-       yum install libXp emacs java-devel libnet-devel iperf screen vnc-server mplayer openmotif
-```
 
 ## Additional Required Installation Packages
 
@@ -87,8 +75,16 @@ proxy=http://_(proxy address)_:_(port number)_/
 
 (Replace <proxy address> with the IP address or name of the HTTP proxy server. Replace <port number> with the port number for HTTP requests.)
 
+First step is to do 
+```
+       yum update
+```
+
+Install the following mandatory packages.
+
 | Package | Version | How to Install | Used for | 
 |:----:|:-----------:|:----:|:-----------:|
+| gcc gcc-c++  | updated version| yum install gcc gcc-c++ | installing gcc and gcc+ compiler |
 | lrzsz | lrzsz.x86_64 | 0.12.20-27.fc12 | Download an RPM from [pkgs.org](http://pkgs.org/fedora-14/fedora-x86_64/lrzsz-0.12.20-27.fc12.x86_64.rpm.html)| RS-232 link to NetFPGA-10G card |
 | minicom | minicom.x86_64 2.5-3.fc14 | yum install minicom | RS-232 link to NetFPGA-10G card
 | libusb-devel | libusb-devel.x86_64 | yum install libusb-devel | Third-party driver for Xilinx JTAG programming cable |
@@ -96,6 +92,9 @@ proxy=http://_(proxy address)_:_(port number)_/
 | scapy | scapy.noarch 2.0.0.10-4.fc14 | yum install scapy | NetFPGA-10G simulations
 | xterm | xterm | yum install xterm | used for isim simulation |
 
+```
+       yum install libXp emacs java-devel libnet-devel iperf screen vnc-server mplayer openmotif
+```
 ## Installing Xilinx ISE Design Suite on Fedora 14
 
 ## 
