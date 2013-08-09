@@ -11,6 +11,7 @@ There are two ways of running partial synthesis. One uses current tool chain, an
 
 ![](Partial-Synthesis_1.png)
 
+**Note:** Please ensure that you need to do a 'make' first so that the .ngc files are created. Only then you can do partial synthesis.
 
   1) Run makefile at one of the project directories
 
