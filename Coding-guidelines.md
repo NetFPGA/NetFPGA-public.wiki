@@ -1,4 +1,4 @@
-This is a GUIDE for writing Verilog for synthesis. As such it is a list of suggestions and recommendations, not rules. Some suggestions are very subjective while others are almost mandatory - i.e. you should have a good reason for not following them. Since most of the project are tightly integrated with the Xilinx EDK tool chain, try to follow the coding guidelines as prescribed in the Xilinx XST user guide for Virtex5 devices.
+This is a GUIDE for writing Verilog for synthesis. As such it is a list of suggestions and recommendations, not rules. Some suggestions are very subjective while others are almost mandatory - i.e. you should have a good reason for not following them. Since most of the project are tightly integrated with the Xilinx EDK tool chain, try also to follow the coding guidelines prescribed in the Xilinx XST user guide for Virtex5 devices.
 
 Naming
 =======
@@ -22,9 +22,9 @@ You are free to name your modules as you please, provided that the following con
 * Array locations are numbered low to high. e.g. 2048x32 bit RAM:
 <pre> reg [31:0] mem_array [0:2047];
 </pre>
-*  '''Don't''' try to indicate the direction of the signal in the name: e.g.  <tt>my_signal_in</tt>  or  <tt>my_signal_i</tt>  is  '''bad''' . Just use  <tt>my_signal</tt> . This makes it much easier to hook up blocks.
-*  '''Do''' use the same name for the signal at all levels of hierarchy.
-*  '''Do''' indicate the direction of a signal as a comment in the signal list:
+*  **Don't** try to indicate the direction of the signal in the name: e.g.  <tt>my_signal_in</tt>  or  <tt>my_signal_i</tt>  is  **bad** . Just use  <tt>my_signal</tt> . This makes it much easier to hook up blocks.
+*  **Do** use the same name for the signal at all levels of hierarchy.
+*  **Do** indicate the direction of a signal as a comment in the signal list:
 <pre> my_module (
      my_signal,  //I: Input from other_module
  );
@@ -56,7 +56,7 @@ You are free to name your modules as you please, provided that the following con
 
 **Commenting**
 
-* Comment your code. Someone will be coming back to this code in 6 months time, and that person will probably be  '''you''' .
+* Comment your code. Someone will be coming back to this code in 6 months time, and that person will probably be  **you** .
 * When entering multi-line comments, try to use the "/*..*/" commenting rather than putting "//" in front of every line.  It makes editing much easier.
 * Add the following header to the top of all source code written by us (change the details as necessary):
 <pre>
@@ -111,7 +111,7 @@ You are free to name your modules as you please, provided that the following con
  );
 </pre>
 * Instantiate signals one per line whether as inputs or when instantiating a block&mdash;it makes it easier on the scripts!
-*  '''Don't''' instantiate modules using positional arguments.  '''Always''' use the named instantiation:
+*  **Don't** instantiate modules using positional arguments.  **Always** use the named instantiation:
 <pre> my_module my_module(
      .signal (signal),
      .a_bus  (a_bus),
@@ -121,8 +121,8 @@ You are free to name your modules as you please, provided that the following con
 <blockquote>
  (There are some utilities for building instantiations of modules that work if the signal names are consistent between levels.) <br />
 </blockquote>
-* Use  '''explicit''' in-line parameter redefinition when overriding parameters:
-<pre> my_module my_module  '''#(.WIDTH(32))''' (
+* Use  **explicit** in-line parameter redefinition when overriding parameters:
+<pre> my_module my_module  **#(.WIDTH(32))** (
      ...
  );
 </pre>
@@ -247,14 +247,14 @@ Reset signal is:
 **General Verilog coding**
 
 * Synthesizable logic goes in  ''leaf'' modules.
-** As much as possible, try to keep all synthesizable code in leaf modules, and use hierarchical modules  '''only''' to hook things up.  A single "!" at core can wreak havoc.  
+** As much as possible, try to keep all synthesizable code in leaf modules, and use hierarchical modules  **only** to hook things up.  A single "!" at core can wreak havoc.  
 * Use @* for the sensitivity list for combinational logic always blocks: 
 <pre> always @*
     a = b + c;
 </pre>
 * Don't try to write ultra-slick Verilog&mdash;it makes it harder to read.
 * Avoid for loops&mdash;they are usually difficult to understand.  ''Sometimes'' they are really useful: e.g. unrolling bit expressions that involve other bits.
-*  = '''generate''' =  blocks are encouraged for generating instances/blocks of code:
+*  = **generate** =  blocks are encouraged for generating instances/blocks of code:
 <pre> generate
     genvar i;
     for (i = 0; i < 4; i = i + 1) begin: par_gen
@@ -272,8 +272,8 @@ Reset signal is:
 
 **Synthesis**
 
-*  '''NO LATCHES!''' Check the results of synthesis and ensure you do not have any inferred latches&mdash;it usually means you missed something in your coding.
-*  '''No''' asynchronous logic/combinatorial feedback loops/self timed logic.
+*  **NO LATCHES!** Check the results of synthesis and ensure you do not have any inferred latches&mdash;it usually means you missed something in your coding.
+*  **No** asynchronous logic/combinatorial feedback loops/self timed logic.
 * Try to flop all inputs and outputs to a block&mdash;it makes it much easier to set timing constraints. This means you will have to think about how modules are grouped for synthesis.  It's fine not to have flops in a module if that module is going to be synthesized with the modules that do have the relevant source/sink flops.
 * All non data-path flops must have a reset.
 * All data-path flops must reset within 5 clocks. Usually this means that you only need to reset the input pipeline flops, and subsequent flops will reset within the specified number of clocks.  If you're not sure then reset them explicitly.
@@ -300,12 +300,12 @@ This causes reset to be used as an enable on stage_2. Move stage_2 to a separate
  always @(posedge clk)
     stage_2 &lt;= stage_1; </pre>
 
-* Specify  '''ALL''' cases in a case statement (use default if you don't need them all).
+* Specify  **ALL** cases in a case statement (use default if you don't need them all).
 <blockquote>
  Bear in mind that XST will prioritize in top-to-bottom order. <br />
 </blockquote>
-*  '''Don't''' use  <tt>casex</tt>  and  <tt>casey</tt> 
-* Do  '''not'' use pragmas for case:  <tt>parallel_case</tt>   <tt>full_case</tt> 
+* **Don't** use  <tt>casex</tt>  and  <tt>casey</tt> 
+* **Don't** use pragmas for case:  <tt>parallel_case</tt>   <tt>full_case</tt> 
 * Keep it simple. If you cannot envisage the final synthesized logic for your code then XST will probably have a hard time.
 * Don't mix hand-instantiated circuitry with RTL
 
