@@ -26,7 +26,7 @@ As described, this PCIE programming project is to enable current projects to pro
 
 Go to ./NetFPGA-10G-live/projects/reference_nic/
 
-    make progpcie
+    make
 
 N.B. ‘make’ without any argument implements hardware as before.
 
@@ -40,7 +40,7 @@ Go to ./ NetFPGA-10G-live/projects/reference_nic/bitfiles/
 
 Go to ./NetFPGA-10G-live/projects/reference_switch/
 
-    make progpcie
+    make
 
 N.B. ‘make’ without any arguments implements hardware without PCIE programming function.
 
