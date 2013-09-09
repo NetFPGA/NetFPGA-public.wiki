@@ -25,7 +25,7 @@ are known not to work with the NetFPGA 10G boards.
 
 ## Section 2 - Registering for the Beta Program
 
-Prior to accessing code we need people to [register](https://github.com/NetFPGA/NetFPGA-public/wiki/Getting-Started-Guide).  We do this to understand who is using NetFPGA so please give as complete answers as your able. The better usage we can show the more support we can motivate sponsors to provide.
+Prior to accessing code we need people to [register](https://github.com/NetFPGA/NetFPGA-public/wiki/Getting-Started-Guide).  We do this to understand who is using NetFPGA so please give as complete answers as you can. The better usage we can show the more support we can motivate sponsors to provide.
 
 Feel free to explore the wiki; it is publicly readable. 
 
