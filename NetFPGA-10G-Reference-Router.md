@@ -48,4 +48,4 @@ _Note: Actually, the reference router is not able to support the fully 40G line 
 ## How to: 
 
 ### CAM generation
-All the information could be found [here](https://github.com/NetFPGA/NetFPGA-10G-live/blob/master/lib/hw/std/pcores/nf10_router_output_port_lookup_v1_10_a/README).
+All the information could be found [here](https://github.com/NetFPGA/NetFPGA-10G-live/lib/hw/std/pcores/nf10_router_output_port_lookup_v1_10_a/README).
