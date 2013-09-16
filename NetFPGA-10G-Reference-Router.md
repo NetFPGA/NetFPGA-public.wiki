@@ -181,7 +181,8 @@ Router Kit is a simple approach to providing hardware acceleration to an unmodif
 
 #### Running Router Kit
 
-```   rkd [-h||--help} [-d||--daemon} [-i||--interval] 
+```   
+rkd [-h||--help} [-d||--daemon} [-i||--interval] 
 ```
 
 rkd should work from the command line without any external configuration options. Simply run (./rkd). To run the process in the background use -d. You may specify the polling time in milliseconds using the -i option.
@@ -192,12 +193,14 @@ Router Kit is only useful on a Linux host with NetFPGA2 installed, and the ipv4 
 
 rkd will attempt to mirror all ARP cache and routing table entries associate with a NetFPGA interface into hardware. This provides a very simple (and familiar) method of of adding entries to the hardware. For example, to add a static ARP entry, simply use the arp(8) command. The following command will add a static ARP entry.
 
-```    arp -s 1.2.3.4 ca:fe:de:ad:d0:d0 -i nf0 
+```    
+arp -s 1.2.3.4 ca:fe:de:ad:d0:d0 -i nf0 
 ```
 
 To add an entry into the routing table, use route(8) (or ip(8)). For example, adding a default entry with a next hop of 10.0.0.1 out of the first port would look something like:
 
-```    route add default gw 10.0.0.1 dev nf0
+```    
+route add default gw 10.0.0.1 dev nf0
 ```
 
 Router kit is not limited to manual manipulation from the command line. All state (including dynamic state) is mirrored. To wit, running rkd alongside a standard routing daemon, such as XoRP, or Zebra/Quagga, should provide hardware acceleration of the forwarding table without any further configuration (provided the routing software is using the NetFPGA interfaces for forwarding).
