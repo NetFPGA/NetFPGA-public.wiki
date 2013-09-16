@@ -94,9 +94,7 @@ The router SCONE ( '''S''' oftware '''C'''omponent '''O'''f '''Ne'''tFPGA) is a 
 1. (Optional) Specify a file to log packets in pcap format 
 ** Specify a file using the '-l' command line parameter, ie '-l scone.log', all packets received by SCONE will be logged using pcap format to this file. This file can be opened and examined using [http://www.wireshark.org/ Wireshark]. Note packets that take the hardware forwarding path will not appear in this log file.
 
-[[images/Web_interface.jpg|frame|alt="SCONE's web interface"|float|align=right|width=600px]]
-
-To modify the way SCONE operates after launch, use the telnet command line interface, or the web interface. The web interface supports all the commands available from the telnet interface, and provides AJAX style capabilities to keep the data current as the router runs. To use either of these interfaces, connect to one of the IP addresses specified in the cpuhw file on port 23 for telnet, or port 8080 for http. To get a list of commands using telnet issue the ? command. A graphical version of this printout is available from the Command List link of the web interface. For help with a command enter the command and put ? for its arguments. IE 'show ip ?'. Many of the commands are documented in the Required Commands section [http://yuba.stanford.edu/cs344_public/cli.html here].
+To modify the way SCONE operates after launch, use the telnet command line interface. Connect to one of the IP addresses specified in the cpuhw file on port 23. To get a list of commands using telnet issue the ? command. For help with a command enter the command and put ? for its arguments. IE 'show ip ?'. 
 
 #### How does SCONE work with NetFPGA?
 
