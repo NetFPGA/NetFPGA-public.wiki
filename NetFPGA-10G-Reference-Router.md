@@ -30,7 +30,7 @@ projects/reference_router
     * [diff_input_buf](http://www.xilinx.com/support/answers/19539.htm)
 
 ## Software
-== Java GUI ==
+### Java GUI
 
 The Java GUI allows the user to change entries in the Routing Table and ARP cache as well as the router's MAC and IP addresses. It also provides updates on counter values and graphs of throughput and much more. The GUI has a part that is written in C that provides the interface between the Java binaries and the driver. This native library is compiled from the nf2util.c file that contains the readReg and writeReg utilities used in the previous section. The library connects to the GUI using the Java Native Access (jna) library.
 
@@ -53,7 +53,7 @@ To run the GUI for the router, cd into NetFPGA-10G-live/projects/reference_route
 
 The Quickstart Panel provides a summary of things that can be done with the hardware. There is also a tab for viewing statistics and a tab for details. 
 
-== Command Line Interpreter ==
+### Command Line Interpreter
 
 A standalone small CLI that allows you to change routing table entries, ARP cache entries, and other settings is also provided in case the user doesn't want to run SCONE. The CLI is under NetFPGA-10G-live/projects/reference_router/sw/host/cli. To build it, type make in that directory. You should see output similar to the following:
 <pre>
