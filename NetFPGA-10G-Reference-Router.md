@@ -77,21 +77,21 @@ The router SCONE ( '''S''' oftware '''C'''omponent '''O'''f '''Ne'''tFPGA) is a 
 
 #### How to use SCONE? 
 
-# Ensure your NETFPGA is programmed with the Reference Router bitfile
-# Check that your nf2c0, nf2c1, nf2c2, nfc3 interfaces are up and do not have an assigned IPv4 address 
+1. Ensure your NETFPGA is programmed with the Reference Router bitfile
+1. Check that your nf2c0, nf2c1, nf2c2, nfc3 interfaces are up and do not have an assigned IPv4 address 
 ** To remove an IPv4 address from an interface run 'ifconfig nf2cX 0.0.0.0' replacing X with the interface name
-# Setup the cpuhw file 
+1. Setup the cpuhw file 
 ** A text file named cpuhw must exist in the sw directory that you execute the scone binary. The format is as follows: 
 *** &lt;interface name&gt; &lt;ip address&gt; &lt;ip mask&gt; &lt;mac address&gt;
 ** An example: 
 *** eth0 192.168.0.2 255.255.255.0 00:00:00:00:00:01
 ** Inside SCONE the interfaces are typically named and referred to as eth0-3, which correspond to the nf2c0-3 ports.
-# (Optional) Specify a text file containing static routes 
+1. (Optional) Specify a text file containing static routes 
 ** A text file containing static routes to be added on startup can be specified from the command line using the '-r' parameter, ie '-r rtable.netfpga'. The format is as follows: 
 *** &lt;net&gt; &lt;next hop&gt; &lt;mask&gt; &lt;outgoing interface name&gt;
 ** An example: 
 *** 192.168.130.14 192.168.130.9 255.255.255.254 eth1
-# (Optional) Specify a file to log packets in pcap format 
+1. (Optional) Specify a file to log packets in pcap format 
 ** Specify a file using the '-l' command line parameter, ie '-l scone.log', all packets received by SCONE will be logged using pcap format to this file. This file can be opened and examined using [http://www.wireshark.org/ Wireshark]. Note packets that take the hardware forwarding path will not appear in this log file.
 
 [[images/Web_interface.jpg|frame|alt="SCONE's web interface"|float|align=right|width=600px]]
