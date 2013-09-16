@@ -104,7 +104,7 @@ For an incoming packet to take the hardware forwarding path the packet must get 
 
 ##### Writing MAC Addresses to the NetFPGA 
 
-<pre>
+```
 uint8_t mac_addr[6];
 unsigned int mac_hi = 0;
 unsigned int mac_lo = 0;
@@ -117,25 +117,27 @@ mac_lo |= ((unsigned int)mac_addr[5]);
 
 writeReg(&netfpga, ROUTER_OP_LUT_MAC_0_HI_REG, mac_hi);
 writeReg(&netfpga, ROUTER_OP_LUT_MAC_0_LO_REG, mac_lo);
-// 1,2,3 can be substituted in for 0 to set the MAC for the other ports</pre>
+// 1,2,3 can be substituted in for 0 to set the MAC for the other ports
+```
 
-'''NOTE''' : One confusing aspect of using a user level process to control the router is that the MAC addresses of the router will not match the kernel MAC addresses. That is, the MAC addresses of the nf2cX interfaces do not necessarily reflect those that are actually in the hardware. The nf2cX interfaces are software independent entities that do not necessarily reflect the state of the hardware. In the next section we will describe the Router Kit which reflects the Linux's view of the network to HCORR (Hardware Component of Reference Router). This includes the ports' MAC addresses, IP addresses, the routing table, and the ARP cache.
+**NOTE** : One confusing aspect of using a user level process to control the router is that the MAC addresses of the router will not match the kernel MAC addresses. That is, the MAC addresses of the nf2cX interfaces do not necessarily reflect those that are actually in the hardware. The nf2cX interfaces are software independent entities that do not necessarily reflect the state of the hardware. In the next section we will describe the Router Kit which reflects the Linux's view of the network to HCORR (Hardware Component of Reference Router). This includes the ports' MAC addresses, IP addresses, the routing table, and the ARP cache.
 
 ##### Writing interface IP Addresses to the NetFPGA
 
 The HCORR has a table that stores IP addresses called the destination IP filter table. Packets whose destination IP address matches an entry in this table will be sent to the hardware. The number of entries in this table can be found in the [[RegisterMap|Register Map]]. We use this table to filter out the IP addresses of the router and the IP addresses of PW-OSPF multicast packets. We write into the table as follows:
 
-<pre>
+```
 struct in_addr ip;
 writeReg(&rs->netfpga, ROUTER_OP_LUT_DST_IP_FILTER_IP_REG, ntohl(ip.s_addr));
 // i is the row to write the IP address to
-writeReg(&rs->netfpga, ROUTER_OP_LUT_DST_IP_FILTER_WR_ADDR_REG, i);</pre>
+writeReg(&rs->netfpga, ROUTER_OP_LUT_DST_IP_FILTER_WR_ADDR_REG, i);
+```
 
 ##### Writing routing entries to the NetFPGA
 
 Writing to the Routing table is similar to writing to the Destination IP filter table. Note that the output port(s) is specified in one-hot-encoded format corresponding to the output port of the User Data Path to the Tx Queues. The function getOneHotPortNumber returns the values (in decimal): 1 , 4, 16, 64 which correspond to physical output ports 0-3 on the NetFPGA card. You can also tell a route to specifically send to software by specifying 2, 8, 32, 128 corresponding to the nf2c0,1,2,3 interfaces. To send out of MAC ports 0 and 1, write 1+4=5 as the output port entry.
 
-<pre>
+```
 struct in_addr ip, mask, gw;</br>
 int i;
 char* iface;
@@ -148,11 +150,12 @@ writeReg(&netfpga, ROUTER_OP_LUT_RT_NEXT_HOP_IP_REG, ntohl(gw.s_addr));
 /* write the port */
 writeReg(&netfpga, ROUTER_OP_LUT_RT_OUTPUT_PORT_REG, getOneHotPortNumber(iface));
 /* write the row number */
-writeReg(&netfpga, ROUTER_OP_LUT_RT_LUT_WR_ADDR_REG, i);</pre>
+writeReg(&netfpga, ROUTER_OP_LUT_RT_LUT_WR_ADDR_REG, i);
+```
 
 ##### Writing ARP entries to the NetFPGA
 
-<pre>
+```
 uint8_t mac_addr[6];
 unsigned int mac_hi = 0;
 unsigned int mac_lo = 0;
@@ -169,7 +172,8 @@ writeReg(&netfpga, ROUTER_OP_LUT_ARP_MAC_LO_REG, mac_lo);
 /* write the next hop ip data */
 writeReg(&netfpga, ROUTER_OP_LUT_ARP_NEXT_HOP_IP_REG, ntohl(ip.s_addr));
 /* set the row */
-writeReg(&netfpga, ROUTER_OP_LUT_ARP_LUT_WR_ADDR_REG, i);</pre>
+writeReg(&netfpga, ROUTER_OP_LUT_ARP_LUT_WR_ADDR_REG, i);
+```
 
 ## Description
 
