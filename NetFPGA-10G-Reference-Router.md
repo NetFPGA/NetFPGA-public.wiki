@@ -69,7 +69,7 @@ For help on using the CLI, start it by typing ./cli and then type help in the CL
 
 We invite you to extend this CLI and any of our software tools and contribute them back so we can expand our library and make it easier for anybody to use NetFPGA.
 
-### SCONE Walkthrough 
+### SCONE
 
 #### What is SCONE?
 
@@ -78,21 +78,21 @@ The router SCONE ( '''S''' oftware '''C'''omponent '''O'''f '''Ne'''tFPGA) is a 
 #### How to use SCONE? 
 
 1. Ensure your NETFPGA is programmed with the Reference Router bitfile
-1. Check that your nf2c0, nf2c1, nf2c2, nfc3 interfaces are up and do not have an assigned IPv4 address 
-** To remove an IPv4 address from an interface run 'ifconfig nf2cX 0.0.0.0' replacing X with the interface name
+1. Check that your nf0, nf1, nf2, nf3 interfaces are up and do not have an assigned IPv4 address 
+  * To remove an IPv4 address from an interface run 'ifconfig nfX 0.0.0.0' replacing X with the interface name
 1. Setup the cpuhw file 
-** A text file named cpuhw must exist in the sw directory that you execute the scone binary. The format is as follows: 
-*** &lt;interface name&gt; &lt;ip address&gt; &lt;ip mask&gt; &lt;mac address&gt;
-** An example: 
-*** eth0 192.168.0.2 255.255.255.0 00:00:00:00:00:01
-** Inside SCONE the interfaces are typically named and referred to as eth0-3, which correspond to the nf2c0-3 ports.
+  * A text file named cpuhw must exist in the sw directory that you execute the scone binary. The format is as follows: 
+    * &lt;interface name&gt; &lt;ip address&gt; &lt;ip mask&gt; &lt;mac address&gt;
+  * An example: 
+    * eth0 192.168.0.2 255.255.255.0 00:00:00:00:00:01
+  * Inside SCONE the interfaces are typically named and referred to as eth0-3, which correspond to the nf2c0-3 ports.
 1. (Optional) Specify a text file containing static routes 
-** A text file containing static routes to be added on startup can be specified from the command line using the '-r' parameter, ie '-r rtable.netfpga'. The format is as follows: 
-*** &lt;net&gt; &lt;next hop&gt; &lt;mask&gt; &lt;outgoing interface name&gt;
-** An example: 
-*** 192.168.130.14 192.168.130.9 255.255.255.254 eth1
+  * A text file containing static routes to be added on startup can be specified from the command line using the '-r' parameter, ie '-r rtable.netfpga'. The format is as follows: 
+    * &lt;net&gt; &lt;next hop&gt; &lt;mask&gt; &lt;outgoing interface name&gt;
+  * An example: 
+    * 192.168.130.14 192.168.130.9 255.255.255.254 eth1
 1. (Optional) Specify a file to log packets in pcap format 
-** Specify a file using the '-l' command line parameter, ie '-l scone.log', all packets received by SCONE will be logged using pcap format to this file. This file can be opened and examined using [http://www.wireshark.org/ Wireshark]. Note packets that take the hardware forwarding path will not appear in this log file.
+  * Specify a file using the '-l' command line parameter, ie '-l scone.log', all packets received by SCONE will be logged using pcap format to this file. This file can be opened and examined using [http://www.wireshark.org/ Wireshark]. Note packets that take the hardware forwarding path will not appear in this log file.
 
 To modify the way SCONE operates after launch, use the telnet command line interface. Connect to one of the IP addresses specified in the cpuhw file on port 23. To get a list of commands using telnet issue the ? command. For help with a command enter the command and put ? for its arguments. IE 'show ip ?'. 
 
@@ -173,9 +173,40 @@ writeReg(&netfpga, ROUTER_OP_LUT_ARP_NEXT_HOP_IP_REG, ntohl(ip.s_addr));
 writeReg(&netfpga, ROUTER_OP_LUT_ARP_LUT_WR_ADDR_REG, i);
 ```
 
-## Description
+### Router Kit Walkthrough 
 
-### HW side
+#### Overview
+
+Router Kit is a simple approach to providing hardware acceleration to an unmodified Linux system. It is comprised of a single program, rkd (Router Kit Daemon), which monitors the Linux routing table and ARP cache and mirrors it down to the NetFPGA IPv4 reference router implementation.
+
+#### Running Router Kit
+
+```   rkd [-h||--help} [-d||--daemon} [-i||--interval] 
+```
+
+rkd should work from the command line without any external configuration options. Simply run (./rkd). To run the process in the background use -d. You may specify the polling time in milliseconds using the -i option.
+
+#### Using Router Kit 
+
+Router Kit is only useful on a Linux host with NetFPGA2 installed, and the ipv4 reference router bitfile loaded. Given this setup each port on the NetFPGA2 card is available to Linux via a nf* interface (i.e. nf0, nf1, nf2, and nf3 assuming a single card is installed).
+
+rkd will attempt to mirror all ARP cache and routing table entries associate with a NetFPGA interface into hardware. This provides a very simple (and familiar) method of of adding entries to the hardware. For example, to add a static ARP entry, simply use the arp(8) command. The following command will add a static ARP entry.
+
+```    arp -s 1.2.3.4 ca:fe:de:ad:d0:d0 -i nf0 
+```
+
+To add an entry into the routing table, use route(8) (or ip(8)). For example, adding a default entry with a next hop of 10.0.0.1 out of the first port would look something like:
+
+```    route add default gw 10.0.0.1 dev nf0
+```
+
+Router kit is not limited to manual manipulation from the command line. All state (including dynamic state) is mirrored. To wit, running rkd alongside a standard routing daemon, such as XoRP, or Zebra/Quagga, should provide hardware acceleration of the forwarding table without any further configuration (provided the routing software is using the NetFPGA interfaces for forwarding).
+
+#### How it Works
+
+rkd continuously polls the routing table and ARP cache state from /proc/net/route and /proc/net/arp respectively. When a change in state is detected, ./rkd writes the updated state to the NetFPGA through the register interface. All traffic not handled by the hardware is DMA'd to software where it is processed by the Linux kernel.
+
+### Hardware Description
 The division of the hardware into modules was hinted in the previous section. Understanding these modules is essential in making the most of the available designs. The distributed projects in the NFP, including the Router, all follow the same modular structure. This design is a pipeline where each stage is a separate module. Please, refer to the Reference NIC project for more information.
 
 The first stage in the pipeline consists of several queues which we call the Rx queues. These queues receive packets from IO physical ports (i.e., 10GMAC) and provide a unified interface (AXI) to the rest of the system.
