@@ -58,7 +58,7 @@ Further documentation can be found in the python files. The selftest also serves
 
 ## Block Diagram
 
-TBD
+![](memcached_blockdiagram.png)
 
 ## Testing
 
@@ -67,6 +67,8 @@ The NetFPGA testclient can be tested without a server by letting the two etherne
 Download the testclient bitfile from projects/memcached_client/bitfiles/testclient.bit. (Refer to [Production Test Manual](Production%20Test%20Manual) for instructions on how to download the bitfile or setup JTAG cable yet.)
 Connect client0 on nf0 (the port nearest to the PCI Express) to client1 on port nf3.
 Connect the NetFPGA-10G board to your controlling host computer over RS232. On your host, go to the software directory projects/memcached_client/sw/host and run the selftest.py. If successfull, the output should look similiar to the screenshot below.
+
+![](slefTest.png)
 
 If the script terminates with an error, you are most likely missing some python libraries. The error message should give you a hint which modules to install.
 If the script runs but the result is not correct, try connecting to the testclient directly with a serial terminal to verify the basic functionality.
