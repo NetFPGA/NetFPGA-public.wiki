@@ -193,3 +193,5 @@ export LD_LIBRARY_PATH=${NF_ROOT}/lib/java/NetFPGAFrontEnd/bin:${LD_LIBRARY_PATH
 5.Make sure you do a <tt>make</tt> on the <tt>NetFPGA-10G-live/tools/lib</tt> so that the shared library (<tt>nf10_lib.so</tt>) is created. This important for running tests for reference_switch and reference_switch_lite.
 
 6.Check if your hardware connections are intact.
+
+7.Check if the setup and the run.py files are in the proper modes (executables). If not when you run the HW tests, it will give you a "permission denied" error and the "interface not UP" errors. 
