@@ -11,6 +11,7 @@ The NetFPGA-10G Platform is fully documented on this wiki and we hope you find i
   * [IP Library](wiki/IP-Library)
   * [Standard IP Interfaces](wiki/Standard-IP-Interfaces)
   * Running [NetFPGA 10G Simulations](wiki/NetFPGA%2010G%20Simulations)
+  * Running [NetFPGA 10G Hardware Tests](https://github.com/NetFPGA/NetFPGA-public/wiki/HW-Tests) 
   * [Register System](wiki/Register-System)
   * [Licensing](wiki/Licensing)
   * [NetFPGA-10G Board](wiki/NetFPGA-10G-Board)
