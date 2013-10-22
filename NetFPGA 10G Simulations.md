@@ -33,11 +33,101 @@ The new testing infrastructure supports tests running in simulation and multiple
 
 For a simulation test, a list of interfaces to put into loopback is passed to the keyword argument <tt>sim_loop</tt>. For example, to put nf2 and nf3 (ports 3 and 4) into loopback, the argument is =nftest_init(sim_loop = ['nf2',].
 
-### Writing make_pkts.py
+## Test Directory File Structure
+
+The directory structure is as follows (example for reference nic: <tt>cd NetFPGA-10G-live/projects/reference_nic/test</tt>):
+
+<pre>
+test
+├── connections
+│   ├── conn
+│   └── crossover
+├── global
+│   └── setup
+├── hw_external_crossover
+│   └── run.py
+├── hw_external_payload
+│   └── run.py
+├── both_loopback_maxsize
+│   └── run.py
+├── both_loopback_minsize
+│   └── run.py
+├── both_loopback_random
+│   └── run.py
+├── sim_tx_dma
+│   └── run.py
+├── sim_rx_dma
+│   └── run.py
+├── sim_txrx_dma
+│   └── run.py
+</pre>
+
+## Anatomy of the test directory
+
+<tt>connections</tt> is the connections folder, where connections files for the project can be placed. A connections file specifies how the network interfaces are physically connected. The connections file is formatted with one connection per line, where the connection is specified by nfX:ethY, denoting that the interface nfX is physically connected to ethY. For example,
+
+<pre>
+nf0:eth1
+nf1:eth2
+</pre>
+
+shows that nf0 is connected to eth1 and nf1 is connected to eth2.
+
+run.py is the executable script which runs the test. If run.py calls another script which calls nftest_init, it is important to know that arguments passed to run.py must be passed along so the test will know whether to run in hardware mode instead of simulation mode.
+
+## Running tests
+
+<div style="background-color: transparent;">Tests are run using the nf_test.py command. When running a test, the test mode (sim or hw) must be specified. Optional parameters include
+<pre>
+--major &lt;string&gt;
+--minor &lt;string&gt;
+</pre>
+For instance: <tt>./nf_test.py sim --major loopback --minor minsize --isim</tt> <br />For a complete listing of arguments, call nf_test.py --help</div>
+
+## APIs
+
+Below are the most commonly used methods for writing tests.
+
+Initialization and finalization <br />
+* nftest_init - loads and parses the connections file, map file
+* nftest_start - starts packet sniffing threads, performs initial reset
+* nftest_finish - writes resultant pcap files <br />
+
+Sending and expecting packets  <br />
+
+* nftest_send_phy
+* nftest_send_dma
+* nftest_expect_phy
+* nftest_expect_dma  <br />
+
+Register operations  <br />
+
+* nftest_regwrite
+* nftest_regread_expect <br />
+
+Utilities  <br />
+
+* nftest_barrier - synchronization tool. waits for expected packets to arrive or times out
+* nftest_fpga_reset - resets the fpga
+* isHW - returns true if test is being run as a hardware test, used to enable a test to have hardware only checks which cannot be done in sim while maintaining support for both hardware and sim <br />
+
+PacketLib - generates packets  <br />
+
+* make_IP_pkt ( src_MAC, dst_MAC, EtherType, src_IP, dst_IP, TTL )
+* make_ICMP_request_pkt ( src_MAC, dst_MAC, EtherType, src_IP, dst_IP, TTL )
+* make_ICMP_reply_pkt ( src_MAC, dst_MAC, EtherType, src_IP, dst_IP, TTL )
+* make_ICMP_ttl_exceed_pkt ( src_MAC, dst_MAC, EtherType, src_IP, dst_IP, TTL )
+* make_ARP_request_pkt ( src_MAC, dst_MAC, EtherType, src_IP, dst_IP)
+* make_ARP_request_pkt ( src_MAC, dst_MAC, EtherType)
+* generate_load (length)  <br />
+
+The libraries are located in NetFPGA-10G-live/lib/python/NFTest/.
+
+## Writing run.py
 
 **Important:**
 
-  * By default, the supporting library module axitools.py, required by all make_pkts.py scripts, is not installed into python's site-packages directory. It is therefore necessary to add manually the base package's tools/scripts directory to sys.path before importing it. This should be done relative to make_pkts.py's path. See the Reference NIC project for an example.
+  * By default, the supporting library module axitools.py, required by all sim_Pkt.py scripts, is not installed into python's site-packages directory. It is therefore necessary to add manually the base package's tools/scripts directory to sys.path before importing it. This should be done relative to make_pkts.py's path. See the Reference NIC project for an example.
   * All IP addresses should be explicitly specified to ensure compatibility with Cygwin platforms. 
 
 Packets may be read from a pcap trace using scapy's scapy.utils.rdpcap() function, or else constructed manually from scapy primitives. When constructing packets, bear in mind that scapy does not pad out the packet to Ethernet's minimum length packet, nor does it add a CRC. Unless you explicitly add padding, the timing behaviour seen in simulation will not match timing seen in hardware.
@@ -101,7 +191,7 @@ The pcore nf10_axi_sim_transactor is provided for performing simple register rea
 
 ### Writing stimuli
 
-Its input file, written in the same [AXI grammar](AXI%20transaction%20grammar) used for AXI4 Stream simulations, must be written manually. A brief summary of its features:
+Its input file, written in the same [AXI grammar](AXI%20transaction%20grammar) used for AXI4 Stream simulations, it is written from simLib.py script. A brief summary of its features:
 
 * Blank lines are ignored, and comments may be included (demarcated by #)
 * Each line represents a single AXI4 Lite transaction. The exact number of cycles required depends on the configuration of the AXI interconnect and how quickly AXI4 Lite slaves respond to requests.
