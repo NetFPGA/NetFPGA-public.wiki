@@ -15,18 +15,17 @@ The workflow is illustrated in the following diagram:
 
 An end-user supplied script, run.py, writes out two sets of [AXI Stream files](AXI%20transaction%20grammar): the stimuli, and the expected results. The project's MHS file is automatically translated into the subsystem simulation by means of the script nf10_sim_autosubst.py. The simulation is run, and the resulting log files are automatically reconciled with the expected output by nf10_sim_reconcile_axi_logs.py.
 
-## New features 
-# Simulation tests
+## Simulation tests
 
 In the new python testing infrastructure, simulation and hardware tests have been unified, so a test can be written once and run as either a simulation or hardware test, unless hardware specific functions are needed. Tests should be placed in a project's <tt>test</tt> directory. Test directories should be named <tt>both_<major>_<minor></tt> if they can be run in both simulation and hardware, <tt>hw_<major>_<minor></tt> if the test can only be run as a hardware test, and <tt>sim_<major>_<minor></tt>; if the test can only be run as a simulation test. Neither major or minor can have underscores in the name, nor can they be blank.
 
-# Barrier Synchronization
+## Barrier Synchronization
 
 Instead of specifying times for packet and register operations, the new infrastructure uses a barrier statement for synchronization. The barrier blocks until all expected packets arrive, or it times out, causing the test to fail. This ensures that register operations occur at the correct time relative to the packet operations. 
 
 Notes: In order to ensure register reads and writes occur at the correct time relative to packet send and expects, a barrier must be placed between all register operations and packet operations. Both nftest_start and nftest_finish call a barrier, so putting a barrier directly after nftest_start or directly before nftest_finish is redundant.
 
-# Multiple Testing Configurations: configurations, connections, and nftest_init
+## Multiple Testing Configurations: configurations, connections, and nftest_init
 
 The new testing infrastructure supports tests running in simulation and multiple hardware configurations by passing arguments to nftest_init.
 
