@@ -11,7 +11,7 @@ In keeping with the light-weight design philosophy of the NetFPGA-10G effort, in
 
 The workflow is illustrated in the following diagram:
 
-![](10g_sim_actual_workflow.png)
+![](10g_sim_actual_workflow_new.png)
 
 An end-user supplied script, run.py, writes out two sets of [AXI Stream files](AXI%20transaction%20grammar): the stimuli, and the expected results. The project's MHS file is automatically translated into the subsystem simulation by means of the script nf10_sim_autosubst.py. The simulation is run, and the resulting log files are automatically reconciled with the expected output by nf10_sim_reconcile_axi_logs.py.
 
