@@ -27,7 +27,7 @@ The new testing infrastructure supports tests running in simulation and multiple
 
 <tt>nftest_init(sim_loop = [], hw_config = None)</tt>
 
-For a simulation test, a list of interfaces to put into loopback is passed to the keyword argument <tt>sim_loop</tt>. For example, to put nf2 and nf3 (ports 3 and 4) into loopback, the argument is =nftest_init(sim_loop = ['nf2','nf3']).
+For a simulation test, a list of interfaces to put into loopback is passed to the keyword argument <tt>sim_loop</tt>. For example, to put nf2 and nf3 (ports 3 and 4) into loopback, the argument is nftest_init(sim_loop = ['nf2','nf3']).
 
 ## Test Directory File Structure
 
@@ -69,18 +69,9 @@ nf1:eth2
 
 shows that nf0 is connected to eth1 and nf1 is connected to eth2.
 
-In the new python testing infrastructure, simulation and hardware tests have been unified, so a test can be written once and run as either a simulation or hardware test, unless hardware specific functions are needed. Tests should be placed in a project's <tt>test</tt> directory. Test directories should be named <tt>both_&lt;major&gt;_&lt;minor&gt;</tt> if they can be run in both simulation and hardware, <tt>hw_&lt;major&gt;_&lt;minor&gt;</tt> if the test can only be run as a hardware test and <tt>sim_&lt;major&gt;_&lt;minor&gt;</tt> if the test can only be run as a simulation test. Neither major or minor can have underscores in the name, nor can they be blank.
+In the new python testing infrastructure, simulation and hardware tests have been unified, so a test can be written once and run as either a simulation or hardware test, unless hardware specific functions are needed. Tests should be placed in a project's <tt>test</tt> directory. Test directories should be named <tt>both_{major}_{minor}</tt> if they can be run in both simulation and hardware, <tt>hw_{major}_{minor}</tt> if the test can only be run as a hardware test and <tt>sim_{major}_{minor}</tt> if the test can only be run as a simulation test. Neither major or minor can have underscores in the name, nor can they be blank.
 
 <tt>run.py</tt> is the executable script which runs the test. The run.py calls other functions in the <tt>NFTest</tt> library. It is important to know what arguments needs to be passed to the run.py along with the tests, so that the system can perform the tests as simulation only, hardware only or both.
-
-### Running tests
-
-<div style="background-color: transparent;">Tests are run using the nf_test.py command. When running a test, the test mode (sim or hw) must be specified. Optional parameters include
-<pre>
---major &lt;string&gt;
---minor &lt;string&gt;
-</pre>
-For instance: <tt>./nf_test.py sim --major loopback --minor minsize --isim</tt> <br />For a complete listing of arguments, call nf_test.py --help</div>
 
 ## APIs
 
@@ -121,11 +112,11 @@ PacketLib - generates packets  <br />
 
 The libraries are located in NetFPGA-10G-live/lib/python/NFTest/.
 
-## Writing run.py
+### Writing run.py
 
 **Important:**
 
-  * By default, the supporting library module axitools.py, required by all sim_Pkt.py scripts, is not installed into python's site-packages directory. It is therefore necessary to add manually the base package's tools/scripts directory to sys.path before importing it. This should be done relative to make_pkts.py's path. See the Reference NIC project for an example.
+  * By default, the supporting library module axitools.py, required by all sim_Pkt.py scripts, is not installed into python's site-packages directory. It is therefore necessary to add manually the base package's tools/scripts directory to sys.path before importing it. This should be done relative to run.py's path. See the Reference NIC project for an example.
   * All IP addresses should be explicitly specified to ensure compatibility with Cygwin platforms. 
 
 Packets may be read from a pcap trace using scapy's scapy.utils.rdpcap() function, or else constructed manually from scapy primitives. When constructing packets, bear in mind that scapy does not pad out the packet to Ethernet's minimum length packet, nor does it add a CRC. Unless you explicitly add padding, the timing behaviour seen in simulation will not match timing seen in hardware.
@@ -148,7 +139,7 @@ An appropriate sequence of packets should each be written out to a suitably name
 
 where packets is a list of scapy packets, f is an open, writable file handle, bus_width is the width (in bits) of the design's internal data path (32 and 256 for 1G and 10G interfaces respectively), and period is the period (in seconds) of the datapath clock. The clock period is used to determine how long each packet takes to clock through, and thereby what the inter-frame gap should be. tuser_width should be omitted (left at its default of 128 bits), unless your design uses a different width for TUSER.
 
-NB: There is currently no way to inject bubbles within a packet (_i.e._ cycles where TVALID == 0), although this could be hacked by passing a StringIO buffer to axis_dump(), and manually inserting bubbles (* _n_) before writing the text out.
+NB: There is currently no way to inject bubbles within a packet (i.e. cycles where TVALID == 0), although this could be hacked by passing a StringIO buffer to axis_dump(), and manually inserting bubbles (* _n_) before writing the text out.
 
 The filenames to use correspond with the instance names of the pcores that are replaced by nf10_sim_autosubst.py, and should be retrieved from the output of that script.
 
@@ -159,32 +150,45 @@ For the sake of performance — rather than simulate the complete design, includ
 In principle, nf10_sim_autosubst.py may be run without command-line arguments, but most projects will require additional information that can't be inferred automatically:
 
 * Where a clock or reset for a given pcore is ambiguous (or can't be inferred by name), the correct net can be forced using the --clock (-c) or --reset (-r) flags. Overrides may be specified by pcore (all instances), or specific instances by instance name.
-* The --xlate flag can be used to rename whole nets (_i.e._ everywhere in the MHS file), which may be useful where a pcore sources a clock, which would otherwise be sourceless after it is replaced.
+* The --xlate flag can be used to rename whole nets (i.e. everywhere in the MHS file), which may be useful where a pcore sources a clock, which would otherwise be sourceless after it is replaced.
 * When an output filename is not specified, nf10_sim_autosubst.py will rewrite the input MHS file in-place. The --undo flag will revert the changes back to the synthesizable design.
-* By default, the pcores replaced are nf10_{10g,1g}_interface and nf10_oped. You can specify additional target pcores for replacement on the command line, optionally suppressing the default targets with the --no-default-targets flag.
+* By default, the pcores replaced are nf10{_10g,1g_}interface and nf10_oped. You can specify additional target pcores for replacement on the command line, optionally suppressing the default targets with the --no-default-targets flag.
 
-TDATA width is automatically inferred (and set on simulation pcore instances) by looking at the pcore instances on both ends of each AXI Stream link for the parameters C_[MS]_AXIS_DATA_WIDTH (as appropriate). If none are found, then no width parameter is specified for the simulation pcore. All the standard pcores supplied in the base package share a default of 256 bits. As long as your pcores also use the same default width, or at least always explicitly specify TDATA width, there should be no mismatches.
+TDATA width is automatically inferred (and set on simulation pcore instances) by looking at the pcore instances on both ends of each AXI Stream link for the parameters C_M/S_AXIS_DATA_WIDTH (as appropriate). If none are found, then no width parameter is specified for the simulation pcore. All the standard pcores supplied in the base package share a default of 256 bits. As long as your pcores also use the same default width, or at least always explicitly specify TDATA width, there should be no mismatches.
 
-When nf10_sim_autosubst.py is run, it will print a report of which instances of which pcores have been replaced, which clock and reset nets have been used, and the associated AXI filenames. As long as instance names remain unchanged, the results will be consistent. The make_pkts.py script should at least create every file ending in _stim.axi (or the simulation will fail) and files ending in _expected.axi for every file ending in _log.axi (or the results won't be checked.)
+When nf10_sim_autosubst.py is run, it will print a report of which instances of which pcores have been replaced, which clock and reset nets have been used, and the associated AXI filenames. As long as instance names remain unchanged, the results will be consistent. The run.py script should at least create every file ending in _stim.axi (or the simulation will fail) and files ending in _expected.axi for every file ending in _log.axi (or the results won't be checked.)
 
 NB: The python module mhstools, upon which nf10_sim_autosubst.py depends for parsing and rewriting MHS files, is available for end-user use if of any value. There is also some potentially useful code for handling and resolving pcore libraries in chk_pcore_versions.py.
 
-### Running the simulation
-
-The convention established by the Reference NIC project includes two simulation targets:
-
-* make sim will run a non-interactive simulation, controlled by hw/nf10/noninteractive_sim.tcl, with results checked automatically by nf10_sim_reconcile_axi_logs.py.
-* make simgui will start an interactive session under the control and inspection of the user. nf10_sim_reconcile_axi_logs.py is still run, but not until after the GUI closes. The user may, of course, manually run this script before then.
-
 ### Automatic reconciliation of simulation results: nf10_sim_reconcile_axi_logs.py
 
-The script nf10_sim_reconcile_axi_logs.py is a generic tool which, for every AXI trace *_expected.axi, attempts to load the corresponding AXI log (_log.axi) using axitools.axis_dump(). It then does a bit-wise comparison between actual and expected packets, and reports expected and actual packet counts, along with a simple pass/fail result. For the benefit of regression tests, a fail condition is signalled with a shell return code of 1.
+The script nf10_sim_reconcile_axi_logs.py is a generic tool which, for every AXI trace *_expected.axi, attempts to load the corresponding AXI log (*_log.axi) using axitools.axis_dump(). It then does a bit-wise comparison between actual and expected packets, and reports expected and actual packet counts, along with a simple pass/fail result. For the benefit of regression tests, a fail condition is signalled with a shell return code of 1.
 
 NB: Packet arrival time, any bubbles within a packet (_i.e._ cycles where TVALID == 0), and TUSER values are ignored altogether.
 
+## Running the simulation
+
+**Before running the simulation, Do not forget to:**
+* source the Xilinx tool: <tt>source /{_yourXilinxpath_}/setting64.sh</tt>
+* do <tt>make</tt> inside <tt>/NetFGPA-10G-live/tools/lib</tt> directory
+* make sure the bashrc_addon_NetFPGA_10G is updated in your system. Check if all variables are set in the right path. Try to run <tt>echo $NF_ROOT</tt> and <tt>echo $NF_DESIGN_DIR</tt> and check if your directories are correct.
+* check if the pyhton files are in the proper modes (executables). If not when you run the simulation tests, it will give you a "permission denied" error (change the permissions with: <tt>chmod +x {_nameoffile_}</tt>).
+
+<div style="background-color: transparent;">Tests are run using the nf_test.py command, inisde the <tt>/NetfPGA-10G-live/tools/bin</tt> directory. When running a test, the test mode (sim or hw) must be specified. Optional parameters include
+<pre>
+--major &lt;string&gt;
+--minor &lt;string&gt;
+</pre>
+For instance: <cd ~/NetFPGA-10G-live/tools/bin></tt><br/><tt>./nf_test.py sim --major loopback --minor minsize --isim</tt> <br />
+For a complete listing of arguments, call nf_test.py --help</div>
+
+The simulation includes two simulation targets:
+
+* <tt>./nf_test.py sim --major .... --minor .... --isim</tt> will run a non-interactive simulation, controlled by hw/nf10/noninteractive_sim.tcl, with results checked automatically by nf10_sim_reconcile_axi_logs.py.
+* <tt>./nf_test.py sim --major .... --minor .... --isim --gui</tt> will start an interactive session under the control and inspection of the user. nf10_sim_reconcile_axi_logs.py is still run, but not until after the GUI closes. The user may, of course, manually run this script before then.
+
 ## AXI4-Lite stimuli in simulations
 
-  
 The pcore nf10_axi_sim_transactor is provided for performing simple register reads and writes via the AXI interconnect. It is written to be ignored during synthesis, and is therefore safe to include in all designs permanently.
 
 ### Writing stimuli
