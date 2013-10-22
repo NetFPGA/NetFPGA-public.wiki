@@ -17,7 +17,7 @@ An end-user supplied script, run.py, writes out two sets of [AXI Stream files](A
 
 ## Simulation tests
 
-In the new python testing infrastructure, simulation and hardware (previously regression) tests have been unified, so a test can be written once and run as either a simulation or hardware test, unless hardware specific functions are needed. Tests should be placed in a project's <tt>test</tt> directory. Test directories should be named <tt>both_&lt;major&gt;_&lt;minor&gt;</tt> if they can be run in both simulation and hardware, <tt>hw_&lt;major&gt;_&lt;minor&gt;</tt> if the test can only be run as a hardware test, and <tt>sim_&lt;major&gt;_&lt;minor&gt;</tt>; if the test can only be run as a simulation test. Neither major or minor can have underscores in the name, nor can they be blank.
+In the new python testing infrastructure, simulation and hardware tests have been unified, so a test can be written once and run as either a simulation or hardware test, unless hardware specific functions are needed. Tests should be placed in a project's <tt>test</tt> directory. Test directories should be named <tt>both_&lt;major&gt;_&lt;minor&gt;</tt> if they can be run in both simulation and hardware, <tt>hw_&lt;major&gt;_&lt;minor&gt;</tt> if the test can only be run as a hardware test, and <tt>sim_&lt;major&gt;_&lt;minor&gt;</tt>; if the test can only be run as a simulation test. Neither major or minor can have underscores in the name, nor can they be blank.
 
 ## Barrier Synchronization
 
