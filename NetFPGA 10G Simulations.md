@@ -15,10 +15,6 @@ The workflow is illustrated in the following diagram:
 
 An end-user supplied script, run.py, writes out two sets of [AXI Stream files](AXI%20transaction%20grammar): the stimuli, and the expected results. The project's MHS file is automatically translated into the subsystem simulation by means of the script nf10_sim_autosubst.py. The simulation is run, and the resulting log files are automatically reconciled with the expected output by nf10_sim_reconcile_axi_logs.py.
 
-## Simulation tests
-
-In the new python testing infrastructure, simulation and hardware tests have been unified, so a test can be written once and run as either a simulation or hardware test, unless hardware specific functions are needed. Tests should be placed in a project's <tt>test</tt> directory. Test directories should be named <tt>both_&lt;major&gt;_&lt;minor&gt;</tt> if they can be run in both simulation and hardware, <tt>hw_&lt;major&gt;_&lt;minor&gt;</tt> if the test can only be run as a hardware test and <tt>sim_&lt;major&gt;_&lt;minor&gt;</tt> if the test can only be run as a simulation test. Neither major or minor can have underscores in the name, nor can they be blank.
-
 ## Barrier Synchronization
 
 Instead of specifying times for packet and register operations, the new infrastructure uses a barrier statement for synchronization. The barrier blocks until all expected packets arrive, or it times out, causing the test to fail. This ensures that register operations occur at the correct time relative to the packet operations. 
@@ -31,7 +27,7 @@ The new testing infrastructure supports tests running in simulation and multiple
 
 <tt>nftest_init(sim_loop = [], hw_config = None)</tt>
 
-For a simulation test, a list of interfaces to put into loopback is passed to the keyword argument <tt>sim_loop</tt>. For example, to put nf2 and nf3 (ports 3 and 4) into loopback, the argument is =nftest_init(sim_loop = ['nf2',].
+For a simulation test, a list of interfaces to put into loopback is passed to the keyword argument <tt>sim_loop</tt>. For example, to put nf2 and nf3 (ports 3 and 4) into loopback, the argument is =nftest_init(sim_loop = ['nf2','nf3']).
 
 ## Test Directory File Structure
 
@@ -62,7 +58,7 @@ test
 │   └── run.py
 </pre>
 
-## Anatomy of the test directory
+### Anatomy of the test directory
 
 <tt>connections</tt> is the connections folder, where connections files for the project can be placed. A connections file specifies how the network interfaces are physically connected. The connections file is formatted with one connection per line, where the connection is specified by nfX:ethY, denoting that the interface nfX is physically connected to ethY. For example,
 
@@ -73,9 +69,11 @@ nf1:eth2
 
 shows that nf0 is connected to eth1 and nf1 is connected to eth2.
 
-run.py is the executable script which runs the test. If run.py calls another script which calls nftest_init, it is important to know that arguments passed to run.py must be passed along so the test will know whether to run in hardware mode instead of simulation mode.
+In the new python testing infrastructure, simulation and hardware tests have been unified, so a test can be written once and run as either a simulation or hardware test, unless hardware specific functions are needed. Tests should be placed in a project's <tt>test</tt> directory. Test directories should be named <tt>both_&lt;major&gt;_&lt;minor&gt;</tt> if they can be run in both simulation and hardware, <tt>hw_&lt;major&gt;_&lt;minor&gt;</tt> if the test can only be run as a hardware test and <tt>sim_&lt;major&gt;_&lt;minor&gt;</tt> if the test can only be run as a simulation test. Neither major or minor can have underscores in the name, nor can they be blank.
 
-## Running tests
+<tt>run.py</tt> is the executable script which runs the test. The run.py calls other functions in the <tt>NFTest</tt> library. It is important to know what arguments needs to be passed to the run.py along with the tests, so that the system can perform the tests as simulation only, hardware only or both.
+
+### Running tests
 
 <div style="background-color: transparent;">Tests are run using the nf_test.py command. When running a test, the test mode (sim or hw) must be specified. Optional parameters include
 <pre>
