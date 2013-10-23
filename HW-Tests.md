@@ -64,6 +64,18 @@ This reg_defines.h is parsed by the python_parser.py to create reg_defines_{proj
 [root@nf-test109 scripts]# ./impact_run.sh ../../projects/reference_switch_lite/bitfiles/reference_switch_lite.bit 
 </pre>
 
+* This section assumes that you are using impact in GUI mode.
+Program the FPGA with the desired bitfile by running impact
+<pre>
+source /your/xilinx/path/for/settings64.sh
+impact
+</pre>
+PCI rescanning for loading the configuration
+<pre>
+cd NetFPGA-10G-live/tools/scripts
+./pci_rescan_run.sh
+</pre> 
+
 7. Check if the bit file is loaded
 <pre>
 [root@nf-test109 scripts]# lspci –d *:4244 –vxx
@@ -132,36 +144,7 @@ But the user has to remain concious that they will have to change the file if th
 
 5.<tt>run.py</tt> is the executable scripts which runs the test. The  <tt>run.py</tt> calls other functions in the <tt>NFTest</tt> library. It is important to know what arguments needs to be passed to the  <tt>run.py</tt> along with the tests, so that the system can perform the tests as simulation only, hardware only or both.
 
- 
-Section 3- Things to be done before running HW tests
-======================================================
-
-**EDA and SW environment setup.**
-
-* This section assumes that the system is capable of running impact in batch mode (Preferred).
-
-1.To check if your tool chain is capable of running impact in batch mode, do the following.
-<pre>
-source /your/xilinx/path/for/settings64.sh
-impact -batch
-</pre>
-
-* This section assumes that you are using impact in GUI mode.
-
-1.Program the FPGA with the desired bitfile by running impact
-<pre>
-source /your/xilinx/path/for/settings64.sh
-impact
-</pre>
-
-2.PCI rescanning for loading the configuration
-
-<pre>
-cd NetFPGA-10G-live/tools/scripts
-./pci_rescan_run.sh
-</pre> 
-
-Section 4- Running the tests
+Section 3- Running the tests
 =============================
 
 1.Make sure the bashrc_addon_NetFPGA_10G is updated in your system. 
@@ -206,7 +189,7 @@ rres2=nf10_lib.regread_expect(SWITCH_OP_LUT_NUM_MISSES_REG(), 0xa)
   - packet loss and barriers related errors
   - reg read errors
 
-Section 5- POINTS TO REMEMBER 
+Section 4- POINTS TO REMEMBER 
 =============================
 1.Set the design environment variables in bashrc (look at the bashrc_addon in the NetFPGA package for details). By default variables assume that the NetFPGA package is installed in root.
 Following are the default contents of the bashrc
