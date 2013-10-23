@@ -172,7 +172,7 @@ NB: Packet arrival time, any bubbles within a packet (_i.e._ cycles where TVALID
 * source the Xilinx tool: <tt>source /{_yourXilinxpath_}/setting64.sh</tt>
 * do <tt>make</tt> inside <tt>/NetFGPA-10G-live/tools/lib</tt> directory
 * make sure the bashrc_addon_NetFPGA_10G is updated in your system. Check if all variables are set in the right path. Try to run <tt>echo $NF_ROOT</tt> and <tt>echo $NF_DESIGN_DIR</tt> and check if your directories are correct.
-* check if the pyhton files are in the proper modes (executables). If not when you run the simulation tests, it will give you a "permission denied" error (change the permissions with: <tt>chmod +x {_nameoffile_}</tt>).
+* check if the pyhton files are in the proper modes (executables). If not when you run the simulation tests, it will give you a "permission denied" error (change the permissions with: <tt>chmod +x {_filename_}</tt>).
 
 <div style="background-color: transparent;">Tests are run using the nf_test.py command, inisde the <tt>/NetfPGA-10G-live/tools/bin</tt> directory. When running a test, the test mode (sim or hw) must be specified. Optional parameters include
 <pre>
