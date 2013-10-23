@@ -87,9 +87,9 @@ If you don't see the device, you need to reprogram the FPGA.
 Section 2 - Test directory file structure
 ==========================================
 
-1. All the tests for the project should be inside the specific project folder. For example all the tests inside the reference_nic project can be seen by going inside the test folder.
+1. All the tests for the project should be inside the specific project folder. For example all the tests inside the reference_switch_lite project can be seen by going inside the test folder.
 
-<pre> cd NetFPGA-10G-live/projects/reference_nic/test </pre>
+<pre> cd NetFPGA-10G-live/projects/reference_switch_lite/test </pre>
 
 The following shows the tree structure of the test folder.
 <pre>
