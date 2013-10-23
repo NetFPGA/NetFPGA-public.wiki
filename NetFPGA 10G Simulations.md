@@ -97,7 +97,6 @@ Register operations  <br />
 Utilities  <br />
 
 * nftest_barrier - synchronization tool. waits for expected packets to arrive or times out
-* nftest_fpga_reset - resets the fpga
 * isHW - returns true if test is being run as a hardware test, used to enable a test to have hardware only checks which cannot be done in sim while maintaining support for both hardware and sim <br />
 
 PacketLib - generates packets  <br />
