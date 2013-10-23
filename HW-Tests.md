@@ -6,7 +6,12 @@ Section 1 - System Requirements
 
 **Hardware requirements**
 
-You should have a fully functional NetFPGA-10G machine. Please refer to the Getting started guide for more help. The following are the components required for doing the HW tests along with a NetFPGA-10G card and 10G NIC card.
+You should have a fully functional NetFPGA-10G machine. Please refer to the Getting started guide for more help. The following are the components required for doing the HW tests:
+
+1. NetFPGA-10G card
+2. 10G NIC card
+3. SFP+ transceivers
+4. fiber optical cables (loopback and crossover)
 
 ![](fiber_transceivers.jpg)
 
