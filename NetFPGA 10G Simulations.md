@@ -193,7 +193,7 @@ The pcore nf10_axi_sim_transactor is provided for performing simple register rea
 
 ### Writing stimuli
 
-Its input file, written in the same [AXI grammar](AXI%20transaction%20grammar) used for AXI4 Stream simulations, it is written from simLib.py script. A brief summary of its features:
+Its input file, <tt>reg_stim.axi</tt>, written in the same [AXI grammar](AXI%20transaction%20grammar) used for AXI4 Stream simulations, it is written from simLib.py script. A brief summary of its features:
 
 * Blank lines are ignored, and comments may be included (demarcated by #)
 * Each line represents a single AXI4 Lite transaction. The exact number of cycles required depends on the configuration of the AXI interconnect and how quickly AXI4 Lite slaves respond to requests.
@@ -203,16 +203,16 @@ Its input file, written in the same [AXI grammar](AXI%20transaction%20grammar) u
 Be sure to read the [AXI transaction grammar specification](AXI%20transaction%20grammar) for the complete details and limitations.
 
     #  
-    # Example AXI4-Lite stimuli  
-    #  
+    # Example AXI4-Lite stimuli - reg_stim.axi  
+    # 
   
-    # Four DWORD writes to MDIO (MAC) interface. Each waits for completion.  
+    # WRITE  
     77600000, deadc0de, f, -.  
     77600004, acce55ed, f, -.  
     77600008, add1c7ed, f, -.  
     7760000c, cafebabe, f, -.
 
-    # Four DWORD quick reads from the MDIO interface (without waits.)  
+    # READ  
     -, -, -, 77600000,  
     -, -, -, 77600004,  
     -, -, -, 77600008,  
@@ -220,7 +220,7 @@ Be sure to read the [AXI transaction grammar specification](AXI%20transaction%20
 
 ### Transaction results
 
-A log file is written by the transactor, which may be inspected visually, or parsed and checked by a script.
+A log file <tt>reg_stim.log</tt> is written by the transactor, which may be inspected visually, or parsed and checked by a script.
 
     7A000000 <- DEADC0DE (OKAY) # 1325 ns  
     7A000004 <- ACCE55ED (OKAY) # 1385 ns  
