@@ -31,7 +31,7 @@ For a simulation test, a list of interfaces to put into loopback is passed to th
 
 ## Test Directory File Structure
 
-The directory structure is as follows (example for reference nic: <tt>cd NetFPGA-10G-live/projects/reference_nic/test</tt>):
+The directory structure is as follows (example for reference nic: <tt>cd ~/NetFPGA-10G-live/projects/reference_nic/test</tt>):
 
 <pre>
 test
@@ -69,7 +69,7 @@ nf1:eth2
 
 shows that nf0 is connected to eth1 and nf1 is connected to eth2.
 
-In the new python testing infrastructure, simulation and hardware tests have been unified, so a test can be written once and run as either a simulation or hardware test, unless hardware specific functions are needed. Tests should be placed in a project's <tt>test</tt> directory. Test directories should be named <tt>both_{major}_{minor}</tt> if they can be run in both simulation and hardware, <tt>hw_{major}_{minor}</tt> if the test can only be run as a hardware test and <tt>sim_{major}_{minor}</tt> if the test can only be run as a simulation test. Neither major or minor can have underscores in the name, nor can they be blank.
+In the new python testing infrastructure, simulation and hardware tests have been unified, so a test can be written once and run as either a simulation or hardware test, unless hardware specific functions are needed. Tests should be placed in a project's <tt>test</tt> directory. Test directories should be named <tt>both_{major}_{minor}</tt> if they can be run in both simulation and hardware, <tt>hw_{major}_{minor}</tt> if the test can only be run as a hardware test and <tt>sim_{major}_{minor}</tt> if the test can only be run as a simulation test. Neither major or minor can have underscores in the name, nor can they be blank. For <tt>sim_tx_dma</tt>, <tt>sim_rx_dma</tt> or <tt>sim_txrx_dma</tt> tests, see the [Reference Nic Simulation](https://github.com/NetFPGA/NetFPGA-public/wiki/Reference-Nic-Simulation).
 
 <tt>run.py</tt> is the executable script which runs the test. The run.py calls other functions in the <tt>NFTest</tt> library. It is important to know what arguments needs to be passed to the run.py along with the tests, so that the system can perform the tests as simulation only, hardware only or both.
 
@@ -97,7 +97,6 @@ Register operations  <br />
 Utilities  <br />
 
 * nftest_barrier - synchronization tool. waits for expected packets to arrive or times out
-* nftest_fpga_reset - resets the fpga
 * isHW - returns true if test is being run as a hardware test, used to enable a test to have hardware only checks which cannot be done in sim while maintaining support for both hardware and sim <br />
 
 PacketLib - generates packets  <br />
@@ -110,7 +109,7 @@ PacketLib - generates packets  <br />
 * make_ARP_request_pkt ( src_MAC, dst_MAC, EtherType)
 * generate_load (length)  <br />
 
-The libraries are located in NetFPGA-10G-live/lib/python/NFTest/.
+The libraries are located in ~/NetFPGA-10G-live/lib/python/NFTest/.
 
 ### Writing run.py
 
@@ -170,11 +169,11 @@ NB: Packet arrival time, any bubbles within a packet (_i.e._ cycles where TVALID
 
 **Before running the simulation, Do not forget to:**
 * source the Xilinx tool: <tt>source /{_yourXilinxpath_}/setting64.sh</tt>
-* do <tt>make</tt> inside <tt>/NetFGPA-10G-live/tools/lib</tt> directory
+* do <tt>make</tt> inside <tt>~/NetFPGA-10G-live/tools/lib</tt> directory
 * make sure the bashrc_addon_NetFPGA_10G is updated in your system. Check if all variables are set in the right path. Try to run <tt>echo $NF_ROOT</tt> and <tt>echo $NF_DESIGN_DIR</tt> and check if your directories are correct.
-* check if the pyhton files are in the proper modes (executables). If not when you run the simulation tests, it will give you a "permission denied" error (change the permissions with: <tt>chmod +x {_nameoffile_}</tt>).
+* check if the pyhton files are in the proper modes (executables). If not when you run the simulation tests, it will give you a "permission denied" error (change the permissions with: <tt>chmod +x {_filename_}</tt>).
 
-<div style="background-color: transparent;">Tests are run using the nf_test.py command, inisde the <tt>/NetfPGA-10G-live/tools/bin</tt> directory. When running a test, the test mode (sim or hw) must be specified. Optional parameters include
+<div style="background-color: transparent;">Tests are run using the nf_test.py command, inisde the <tt>~/NetfPGA-10G-live/tools/bin</tt> directory. When running a test, the test mode (sim or hw) must be specified. Optional parameters include
 <pre>
 --major &lt;string&gt;
 --minor &lt;string&gt;
@@ -193,7 +192,7 @@ The pcore nf10_axi_sim_transactor is provided for performing simple register rea
 
 ### Writing stimuli
 
-Its input file, written in the same [AXI grammar](AXI%20transaction%20grammar) used for AXI4 Stream simulations, it is written from simLib.py script. A brief summary of its features:
+Its input file, <tt>reg_stim.axi</tt>, written in the same [AXI grammar](AXI%20transaction%20grammar) used for AXI4 Stream simulations, it is written from simLib.py script. A brief summary of its features:
 
 * Blank lines are ignored, and comments may be included (demarcated by #)
 * Each line represents a single AXI4 Lite transaction. The exact number of cycles required depends on the configuration of the AXI interconnect and how quickly AXI4 Lite slaves respond to requests.
@@ -203,24 +202,24 @@ Its input file, written in the same [AXI grammar](AXI%20transaction%20grammar) u
 Be sure to read the [AXI transaction grammar specification](AXI%20transaction%20grammar) for the complete details and limitations.
 
     #  
-    # Example AXI4-Lite stimuli  
-    #  
+    # Example AXI4-Lite stimuli - reg_stim.axi  
+    # 
   
-    # Four DWORD writes to MDIO (MAC) interface. Each waits for completion.  
+    # WRITE  
     77600000, deadc0de, f, -.  
     77600004, acce55ed, f, -.  
     77600008, add1c7ed, f, -.  
     7760000c, cafebabe, f, -.
 
-    # Four DWORD quick reads from the MDIO interface (without waits.)  
-    -, -, -, 77600000,  
-    -, -, -, 77600004,  
-    -, -, -, 77600008,  
-    -, -, -, 7760000c. # Never wrap addresses until after WAIT flag!
+    # READ  
+    -, -, -, 77600000.  
+    -, -, -, 77600004.  
+    -, -, -, 77600008.  
+    -, -, -, 7760000c. 
 
 ### Transaction results
 
-A log file is written by the transactor, which may be inspected visually, or parsed and checked by a script.
+A log file <tt>reg_stim.log</tt> is written by the transactor, which may be inspected visually, or parsed and checked by a script.
 
     7A000000 <- DEADC0DE (OKAY) # 1325 ns  
     7A000004 <- ACCE55ED (OKAY) # 1385 ns  
