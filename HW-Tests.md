@@ -10,11 +10,61 @@ You should have a fully functional NetFPGA-10G machine. Please refer to the Gett
 
 **Software requirements**
 
-Make sure you clone the latest version of the NetFPGA package.
+1. Make sure you clone the latest version of the NetFPGA package.
 Please ensure that you have the necessary packages installed.
 The current HW testing infrastructure is Python based.
+<pre>
+git clone https://github.com/NetFPGA/NetFPGA-10G-live.git
+</pre>
 
+2. Do a make cores.
+<pre>
+[root@nf-test109 ~]# cd $NF_ROOT 
+[root@nf-test109 NetFPGA-10G-live]# make cores 
+</pre>
 
+3. Do a Make on the HW Test library that creates a shared library which is used by the python infrastructure to access the registers.
+<pre>
+[root@nf-test109 NetFPGA-10G-live]# make hwtestlib
+</pre>
+
+4. Build the driver for the NetFPGA 10G board.
+<pre>
+[root@nf-test109 ~]# cd $NF_ROOT 
+[root@nf-test109 NetFPGA-10G-live]# cd projects/reference_nic/sw/host/driver/
+[root@nf-test109 driver]# make
+</pre>
+
+5. Do a make on the project of your interest.
+<pre>
+[root@nf-test109 driver]# cd $NF_DESIGN_DIR 
+[root@nf-test109 reference_switch_lite]# make
+[root@nf-test109 reference_switch_lite]# make regs
+</pre>
+If you want the run the HW tests with the preexisting bitfile provided in the base repo.
+<pre>
+[root@nf-test109 driver]# cd $NF_DESIGN_DIR 
+[root@nf-test109 reference_switch_lite]# make regs
+</pre>
+When you do make regs, the Xilinx tool libgen, generates xparameters.h which gives a register map of the design (contains the base address and the offset).
+This xparameters.h is fed as input to the python file xparameters2regdefines.py, that generates reg_defines.h file which has the complete address map (baseaddress+offfset for each register). This reg_defines.h is used by the register monitoring sw system. 
+This reg_defines.h is parsed by the python_parser.py to create reg_defines_{project_name}.py, which is a project specific python library containing the register map. So that the HW tests can reference the register by name instead of hard-coding address values.
+
+6. Program the FPGA with the desired bit file. The following assumes that you are running impact in batch mode.
+<pre>
+[root@nf-test109 reference_switch_lite]# cd $NF_ROOT 
+[root@nf-test109 NetFPGA-10G-live]# cd tools/scripts/
+[root@nf-test109 scripts]# ./impact_run.sh ../../projects/reference_switch_lite/bitfiles/reference_switch_lite.bit 
+</pre>
+
+7. Check if the bit file is loaded
+<pre>
+[root@nf-test109 scripts]# lspci –d *:4244 –vxx
+</pre>
+If you don't see the device, you need to reprogram the FPGA.
+
+8. Run <tt>dmesg</tt> to confirm if the driver is properly loaded. If properly loaded, you should see nf10 device ready. 
+ 
 Section 2 - Test directory file structure
 ==========================================
 
@@ -190,7 +240,7 @@ export LD_LIBRARY_PATH=${NF_ROOT}/lib/java/NetFPGAFrontEnd/bin:${LD_LIBRARY_PATH
 "nf3","192.168.203.1"
 </pre>
 
-5.Make sure you do a <tt>make</tt> on the <tt>NetFPGA-10G-live/tools/lib</tt> so that the shared library (<tt>nf10_lib.so</tt>) is created. This important for running tests for reference_switch and reference_switch_lite.
+5.Make sure you do a <tt>make hwtestlib</tt> on the <tt>NetFPGA-10G-live/</tt> so that the shared library (<tt>nf10_lib.so</tt>) is created. This important for running HW tests.
 
 6.Check if your hardware connections are intact.
 
