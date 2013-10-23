@@ -93,22 +93,15 @@ Section 2 - Test directory file structure
 
 The following shows the tree structure of the test folder.
 <pre>
-test
-├── connections
-│   ├── conn
-│   └── crossover
-├── global
-│   └── setup
-├── hw_external_crossover
-│   └── run.py
-├── hw_external_payload
-│   └── run.py
-├── hw_loopback_maxsize
-│   └── run.py
-├── hw_loopback_minsize
-│   └── run.py
-├── hw_loopback_random
-│   └── run.py
+ test
+    ├── both_learning_sw
+    │   └── run.py
+    ├── both_simple_broadcast
+    │   └── run.py
+    ├── connections
+    │   └── conn
+    └── global
+        └── setup
 </pre>
 
 2.<tt>connections</tt> is the connections folder, where connections file for the project can be placed.
