@@ -9,9 +9,10 @@ Move into the corresponding
 </pre>
 
 Run the Make file and you will get the executable.
+<pre>
 [root@nf-test109 register_monitor]# make
-
-use watch ./{executable_name}  to monitor the system.
+</pre>
+use watch to monitor the system.
 <pre>
 [root@nf-test109 register_monitor]# watch ./switch_lite_regs
 </pre>
