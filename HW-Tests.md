@@ -6,7 +6,14 @@ Section 1 - System Requirements
 
 **Hardware requirements**
 
-You should have a fully functional NetFPGA-10G machine. Please refer to the Getting started guide for more help.
+You should have a fully functional NetFPGA-10G machine. Please refer to the Getting started guide for more help. The following are the components required for doing the HW tests along with a NetFPGA-10G card and 10G NIC card.
+
+![](fiber_transceivers.jpg)
+
+While doing the HW Tests users have to be very careful in getting the connections right. Else the test won't pass and will report an error. Following guidelines are suggested but many more can be included.
+
+1. Ensure that the SFP+ transceviers are properly connected to the SFP+ cage of the NetFPGA board.
+2. Check if the fiber connections are intact. Take proper precautions and handle the fiber with care, as any damage to them can result in failed tests.
 
 **Software requirements**
 
@@ -57,6 +64,18 @@ This reg_defines.h is parsed by the python_parser.py to create reg_defines_{proj
 [root@nf-test109 scripts]# ./impact_run.sh ../../projects/reference_switch_lite/bitfiles/reference_switch_lite.bit 
 </pre>
 
+* This section assumes that you are using impact in GUI mode.
+Program the FPGA with the desired bitfile by running impact
+<pre>
+source /your/xilinx/path/for/settings64.sh
+impact
+</pre>
+PCI rescanning for loading the configuration
+<pre>
+cd NetFPGA-10G-live/tools/scripts
+./pci_rescan_run.sh
+</pre> 
+
 7. Check if the bit file is loaded
 <pre>
 [root@nf-test109 scripts]# lspci –d *:4244 –vxx
@@ -93,7 +112,7 @@ test
 </pre>
 
 2.<tt>connections</tt> is the connections folder, where connections file for the project can be placed.
-A connection file specifies how the network interfaces are physically connected. The connection file is formatted with one connection per line, where the connection is specified by <tt>nfX:ethY</tt>, denoting that the interface <tt>nfX</tt> should be physically connected to <tt>ethY</tt>. For example for internal loopback, for all the <tt>nfX</tt> interfaces are connected to each other, the corresponding <tt>conn</tt> file will have the following configuration.
+A connection file specifies how the network interfaces are physically connected. The connection file is formatted with one connection per line, where the connection is specified by <tt>nfX:ethY</tt>, denoting that the interface <tt>nfX</tt> should be physically connected to <tt>ethY</tt>.<tt>nfX</tt> are the interfaces of NetFPGA and <tt>ethY</tt> are the interfaces of 10G NIC. For example for internal loopback, for all the <tt>nfX</tt> interfaces are connected to each other, the corresponding <tt>conn</tt> file will have the following configuration.
 
 <pre>
 nf0:nf0
@@ -101,6 +120,21 @@ nf1:nf1
 nf2:nf2
 nf3:nf3
 </pre>
+
+![](hw_loopback.jpg)
+
+For tests in reference_switch, reference_switch_lite and reference_router, <tt>nfX</tt> are connnected to <tt>ethX</tt> interfaces, the corresponding <tt>conn</tt> file will have the following configuration.
+
+<pre>
+nf0:eth2
+nf1:eth3
+nf2:
+nf3:
+</pre>
+
+![](hw_crossover.jpg)
+
+**Note**: nf0 is the interface of NetFPGA-10G card closest to the PCIe and nf3 is the farthest from the PCIe. Similarly, eth2 is the interface of 10G-NIC card closest to the PCIe and eth3 is the farthest. Please ensure that you change this according to your system configuration. 
 
 3.<tt>global</tt> is the folder which contains the <tt>setup</tt> script. The script is used to configure the IP address for the interfaces while running the hardware tests. The IP's are hard-coded in this file.
 But the user has to remain concious that they will have to change the file if their interfaces are different(having a different <tt>X</tt> in <tt>ethX</tt>) or if they want to configure different IP address for the interfaces.
@@ -110,46 +144,7 @@ But the user has to remain concious that they will have to change the file if th
 
 5.<tt>run.py</tt> is the executable scripts which runs the test. The  <tt>run.py</tt> calls other functions in the <tt>NFTest</tt> library. It is important to know what arguments needs to be passed to the  <tt>run.py</tt> along with the tests, so that the system can perform the tests as simulation only, hardware only or both.
 
- 
-Section 3- Things to be done before running HW tests
-======================================================
-
-**EDA and SW environment setup.**
-
-* This section assumes that the system is capable of running impact in batch mode (Preferred).
-
-1.To check if your tool chain is capable of running impact in batch mode, do the following.
-<pre>
-source /your/xilinx/path/for/settings64.sh
-impact -batch
-</pre>
-
-* This section assumes that you are using impact in GUI mode.
-
-1.Program the FPGA with the desired bitfile by running impact
-<pre>
-source /your/xilinx/path/for/settings64.sh
-impact
-</pre>
-
-2.PCI rescanning for loading the configuration
-
-<pre>
-cd NetFPGA-10G-live/tools/scripts
-./pci_rescan_run.sh
-</pre> 
-
-
-
-**Hardware and physical connections setup**
-
-While doing the HW Tests users have to be very careful in getting the connections right. Else the test won't pass and will report an error. Following guidelines are suggested but man more can be included.
-
-1. Ensure that the SFP+ transceviers are properly connected to the SFP+ cage of the NetFPGA board.
-2. Check if the fiber connections are intact. Handle the fiber with care as any damage to them can result in failed tests.
-
-
-Section 4- Running the tests
+Section 3- Running the tests
 =============================
 
 1.Make sure the bashrc_addon_NetFPGA_10G is updated in your system. 
@@ -194,7 +189,7 @@ rres2=nf10_lib.regread_expect(SWITCH_OP_LUT_NUM_MISSES_REG(), 0xa)
   - packet loss and barriers related errors
   - reg read errors
 
-Section 5- POINTS TO REMEMBER 
+Section 4- POINTS TO REMEMBER 
 =============================
 1.Set the design environment variables in bashrc (look at the bashrc_addon in the NetFPGA package for details). By default variables assume that the NetFPGA package is installed in root.
 Following are the default contents of the bashrc
