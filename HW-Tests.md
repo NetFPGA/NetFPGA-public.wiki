@@ -6,7 +6,14 @@ Section 1 - System Requirements
 
 **Hardware requirements**
 
-You should have a fully functional NetFPGA-10G machine. Please refer to the Getting started guide for more help.
+You should have a fully functional NetFPGA-10G machine. Please refer to the Getting started guide for more help. The following are the components required for doing the HW tests along with a NetFPGA-10G card and 10G NIC card.
+
+![](fiber_transceivers.jpg)
+
+While doing the HW Tests users have to be very careful in getting the connections right. Else the test won't pass and will report an error. Following guidelines are suggested but many more can be included.
+
+1. Ensure that the SFP+ transceviers are properly connected to the SFP+ cage of the NetFPGA board.
+2. Check if the fiber connections are intact. Take proper precautions and handle the fiber with care, as any damage to them can result in failed tests.
 
 **Software requirements**
 
@@ -93,7 +100,7 @@ test
 </pre>
 
 2.<tt>connections</tt> is the connections folder, where connections file for the project can be placed.
-A connection file specifies how the network interfaces are physically connected. The connection file is formatted with one connection per line, where the connection is specified by <tt>nfX:ethY</tt>, denoting that the interface <tt>nfX</tt> should be physically connected to <tt>ethY</tt>. For example for internal loopback, for all the <tt>nfX</tt> interfaces are connected to each other, the corresponding <tt>conn</tt> file will have the following configuration.
+A connection file specifies how the network interfaces are physically connected. The connection file is formatted with one connection per line, where the connection is specified by <tt>nfX:ethY</tt>, denoting that the interface <tt>nfX</tt> should be physically connected to <tt>ethY</tt>.<tt>nfX</tt> are the interfaces of NetFPGA and <tt>ethY</tt> are the interfaces of 10G NIC. For example for internal loopback, for all the <tt>nfX</tt> interfaces are connected to each other, the corresponding <tt>conn</tt> file will have the following configuration.
 
 <pre>
 nf0:nf0
@@ -101,6 +108,21 @@ nf1:nf1
 nf2:nf2
 nf3:nf3
 </pre>
+
+![](hw_loopback.jpg)
+
+For tests in reference_switch, reference_switch_lite and reference_router, <tt>nfX</tt> are connnected to <tt>ethX</tt> interfaces, the corresponding <tt>conn</tt> file will have the following configuration.
+
+<pre>
+nf0:eth2
+nf1:eth3
+nf2:
+nf3:
+</pre>
+
+![](hw_crossover.jpg)
+
+**Note**: nf0 is the interface of NetFPGA-10G card closest to the PCIe and nf3 is the farthest from the PCIe. Similarly, eth2 is the interface of 10G-NIC card closest to the PCIe and eth3 is the farthest. Please ensure that you change this according to your system configuration. 
 
 3.<tt>global</tt> is the folder which contains the <tt>setup</tt> script. The script is used to configure the IP address for the interfaces while running the hardware tests. The IP's are hard-coded in this file.
 But the user has to remain concious that they will have to change the file if their interfaces are different(having a different <tt>X</tt> in <tt>ethX</tt>) or if they want to configure different IP address for the interfaces.
@@ -138,16 +160,6 @@ impact
 cd NetFPGA-10G-live/tools/scripts
 ./pci_rescan_run.sh
 </pre> 
-
-
-
-**Hardware and physical connections setup**
-
-While doing the HW Tests users have to be very careful in getting the connections right. Else the test won't pass and will report an error. Following guidelines are suggested but man more can be included.
-
-1. Ensure that the SFP+ transceviers are properly connected to the SFP+ cage of the NetFPGA board.
-2. Check if the fiber connections are intact. Handle the fiber with care as any damage to them can result in failed tests.
-
 
 Section 4- Running the tests
 =============================
