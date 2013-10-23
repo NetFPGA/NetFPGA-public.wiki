@@ -212,10 +212,10 @@ Be sure to read the [AXI transaction grammar specification](AXI%20transaction%20
     7760000c, cafebabe, f, -.
 
     # READ  
-    -, -, -, 77600000,  
-    -, -, -, 77600004,  
-    -, -, -, 77600008,  
-    -, -, -, 7760000c. # Never wrap addresses until after WAIT flag!
+    -, -, -, 77600000.  
+    -, -, -, 77600004.  
+    -, -, -, 77600008.  
+    -, -, -, 7760000c. 
 
 ### Transaction results
 
