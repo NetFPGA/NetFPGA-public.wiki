@@ -66,7 +66,12 @@ Send packets to each eth1 with the routing table and arp table entries to route 
 **hw_router_table**
    
 **hw_wrong_destMAC**
-
+Send packets to each interface from an external 10G NIC with MAC addresses that do not match the ports they are received on. Check the counters.
+1. Initialize netfpga hardware.
+2. Send 300 packet with wrong DA with random size from external ethernet port to router port.
+3. Get the drop counter for the router port.
+4. Check that drop counter matches the number of packets send with wrong destination MAC.
+5. Repeat test for other router port.
 
  
  
