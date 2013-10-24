@@ -12,11 +12,6 @@ This page describes restoring PCIE configuration to avoid a host PC reboot. In t
 
 ![](Restore-PCIE-Configuration_1.png)
 
-  4) Run a script file:
-
-    ./pci_save_restore.sh save dma
-    This saves PCIE configuration information in /tmp directory. 
-
   5) Load nf10.ko driver.
 
   6) Test HW configured with the bit image file.
@@ -27,11 +22,13 @@ This page describes restoring PCIE configuration to avoid a host PC reboot. In t
 
   9) Without rebooting a host PC, run a script
 
-    $./pci_save_restore.sh restore dma
-    This restores PCIE configuration as initial configuration. 
+    $./pci_rescan_run.sh
+    This restores PCIE configuration as initial configuration.
 
-  10) Remove nf10.ko driver and load nf10.ko driver. 
+  10) Run 'lspci -d:4244 -vxx'. Find out whether it shows PCIE configuration. If it does not show any PCIE configuration, you need to check DMA core used to generate the bit file.
 
-  11) Test HW.
+  11) Remove nf10.ko driver and load nf10.ko driver.
 
-Now, with the script command of ./pci_save_restore.sh restore dam, a host PC can run a test without reboot after programming the FPGA. 
+  12) Test HW.
+
+Now, the script command of ./pci_rescan_run.sh restores PCIE configuration, and a host PC can run HW test without reboot after programming the FPGA. It is also useful to use a script command of ./impact_run for programming FPGA. This script loads a bit image file and restores PCIE configuration. You can find in [PCIE-Programming](https://github.com/NetFPGA/NetFPGA-public/wiki/PCIE-Programming) how the script can be used.
