@@ -1,12 +1,14 @@
-This section will mainly focus on how to set-up and run hardware tests for reference projects. For clarity let us consider running the tests for reference_nic projects.
-
+This section will mainly focus on the system requirements, setting-up and running hardware tests for reference projects.
 
 Section 1 - System Requirements
 ===================================
 
 **Hardware requirements**
 
-You should have a fully functional NetFPGA-10G machine. Please refer to the Getting started guide for more help. The following are the components required for doing the HW tests:
+* You should have a fully functional NetFPGA-10G machine. Please refer to the [Getting started guide](https://github.com/NetFPGA/NetFPGA-public/wiki/Getting-Started-Guide) and [production test manual] (https://github.com/NetFPGA/NetFPGA-public/wiki/Production%20Test%20Manual) for more help. 
+* Please enable the NetFPGA board for [programming through PCIe](https://github.com/NetFPGA/NetFPGA-public/wiki/PCIE-Programming), this will save a lot of time and makes things easy while running HW tests for different reference projects.
+
+The following are the components required for doing the HW tests:
 
 1. NetFPGA-10G card
 2. 10G NIC card
@@ -28,6 +30,7 @@ The current HW testing infrastructure is Python based.
 <pre>
 git clone https://github.com/NetFPGA/NetFPGA-10G-live.git
 </pre>
+**Note**: Update your bashrc with the bashrc_addon_NetFPGA provided in your clone.
 
 2. Do a make cores.
 <pre>
@@ -39,6 +42,7 @@ git clone https://github.com/NetFPGA/NetFPGA-10G-live.git
 <pre>
 [root@nf-test109 NetFPGA-10G-live]# make hwtestlib
 </pre>
+You can remove the files by doing <tt>make hwtestlibclean</tt> 
 
 4. Build the driver for the NetFPGA 10G board.
 <pre>
@@ -53,6 +57,7 @@ git clone https://github.com/NetFPGA/NetFPGA-10G-live.git
 [root@nf-test109 reference_switch_lite]# make
 [root@nf-test109 reference_switch_lite]# make regs
 </pre>
+You can remove the files by doing <tt>make regsclean</tt>.
 If you want the run the HW tests with the preexisting bitfile provided in the base repo.
 <pre>
 [root@nf-test109 driver]# cd $NF_DESIGN_DIR 
@@ -70,7 +75,7 @@ This reg_defines.h is parsed by the python_parser.py to create reg_defines_{proj
 </pre>
 
 * This section assumes that you are using impact in GUI mode.
-Program the FPGA with the desired bitfile by running impact
+Program the FPGA with the desired bitfile by running impact.
 <pre>
 source /your/xilinx/path/for/settings64.sh
 impact
