@@ -67,13 +67,7 @@ When you do make regs, the Xilinx tool libgen, generates xparameters.h which giv
 This xparameters.h is fed as input to the python file xparameters2regdefines.py, that generates reg_defines.h file which has the complete address map (baseaddress+offfset for each register). This reg_defines.h is used by the register monitoring sw system. 
 This reg_defines.h is parsed by the python_parser.py to create reg_defines_{project_name}.py, which is a project specific python library containing the register map. So that the HW tests can reference the register by name instead of hard-coding address values.
 
-6. Program the FPGA with the desired bit file by running <tt>impact_run.sh</tt> script. The following assumes that you are running impact in batch mode.Check if your tool chain is capable of running impact in batch mode, do the following by running <pre>impact -batch</pre>. If it doesn't support you can try programming via GUI mode or do a re-installation of the Xilinx as suggested in the reference operating system section. We have to create the nf10 device driver.
-<pre>
-[root@nf-test109 reference_switch_lite]# cd $NF_ROOT 
-[root@nf-test109 NetFPGA-10G-live]# cd projects/reference_nic/sw/host/driver/
-[root@nf-test109 driver]# make
-</pre>
-We had to create the nf10 driver because the script impact_run.sh will remove the driver if already loaded, program the FPGA, does a PCI rescan and inserts the nf10 driver again.
+6. Program the FPGA with the desired bit file by running <tt>impact_run.sh</tt> script. The following assumes that you are running impact in batch mode.Check if your tool chain is capable of running impact in batch mode, do the following by running <pre>impact -batch</pre>. If it doesn't support you can try programming via GUI mode or do a re-installation of the Xilinx as suggested in the reference operating system section. The script impact_run.sh will remove the driver if already loaded, program the FPGA, does a PCI rescan and inserts the nf10 driver again.
 <pre>
 [root@nf-test109 driver]# cd $NF_ROOT 
 [root@nf-test109 NetFPGA-10G-live]# cd tools/scripts/
