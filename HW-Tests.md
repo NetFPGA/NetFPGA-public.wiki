@@ -73,10 +73,9 @@ This reg_defines.h is parsed by the python_parser.py to create reg_defines_{proj
 [root@nf-test109 NetFPGA-10G-live]# cd projects/reference_nic/sw/host/driver/
 [root@nf-test109 driver]# make
 </pre>
-
 We had to create the nf10 driver because the script impact_run.sh will remove the driver if already loaded, program the FPGA, does a PCI rescan and inserts the nf10 driver again.
 <pre>
-[root@nf-test109 reference_switch_lite]# cd $NF_ROOT 
+[root@nf-test109 driver]# cd $NF_ROOT 
 [root@nf-test109 NetFPGA-10G-live]# cd tools/scripts/
 [root@nf-test109 scripts]# ./impact_run.sh ../../projects/reference_switch_lite/bitfiles/reference_switch_lite.bit 
 </pre>
