@@ -80,7 +80,7 @@ Program the FPGA with the desired bitfile by running impact.
 source /your/xilinx/path/for/settings64.sh
 impact
 </pre>
-PCI rescanning for loading the configuration
+PCI rescanning for loading the configuration. More details [here](https://github.com/NetFPGA/NetFPGA-public/wiki/Restore-PCIE-Configuration)
 <pre>
 cd NetFPGA-10G-live/tools/scripts
 ./pci_rescan_run.sh
@@ -166,6 +166,7 @@ Tests are run using the <tt>nf_test.py</tt> command followed by the arguments in
 For instance : <tt>./nf_test.py hw_--major loopback --minor maxsize</tt> .
 For a complete list of arguments type <tt>nf_test.py --help</tt>
 
+You can also use the [register monitoring system](https://github.com/NetFPGA/NetFPGA-public/wiki/Register-Monitoring-System) to view the contents of the register and how it is affected by running a specific test.
 
 The HW tests have been updated to include the regread_expect functionality. 
 
