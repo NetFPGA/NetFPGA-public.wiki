@@ -1,8 +1,8 @@
-The register monitoring system is used to monitor the status of the registers while running the HW tests.
-Each of the reference projects will have the corresponding sw register monitoring system inside the <pre>sw/host/register_monitor/</pre> folder.
-Once you have the system ready to run the HW tests as mentioned here, you can proceed with the following
+The register monitoring system is used to monitor the status of the registers in the oputput port lookup of the projects while running the HW tests. Currently register infrastructure for the output port lookup is available for reference_switch, reference_switch_lite and reference_router projects.The register monitoring system is currently not available for reference_nic project as its design is simple and it doesn't have any registers in the output port lookup, but we will be adding registers in the future. 
 
-Move into the corresponding  
+The register monitoring system can be found inside the <tt>sw/host/register_monitor/</tt> folder.Once you have the system ready to run the HW tests as mentioned here, you can proceed with the following
+
+Move into the corresponding project's register_monitor folder  
 <pre>
 [root@nf-test109 ~]# cd $NF_DESIGN_DIR
 [root@nf-test109 reference_switch_lite]# cd sw/host/register_monitor/
