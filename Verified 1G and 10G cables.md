@@ -39,5 +39,5 @@ We have tested NetFPGA-10G card with the following Third-Party device.
 **Manufacturer and Part Number**
 
 ## 10G
-* Myricom 10G-PCIE2-8B2-2S NIC Dual Port NIC, available [http://stordis.com/catalogue/product/s=myricom-10gpcie28b22s](here).
-* [http://ark.intel.com/products/series/32609](http://ark.intel.com/products/series/32609)
+* Myricom 10G-PCIE2-8B2-2S NIC Dual Port NIC, available [[here|http://stordis.com/catalogue/product/s=myricom-10gpcie28b22s]].
+* [[Intel® 82599|http://ark.intel.com/products/series/32609]]
