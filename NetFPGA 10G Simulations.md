@@ -180,25 +180,27 @@ git clone https://github.com/NetFPGA/NetFPGA-10G-live.git
 
 2. Do a make cores.
 <pre>
-[root@nf-test109 ~]# cd $NF_ROOT 
-[root@nf-test109 NetFPGA-10G-live]# make cores 
+# cd $NF_ROOT 
+# make cores 
 </pre>
 
 3. Do a Make on the HW Test library that creates a shared library which is used by the python infrastructure to access the registers.
 <pre>
-[root@nf-test109 NetFPGA-10G-live]# make hwtestlib
+# make hwtestlib
 </pre>
 You can remove the files by doing <tt>make hwtestlibclean</tt> 
 
-<div style="background-color: transparent;">Tests are run using the nf_test.py command, inside the <tt>~/NetfPGA-10G-live/tools/bin</tt> directory. When running a test, the test mode (sim or hw) must be specified. Optional parameters include
+4. Tests are run using the nf_test.py command, inside the <tt>~/NetfPGA-10G-live/tools/bin</tt> directory. When running a test, the test mode (sim or hw) must be specified. Optional parameters include
 <pre>
 --major &lt;string&gt;
 --minor &lt;string&gt;
 </pre>
-For instance: <cd ~/NetFPGA-10G-live/tools/bin></tt><br/><tt>./nf_test.py sim --major loopback --minor minsize --isim</tt> <br />
-For a complete listing of arguments, call nf_test.py --help</div>
+For instance: <br />
+<tt>cd ~/NetFPGA-10G-live/tools/bin</tt><br />
+<tt>./nf_test.py sim --major loopback --minor minsize --isim</tt> <br />
+For a complete list of arguments, call <tt>./nf_test.py --help</tt></div>
 
-The simulation includes two simulation targets:
+5. The simulation includes two simulation targets:
 
 * <tt>./nf_test.py sim --major .... --minor .... --isim</tt> will run a non-interactive simulation, controlled by hw/nf10/noninteractive_sim.tcl, with results checked automatically by nf10_sim_reconcile_axi_logs.py.
 * <tt>./nf_test.py sim --major .... --minor .... --isim --gui</tt> will start an interactive session under the control and inspection of the user. nf10_sim_reconcile_axi_logs.py is still run, but not until after the GUI closes. The user may, of course, manually run this script before then.
