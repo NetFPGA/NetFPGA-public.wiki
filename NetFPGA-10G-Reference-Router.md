@@ -224,3 +224,7 @@ _Note: Actually, the reference router is not able to support the fully 40G line 
 
 ### CAM generation
 All the information could be found [here](https://github.com/NetFPGA/NetFPGA-10G-live/blob/master/lib/hw/std/pcores/nf10_router_output_port_lookup_v1_00_a/README).
+
+### Testing
+
+Each projects has some features that are verified by doing [Simulation tests](https://github.com/NetFPGA/NetFPGA-public/wiki/NetFPGA%2010G%20Simulations) and [HW tests](https://github.com/NetFPGA/NetFPGA-public/wiki/HW-Tests). The test infrastructure is based on the python. You can find the tests inside the <tt>projects/{project_name}/test</tt> folder.
