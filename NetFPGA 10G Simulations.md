@@ -169,11 +169,28 @@ NB: Packet arrival time, any bubbles within a packet (_i.e._ cycles where TVALID
 
 **Before running the simulation, Do not forget to:**
 * source the Xilinx tool: <tt>source /{_yourXilinxpath_}/setting64.sh</tt>
-* do <tt>make</tt> inside <tt>~/NetFPGA-10G-live/tools/lib</tt> directory
 * make sure the bashrc_addon_NetFPGA_10G is updated in your system. Check if all variables are set in the right path. Try to run <tt>echo $NF_ROOT</tt> and <tt>echo $NF_DESIGN_DIR</tt> and check if your directories are correct.
 * check if the pyhton files are in the proper modes (executables). If not when you run the simulation tests, it will give you a "permission denied" error (change the permissions with: <tt>chmod +x {_filename_}</tt>).
 
-<div style="background-color: transparent;">Tests are run using the nf_test.py command, inisde the <tt>~/NetfPGA-10G-live/tools/bin</tt> directory. When running a test, the test mode (sim or hw) must be specified. Optional parameters include
+1. Make sure you clone the latest version of the NetFPGA package. Please ensure that you have the necessary packages installed. The current simulation and hardware testing infrastructure is Python based.
+<pre>
+git clone https://github.com/NetFPGA/NetFPGA-10G-live.git
+</pre>
+**Note**: Update your bashrc with the bashrc_addon_NetFPGA provided in your clone.
+
+2. Do a make cores.
+<pre>
+[root@nf-test109 ~]# cd $NF_ROOT 
+[root@nf-test109 NetFPGA-10G-live]# make cores 
+</pre>
+
+3. Do a Make on the HW Test library that creates a shared library which is used by the python infrastructure to access the registers.
+<pre>
+[root@nf-test109 NetFPGA-10G-live]# make hwtestlib
+</pre>
+You can remove the files by doing <tt>make hwtestlibclean</tt> 
+
+<div style="background-color: transparent;">Tests are run using the nf_test.py command, inside the <tt>~/NetfPGA-10G-live/tools/bin</tt> directory. When running a test, the test mode (sim or hw) must be specified. Optional parameters include
 <pre>
 --major &lt;string&gt;
 --minor &lt;string&gt;
