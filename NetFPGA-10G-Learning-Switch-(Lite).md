@@ -40,7 +40,11 @@ In the main datapath, the first module a packet passes through is the Input Arbi
 
 The Tx queues are analogous to the Rx queues and they send packets out of the IO ports instead of receiving.
 
-### Testing Hardware
+### Testing
+
+Each projects has some features that are verified by doing [Simulation tests](https://github.com/NetFPGA/NetFPGA-public/wiki/NetFPGA%2010G%20Simulations) and [HW tests](https://github.com/NetFPGA/NetFPGA-public/wiki/HW-Tests). The test infrastructure is based on the python. You can find the tests inside the <tt>projects/{project_name}/test</tt> folder.
+
+### Testing hardware using two or more machines
 To run the test, you need two machines, A and B. Let's say Machine A is equipped with NetFPGA and Machine B is equipped with a third-party 10G dual-port NIC.
 
 Download the reference_switch bitfile from projects/reference_switch/bitfiles/reference_switch.bit. (Refer to Production Test Manual if you don't know how to download the bitfile and/or not setup JTAG cable yet.)
