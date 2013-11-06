@@ -39,6 +39,5 @@ or
 
 **Before running the simulation, Do not forget to:**
 * source the Xilinx tool: <tt>source /{_yourXilinxpath_}/setting64.sh</tt>
-* do <tt>make</tt> inside <tt>~/NetFPGA-10G-live/tools/lib</tt> directory
 * make sure the bashrc_addon_NetFPGA_10G is updated in your system. Check if all variables are set in the right path. Try to run <tt>echo $NF_ROOT</tt> and <tt>echo $NF_DESIGN_DIR</tt> and check if your directories are correct.
 * check if the pyhton files are in the proper modes (executables). If not when you run the simulation tests, it will give you a "permission denied" error (change the permissions with: <tt>chmod +x {_filename_}</tt>).
