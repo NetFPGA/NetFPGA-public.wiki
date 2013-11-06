@@ -68,7 +68,9 @@ In addition to the PCIe interface (in the DMA block), there are two additional c
 
 The 10G NIC on NetFPGA is similar to other NICs. In the following sections, we will show how to run a iperf test between NetFPGA and another machine.
 
-### Testing Hardware
+Each projects has some features that are verified by doing [Simulation tests](https://github.com/NetFPGA/NetFPGA-public/wiki/NetFPGA%2010G%20Simulations) and [HW tests](https://github.com/NetFPGA/NetFPGA-public/wiki/HW-Tests). The test infrastructure is based on the python. You can find the tests inside the <tt>projects/{project_name}/test</tt> folder.
+
+### Testing Hardware using two or more machines
 
 To run the test, you need two machines, A and B. Let's say Machine A is equipped with NetFPGA and Machine B is equipped with a third-party 10G NIC.
 
