@@ -205,6 +205,8 @@ For a complete list of arguments, call <tt>./nf_test.py --help</tt></div>
 * <tt>./nf_test.py sim --major .... --minor .... --isim</tt> will run a non-interactive simulation, controlled by hw/nf10/noninteractive_sim.tcl, with results checked automatically by nf10_sim_reconcile_axi_logs.py.
 * <tt>./nf_test.py sim --major .... --minor .... --isim --gui</tt> will start an interactive session under the control and inspection of the user. nf10_sim_reconcile_axi_logs.py is still run, but not until after the GUI closes. The user may, of course, manually run this script before then.
 
+6. If you want to clean your directory from the simulation results, do a <tt>make simclean<tt/> inside the <tt>~/NetFPGA-10G-live/projects/{your_project}/test<tt/>
+
 ## AXI4-Lite stimuli in simulations
 
 The pcore nf10_axi_sim_transactor is provided for performing simple register reads and writes via the AXI interconnect. It is written to be ignored during synthesis, and is therefore safe to include in all designs permanently.
