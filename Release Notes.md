@@ -1,3 +1,27 @@
+## _NetFPGA 10G v5.0_
+* Integrated test infrastructure with both_major_minor tests:
+  - We have a integrated test infrastructure for reference_nic, reference_switch and reference_switch_lite projects. 
+
+   wiki for simulation infrastructure:
+   https://github.com/NetFPGA/NetFPGA-public/wiki/NetFPGA-10G-Simulations
+
+   wiki for HW test infrastructure:
+   https://github.com/NetFPGA/NetFPGA-public/wiki/HW-Tests
+
+* HW tests for reference router:
+  - We have added hardware tests for the reference_router project.
+
+   wiki for router tests:
+   https://github.com/NetFPGA/NetFPGA-public/wiki/Tests-for-reference-router
+
+* Register monitoring system:
+  - The register monitoring system is used to monitor the status of the registers of the output port lookup module while running the HW tests.Currently the Register monitoring system is available for reference_switch, reference_switch_lite and reference_router.
+
+   wiki for register monitoring system:
+   https://github.com/NetFPGA/NetFPGA-public/wiki/Register-Monitoring-System
+
+
+
 ## _NetFPGA 10G v4.9_
 This is a major release in the series of releases for the NetFPGA-10G beta community. It has the following new features:
 
