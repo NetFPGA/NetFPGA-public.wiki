@@ -9,7 +9,20 @@
    https://github.com/NetFPGA/NetFPGA-public/wiki/HW-Tests
 
 * HW tests for reference router:
-  - We have added hardware tests for the reference_router project.
+  - We have added the following hardware tests for the reference_router project.
+
+    hw_badipchksum_packet  
+hw_lpm_generic  
+hw_nonip_packet       
+hw_router_table
+hw_invalidttl_packet   
+hw_lpm_misses  
+hw_nonipv4_packet     
+hw_wrong_destMAC
+hw_arp_misses  
+hw_ipdestfilter_hit    
+hw_lpm_nexthop  
+hw_packet_forwarding
 
    wiki for router tests:
    https://github.com/NetFPGA/NetFPGA-public/wiki/Tests-for-reference-router
