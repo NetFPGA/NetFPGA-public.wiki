@@ -172,6 +172,12 @@ Building and simulating under Cygwin is not officially supported, but it known t
   * There is some conflict between bash (at least) and the simulation executable - possibly something to do with the process environment (such as Unix paths in $PATH). $(SIM_CMD) needs to be tweaked such that the simulator is launched in a CMD environment.
   * Whereas earlier versions of EDK simgen produced build scripts named *.sh, irrespective of OS — and despite EDK 13.1 documentation to the contrary — simgen produces *.cmd scripts under NT EDK 13.x. Any references to such scripts need to be set appropriately, depending on the build environment.
 
+**Q: How to insert a new pcore or user defined Pcore into the NetFPGA infrastructure?**
+
+A: Please refer to "section 7 implementation" on the [presentation](https://docs.google.com/file/d/0B4EuVzA5UdPRN1dZY25OM253SVk/edit?usp=sharing), that gives some details about inserting modules in EDK environment.
+Try to download the presentation (ctrl+s), if it has difficulty loading.
+If you have your module and is axi compliant, it is well and good. Else if you want to start your pcore/module from scratch using this script. 
+
 **Part 3 NetFPGA-10G Hardware**
 
 **Q: I get strange behaviour, e.g. the production test fails on a card that should be good. The system runs very hot.**
