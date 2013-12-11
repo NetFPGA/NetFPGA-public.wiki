@@ -36,7 +36,7 @@ Every time a new PCORE is created and added to a project, there are some simple 
 
    <tt>PARAMETER NAME_OFFSET = 0x0, DT = std_logic_vector, BUS = S_AXI, ASSIGNMENT = CONSTANT, TYPE = NON_HDL</tt>
 
- where <tt>NAME</tt> represent the name of your register. Remember to assign the correct offset to the register accordingly to the Verilog code.
+ where <tt>NAME</tt> represent the name of your register. Remember to assign the correct offset to the parameter accordingly to the Verilog code.
 
 2. Write the SW Driver for the PCORE you are working on.
    Remember to add  in the TCL file, all the registers you want to be included in the reg_defines.h.
