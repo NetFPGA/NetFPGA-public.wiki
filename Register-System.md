@@ -24,6 +24,36 @@ The register address is calculated as: _**Register address (RA) = BA + RO**_
 
 So, the purpose of the register system is to collect this base address and register offset information and provide them as software accessible C/C++ code files. The next section provides instructions for users and developers on using the register system and providing relevant register (offset) information in the form of a driver/library respectively.
 
+
+## Step required to obtain the reg_defines.h:
+
+
+EDK provides a complete infrastructure to get this. Please refer to the external references for more details on how it is done. 
+
+Every time a new PCORE is created and added to a project, there are some simple steps that are required in order to expose the registers in the reg_defines.h file:
+
+1. Specify the offset of the register in the MPD file of the PCORE in this way,:
+
+   <tt>PARAMETER NAME_OFFSET = 0x0, DT = std_logic_vector, BUS = S_AXI, ASSIGNMENT = CONSTANT, TYPE = NON_HDL</tt>
+
+ where <tt>NAME</tt> represent the name of your register.
+
+2. Write the SW Driver for the PCORE you are working on.
+   Remember to add  in the TCL file, all the registers you want to be included in the reg_defines.h.
+
+   Take as example the [nf10_switch_v1_00_a](https://github.com/NetFPGA/NetFPGA-10G-live/tree/master/lib/sw/std/drivers/nf10_switch_v1_00_a) driver and the [nf10_switch_output_port_lookup](https://github.com/NetFPGA/NetFPGA-10G-live/tree/master/lib/hw/std/pcores/nf10_switch_output_port_lookup_v1_00_a) PCORE. 
+
+   go in the <tt>projects/project_name/hw</tt> and run the following in the command line:
+
+   <tt>make regs</tt>
+
+
+   When you do make regs, the Xilinx tool libgen, generates xparameters.h which gives a register map of the design (contains the base address and the offset).
+This xparameters.h is fed as input to the python file xparameters2regdefines.py, that generates reg_defines.h file which has the complete address map (baseaddress+offfset for each register).
+
+   Finally the reg_defines.h file is created in <tt>projects/project_name/sw/host </tt>
+
+
 ## Workflow
 
 For Users': [Using the Register System](Using-the-Register-System)
