@@ -178,13 +178,13 @@ git clone https://github.com/NetFPGA/NetFPGA-10G-live.git
 </pre>
 **Note**: Update your bashrc with the bashrc_addon_NetFPGA provided in your clone.
 
-2. Do a make cores.
+2. Do a make cores inside <tt>~/NetfPGA-10G-live/</tt> directory.
 <pre>
 # cd $NF_ROOT 
 # make cores 
 </pre>
 
-3. Do a Make on the HW Test library that creates a shared library which is used by the python infrastructure to access the registers.
+3. Do a make inside <tt>~/NetfPGA-10G-live/</tt> directory for the HW Test library that creates a shared library which is used by the python infrastructure to access the registers.
 <pre>
 # make hwtestlib
 </pre>
