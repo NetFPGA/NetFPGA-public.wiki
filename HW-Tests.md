@@ -163,7 +163,7 @@ Tests are run using the <tt>nf_test.py</tt> command followed by the arguments in
 * -- major &lt;string&gt;
 * -- minor &lt;string&gt;
 
-For instance : <tt>./nf_test.py hw--major loopback --minor maxsize</tt> .
+For instance : <tt>./nf_test.py hw --major loopback --minor maxsize</tt> .
 For a complete list of arguments type <tt>nf_test.py --help</tt>
 
 You can also use the [register monitoring system](https://github.com/NetFPGA/NetFPGA-public/wiki/Register-Monitoring-System) to view the contents of the register and how it is affected by running a specific test.
