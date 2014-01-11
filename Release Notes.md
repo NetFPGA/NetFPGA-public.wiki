@@ -1,4 +1,47 @@
-## _NetFPGA 10G v5.0_
+## _NetFPGA 10G v5.0.1_
+
+* HW tests for reference router:
+  - Following are the tests for reference_router.
+
+   both_badipchksum_packet  
+both_lpm_generic  
+both_nonip_packet       
+both_router_table
+both_invalidttl_packet   
+both_lpm_misses  
+both_nonipv4_packet     
+both_wrong_destMAC
+both_arp_misses  
+both_ipdestfilter_hit    
+both_lpm_nexthop  
+both_packet_forwarding
+
+   wiki for router tests:
+   https://github.com/NetFPGA/NetFPGA-public/wiki/Tests-for-reference-router
+
+   wiki for simulation infrastructure:
+   https://github.com/NetFPGA/NetFPGA-public/wiki/NetFPGA-10G-Simulations
+
+   wiki for HW test infrastructure:
+   https://github.com/NetFPGA/NetFPGA-public/wiki/HW-Tests
+
+*  Updated the Makefiles of reference projects:
+  - to remove residual files when doing a "make clean".
+  - renaming the bitfiles in accordance with the name of the project.
+
+   wiki for register monitoring system:
+   https://github.com/NetFPGA/NetFPGA-public/wiki/Register-Monitoring-System
+
+*  Updated xparam2regdefines.py to remove the "_OFFSET" suffix in the register names. Also updated the software monitoring system files to keep them in sync with the changes.
+
+*  Driver fixes and updates:
+  - removed libnl source code (from nic_oped contrib project). As modern OS have their own libnl packages (for Fedora it's called libnl3). It can be installed by yum install libnl3.
+  - removed the copy of driver files in reference_nic_1g.
+  - updated nic_oped driver to support kernel 3.12.5.
+  - removed unused attributes of nf10driver.c in reference_nic driver.
+
+
+## _NetFPGA 10G v5.0.0_
 * Integrated test infrastructure with both_major_minor tests:
   - We have a integrated test infrastructure for reference_nic, reference_switch and reference_switch_lite projects. 
 
