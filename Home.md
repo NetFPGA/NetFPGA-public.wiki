@@ -8,6 +8,7 @@ The NetFPGA-10G Platform is fully documented on this wiki and we hope you find i
   * [Frequently Asked Questions](wiki/Frequent-Asked-Questions)
   * [Code Base Organization and Use](wiki/Code-Base-Organization-and-Use)
   * [Projects](wiki/Projects) and [Project Tracking](wiki/Project-Tracking)
+  * [NetFPGA-10G Reference Pipeline] (wiki/NetFPGA-10G-Reference-pipeline)
   * [IP Library](wiki/IP-Library)
   * [Standard IP Interfaces](wiki/Standard-IP-Interfaces)
   * Running [NetFPGA 10G Simulations](wiki/NetFPGA%2010G%20Simulations)
