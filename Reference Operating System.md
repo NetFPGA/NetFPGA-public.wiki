@@ -1,6 +1,6 @@
 # Introduction
 
-NetFPGA-10G development should be possible on any Linux distribution which supports the [Xilinx ISE Design Suite](http://www.xilinx.com/products/design-tools/ise-design-suite/). We currently build under 13.2. Xilinx provides a list of officially-supported Linux distributions for ISE Design Suite 13.2 [here](http://www.xilinx.com/support/documentation/sw_manuals/xilinx13_2/irn.pdf).
+NetFPGA-10G development should be possible on any Linux distribution which supports the [Xilinx ISE Design Suite](http://www.xilinx.com/products/design-tools/ise-design-suite/). We currently build under 13.4. Xilinx provides a list of officially-supported Linux distributions for ISE Design Suite 13.4 [here](http://www.xilinx.com/support/documentation/sw_manuals/xilinx13_2/irn.pdf).
 
 We have adopted** [Fedora](http://fedoraproject.org/) 14 (x86_64)** as our reference operating system for software development with NetFPGA-10G. Install images for Fedora are available from [mirrors.fedoraproject.org](http://mirrors.fedoraproject.org/publiclist/Fedora/14/x86_64/). We adopted this Linux distribution as our reference operating system because it has a modern Linux kernel with features required by the NetFPGA-10G Network Interface driver.
 
@@ -8,37 +8,30 @@ We are providing this guide to setting up a Fedora 14 machine for NetFPGA-10G de
 
 # Installing Fedora 14
 
-  * Choose a mirror server near you from those listed on mirrors.fedoraproject.org
-  * Navigate to fedora/linux/releases/14/Fedora/x86_64/iso/
-  * Download the 3.3GB DVD ISO installation image (Fedora-14-x86_64-DVD.iso)
-  * Burn the image to blank DVD and boot your PC from it
-
+  * Choose a mirror server near you from those listed on mirrors.fedoraproject.org  
+  * Navigate to fedora/linux/releases/14/Fedora/x86_64/iso/  
+  * Download the 3.3GB DVD ISO installation image (Fedora-14-x86_64-DVD.iso)  
+  * Burn the image to blank DVD and boot your PC from it  
   * Be sure to enable "Software Development" in the "Tasks" list during the installation as shown below - this ensures that essential development tools are installed  
-![](refos_install_tasksel.png)
-  * Complete the installation and add any device drivers that are required to make your system usable
-
-  * Disable SELinux as it interferes with Xilinx tools
-
+![](refos_install_tasksel.png)  
+  * Complete the installation and add any device drivers that are required to make your system usable.
+  * Disable SELinux as it interferes with Xilinx tools. Edit /etc/sysconfig/selinux  
+       `# vim /etc/sysconfig/selinux`  
+    and set the value of SELINUX to disabled. 
+  * Configure gdm to allow root login. To do this, comment the following line (prepending a #):
+       `auth required pam_succeed_if.so user != root quiet`  
+    in the following files.
 ```
-       vi /etc/sysconfig/selinux 
+       # vim /etc/pam.d/gdm 
+       # vim /etc/pam.d/gdm-password 
+       # vim /etc/pam.d/gdm-fingerprint 
 ```
-       and set the value of SELINUX to disabled.
-  * Configure gdm to allow root login,to do this comment the line
+  * After this, logout and login as root. A warning message pops up indicating the vulnerabilities of providing a root login in the gdm. Accept this message.
+  * Delete the user account.
 ```
-       auth required pam_succeed_if.so user != root quiet
+       # userdel <username>
 ```
-       in the following files by placing a # operator before.
-```
-       vim /etc/pam.d/gdm 
-       vim /etc/pam.d/gdm-password 
-       vim /etc/pam.d/gdm-fingerprint 
-```
-  * After this Logout and login as root. A warning message pops up indicating the vulnerabilities of               
-       providing a root login in the gdm. Accept this. Delete the user account.
-```
-       userdel <username>
-```
-  * Configure services disable those not required and enable those required.
+  * Configure services disabling those not required and enabling those required.
 ```
        chkconfig abrtd off 
        chkconfig avahi-daemon off 
@@ -55,14 +48,12 @@ We are providing this guide to setting up a Fedora 14 machine for NetFPGA-10G de
        chkconfig network on 
 ```
   * Tweak all network interface configuration files /etc/sysconfig/network-scripts/ifcfg-*:
-
 ```
        set NM_CONTROLLED to no
        set ONBOOT to yes
 ```
-  * Disable IPv6
+  * Disable IPv6. Edit /etc/sysctl.conf adding the line:
 ```
-       Add to /etc/sysctl.conf: 
        # Disable ipv6 altogether
        net.ipv6.conf.all.disable_ipv6=1
 ```
@@ -77,7 +68,7 @@ proxy=http://_(proxy address)_:_(port number)_/
 
 First step is to do 
 ```
-       yum update
+       # yum update
 ```
 
 Install the following mandatory packages.
