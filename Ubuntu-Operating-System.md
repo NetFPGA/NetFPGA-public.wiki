@@ -60,6 +60,7 @@ Install the following mandatory packages.
 | scapy | apt-get install scapy | NetFPGA-10G simulations
 | xterm | apt-get install xterm | used for isim simulation |
 | fxload | apt-get install fxload | used for Xilinx JTAG programming cable |
+| linux-source | apt-get install linux-source | used for compiling linux modules |
 
 ```
        # apt-get install libxp6 emacs libdb-java-dev libnet1-dev iperf screen vnc4server mplayer libmotif-dev
