@@ -10,6 +10,6 @@ After cloning NetFPGA10G-live, follow below steps to set up environments for RLD
 
 2. Extract the downloaded file at the same directory.
 
-3. Make a directory xilinx.
+3. Do a Make a directory xilinx, to patch the files for our design requirements.
 
 4. Copy all verilog files in ./XAPP852/verilog/ to xilinx directory.
