@@ -12,6 +12,13 @@ Please add the release version used in testing
         <td><b>Notes</b></td>
     </tr>
     <tr>
+       <td><a href="http://www.dell.com/us/business/p/precision-t7600/pd.aspx?c=us&cs=04&l=en&s=bsd&~ck=mn">Dell Precision T7600</a></td>
+      <td>Dell A07 rev 4.6</td>
+      <td>USC Information Sciences Institute</td>
+      <td>Tested in February 2014 on RHEL 5.8<br>Production tests pass, but FPGA LED2 does not <br>light up.  In PCIe hosted mode, QDRII error is reported.  NetFPGA-10G board might be at fault.</td>
+    </tr>
+
+    <tr>
        <td><a href="http://h10010.www1.hp.com/wwpc/us/en/sm/WF05a/15351-15351-3328412-241644-3328421-4091396.html?dnr=1&jumpid=reg_R1002_USEN">HP ProLiant DL165 G7</a></td>
       <td> No BIOS information</td>
       <td>National Cheng Kung University, Taiwan</td>
