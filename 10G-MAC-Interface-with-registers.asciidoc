@@ -45,24 +45,40 @@ C_BASEADDR: Base address value of the core.
 C_HIGHADDR: High address value of the core.
 
 ## Register map
-
 0X0  : reset counters
+
 0X4  : bad frames counter (from MAC side)
+
 0X8  : good frames counter (from MAC side)
+
 0XC  : bytes send from MAC
+
 0X10 : number of packets enqueued at the rx queues
+
 0X14 : number of bytes enqueued at the rx queues
+
 0X18 : number of packets dequeued at the rx queues
+
 0X1c : number of bytes dequeued at the rx queues
+
 0x20 : number of packets enqueued at the tx queues
+
 0x24 : number of bytes enqueued at the tx queues
+
 0x28 : number of packets dequeued at the tx queues
+
 0x2c : number of bytes dequeued at the tx queues
+
 0x30 : number of packets in the rx queue
+
 0x34 : number of bytes in the rx queue
+
 0x38 : number of packets in the tx queue
+
 0x3c : number of bytes in the rx queue
+
 0x40 : number of packets dropped at the rx queue 
+
 0x44 : number of bytes dropped at the rx queue
 
 ## Description
