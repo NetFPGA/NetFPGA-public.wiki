@@ -24,16 +24,26 @@ AXI4-Stream
 ## Busses
 
 S_AXIS:  Slave AXI4-Stream bus, Variable width
+
 M_AXIS_0:  Master AXI4-Stream bus, Variable width
+
 M_AXIS_1:  Master AXI4-Stream bus, Variable width
+
 M_AXIS_2:  Master AXI4-Stream bus, Variable width
+
 M_AXIS_3:  Master AXI4-Stream bus, Variable width
+
 M_AXIS_4:  Master AXI4-Stream bus, Variable width
+
 S_AXI:  Slave AXI4-Lite
 
 ## Parameters
 
 C_AXIS_DATA_WIDTH: Data width of the AXI4-Stream bus.
+
+C_BASEADDR: Base address value of the core.
+
+C_HIGHADDR: High address value of the core.
 
 ## Register map
 0x0 : RESET_CNTRS_OFFSET 
