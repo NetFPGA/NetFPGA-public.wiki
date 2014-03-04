@@ -87,6 +87,8 @@ This pcore is a combination of Xilinx [XAUI](http://www.xilinx.com/products/ipce
 
 There is one additional AXI4-Stream bus for transmitting bad_frame signal provided by Xilinx 10G MAC. For more information about NetFPGA Standard IP Interfaces, please see [here](Standard-IP-Interfaces).
 
+*Note : The current implementation doesn't have synchronization (for clock domain crossing) for registers which interface with the MAC.*
+
 ## **Licenses**
 
 To build a bistream with this core included, the end-user must obtain a license for the Xilinx 10G MAC. Universities can usually obtain a free license through the Xilinx University Program. Please follow the procedure as described in [Licensing](Licensing).
