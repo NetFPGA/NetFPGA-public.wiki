@@ -1,4 +1,3 @@
-
 ### Description
 
 This RLDRAM Axi stream contrib project uses Xilinx RLDRAM controller as a packet buffer. Figure on below shows configuration of the project. The RLDRAM controller with Axi stream compliant interface is between Output Port Lookup and BRAM Output Queues. The controller stores all packets coming from Output Port Lookup and forwards them to BRAM Output Queues.
@@ -21,7 +20,7 @@ After cloning NetFPGA10G-live, follow below steps to set up environments for RLD
 
 ### Simulation
 
-Before run simulation, users need to download [Micron](http://www.micron.com/) [RLDRAM model](http://download.micron.com/pdf/datasheets/rldram/MT49H16M36A.pdf) from the website. Once the model is downloaded, copy rldram2.v and rldram2_parameter.v to ./NetFPGA-10G/contrib-projects/rldram_stream/hw/nf10/. Then, move to ./NetFPGA-10G-live/tools/bin/ and run the command on below. Users can find more information about the simulation in [NetFPGA-10G simulation page](https://github.com/NetFPGA/NetFPGA-public/wiki/NetFPGA-10G-Simulations).
+Before run simulation, users need to download [Micron](http://www.micron.com/) [RLDRAM model](http://www.micron.com/parts/dram/rldram/mt49h16m36ht-25?source=ps) from the website. Once the model is downloaded, copy rldram2.v and rldram2_parameter.v to ./NetFPGA-10G/contrib-projects/rldram_stream/hw/nf10/. Then, move to ./NetFPGA-10G-live/tools/bin/ and run the command on below. Users can find more information about the simulation in [NetFPGA-10G simulation page](https://github.com/NetFPGA/NetFPGA-public/wiki/NetFPGA-10G-Simulations).
 
      $./nf_test.py sim --major rx --minor dma --isim --rx –gui
 
