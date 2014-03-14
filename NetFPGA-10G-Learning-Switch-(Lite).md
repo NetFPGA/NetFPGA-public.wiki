@@ -9,12 +9,12 @@ projects/reference_switch_lite
 ## IP Cores
 
   * NetFPGA-10G Specific cores
-    * [nf10_10g_interface](10G%20MAC%20Interface)
+    * [nf10_10g_interface](10G-MAC-Interface-with-registers)
+    * [nf10_bram_output_queues](BRAM-Output-Queues-with-registers)
+    * [nf10_input_arbiter](Input-arbiter-with-registers)
     * [nf10_mdio](MDIO-Engine)
     * [DMA](Dma Engine)
     * [nf10_switch_output_port_lookup _(v1.00a)_](Switch%20Output%20Port%20Lookup)
-    * [nf10_bram_output_queues](BRAM-Output-Queues)
-    * [nf10_input_arbiter](Input-Arbiter)
   * Xilinx AXI Peripheral
     * [axi_interconnect](http://www.xilinx.com/support/documentation/ip_documentation/ds768_axi_interconnect.pdf)
     * [axi_uartlite](http://www.xilinx.com/support/documentation/ip_documentation/axi_uartlite_ds741.pdf)
