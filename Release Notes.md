@@ -1,3 +1,21 @@
+## _NetFPGA 10G v5.0.2_
+
+* RLDRAM stream controller:
+  - This contrib project uses Xilinx RLDRAM controller as a packet buffer.
+
+   wiki: https://github.com/NetFPGA/NetFPGA-public/wiki/NetFPGA-10G-RLDRAM-Stream
+
+* Reference projects with registers:
+  - The following reference projects (nic, switch, switch_lite, router) have been updated with registers. The register monitoring system has also been updated.
+
+  wiki for the pcore with registers:
+
+   https://github.com/NetFPGA/NetFPGA-public/wiki/Input-arbiter-with-registers
+
+   https://github.com/NetFPGA/NetFPGA-public/wiki/10G-MAC-Interface-with-registers
+
+   https://github.com/NetFPGA/NetFPGA-public/wiki/BRAM-Output-Queues-with-registers
+
 ## _NetFPGA 10G v5.0.1_
 
 * HW tests for reference router:
