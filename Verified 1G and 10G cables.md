@@ -27,9 +27,10 @@ This page summarizes the cables and SFP/SFP+ modules and boards that we have tes
 ## 1G (SFP)
 ### 1000BASE-T
 * Finisar, FCLF-8521-3 active copper SFP (with 1000BASE-X auto-negotiation enabled) : PASSED. We suggest try out SFP modules with 1000BASE-X auto-negotiation feature since we cannot disable it on AEL2005 side. See http://www.finisar.com/sites/default/files/pdf/appnotes/Girr0AAN-2036%20FCxx-852x-3%20FAQrevD1.pdf
+* 3COM 3CSFP93-4500 - working on 10G board
 
 ### 1000BASE-X
-* Planning
+* Delta LCP-1250B4QSRBTE - working on 10G board
 
 # Third-party boards:
 
