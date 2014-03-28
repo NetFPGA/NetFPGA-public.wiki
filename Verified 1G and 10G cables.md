@@ -31,9 +31,6 @@ This page summarizes the cables and SFP/SFP+ modules and boards that we have tes
 
 ### 1000BASE-X
 * Delta LCP-1250B4QSRBTE - working on 10G board
-* Finisar FTLF1319P1BTL - working on 10G board
-* Avago AFCT-5710APZ - working on 10G board
-* Ericsson (Delta) RDH 102 45/1 - working on 10G board
 
 # Third-party boards:
 
