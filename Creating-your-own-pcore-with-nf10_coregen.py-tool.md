@@ -8,7 +8,7 @@ There is some ways to create a new pcore and add it to NetFPGA 10G datapath. Fir
 
 This documentation addresses the third option. You should not assume that this is the main or only way to create a pcore. Also referer to other documentations like [Stanford Summer Camp 2013 Slides](http://netfpga.org/tutorials/2013_SummerCamp/) (section VII) and [European Spring Camp 2013 Slides](http://netfpga.pl/#slides).
 
-This page assumes that you followed the [Getting Started Guide](wiki/Getting-Started-Guide) and source'd the `bashrc_addon_NetFPGA_10G` file with your settings.
+This page assumes that you followed the [Getting Started Guide](wiki/Getting-Started-Guide), are familiar with [Xilinx EDK](wiki/EDK-Tutorials) and source'd the `bashrc_addon_NetFPGA_10G` file with your settings.
 
 ## Creating a new project and pcore
 
@@ -42,6 +42,22 @@ Run xps, instantiate and wire the pcore:
 <pre>
 # xps hw/system.xmp
 </pre>
+
+You should see in the "IP Catalog" panel a "Project Local PCores" tree, expanding its "NetFPGA-10G" item a "Packet Tracer" pcore should be available just like highlighted in the following picture:
+
+[[coregen_01.png]]
+
+Then right-click on "Packet Tracer" and choose "Add IP":
+
+[[coregen_02.png]]
+
+An instance of "Packet Tracer" pcore, called by default "packet_tracer_0" should appear at "Bus Interface" tab panel:
+
+
+
+
+
+
 
 
  
