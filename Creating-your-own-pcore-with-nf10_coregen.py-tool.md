@@ -21,6 +21,7 @@ So, you should:
 # cp $NF_ROOT/contrib-projects
 # cp -r ../projects/reference_nic nic_tracer
 # cd nic_tracer
+# make clean
 # $NF_ROOT/tools/scripts/nf10_coregen.py --path hw/pcores --name packet_tracer
 [Some info is displayed. Read them :-) ]
 </pre>
@@ -35,9 +36,9 @@ The `packet_tracer.v` is your top module file, which instantiates a "user logic"
 
 The "user logic" module behaviour code should be defined within the `user_logic.v` file.
 
-By default is created one write-only and one read-only [registers](wiki/Register-System). You can customize the registers as you wish. See the `packet_tracer.v` NUM_(RW|WO|RO)_REGS localparams declarations.
+By default is created one write-only and one read-only [registers](wiki/Register-System). You can customize the registers as you wish. See the `packet_tracer.v` "NUM_RW_REGS", "NUM_RO_REGS" and "NUM_WO_REGS" localparams declarations.
 
-Run xps, instantiate and wire the pcore:
+Run xps to instantiate and wire the pcore:
 
 <pre>
 # xps hw/system.xmp
@@ -47,11 +48,33 @@ You should see in the "IP Catalog" panel a "Project Local PCores" tree, expandin
 
 [[coregen_01.png]]
 
-Then right-click on "Packet Tracer" and choose "Add IP":
+Then right-click on "Packet Tracer" and choose "Add IP" and click:
 
 [[coregen_02.png]]
 
-An instance of "Packet Tracer" pcore, called by default "packet_tracer_0" should appear at "Bus Interface" tab panel:
+An window will show up with buses information. See in the "Component Instance Name" field the instance's name you are creating. You should leave it as suggested. Make sure that "C_M_AXIS_DATA_WIDTH" and "C_S_AXIS_DATA_WIDTH" are 256 bits long and "C_M_AXIS_TUSER_WIDTH" and "C_S_AXIS_TUSER_WIDTH" are 128 bits long. Click "Ok"
+
+[[coregen_03.png]]
+
+Then select the MicroBlaze instance your pcore will be connected to. Should have just one instance, so click "Ok".
+
+[[coregen_04.png]]
+
+An instance of "Packet Tracer" pcore, called by default "packet_tracer_0" should appear at "Bus Interface" tab panel, as highlighted:
+
+[[coregen_05.png]]
+
+Since your pcore has registers, some address must be assigned to them. There's a probability that XPS can't assign such address during instantiation. So, you must click on "Address" Tab and check it out. If you pcore instance is listed on "Unmapped Address", you should click on the small yellow icon on the top right of the panel (Generate Address button). Doing so you should see that your pcore will go up to the "microblaze_0's Address Map" with a address assigned to it.
+
+[[coregen_06.png]]
+
+Now, go back to the "Bus Interfaces" tab and wire the "S_AXIS" bus of your pcore (by click in "No Connection") choosing "nf10_nic_output_port_lookup_0_M_AXIS".
+
+[[coregen_07.png]]
+
+Then expand the "nf10_bram_output_queues_0" instance and connect its "S_AXIS" bus (also by clickin in "No Connection" to "packet_tracer_0_M_AXIS". These two steps wired your pcore between "nf10_output_port_lookup" and "nf10_bram_output_queues". Of course you can place your pcore in other places, as you need.
+
+[[coregen_08.png]]
 
 
 
