@@ -34,6 +34,7 @@ This page summarizes the cables and SFP/SFP+ modules and boards that we have tes
 * Finisar FTLF1319P1BTL - working on 10G board
 * Avago AFCT-5710APZ - working on 10G board
 * Ericsson (Delta) RDH 102 45/1 - working on 10G board
+* Tellabs TR-0011 (MM) - working on 10G board
 
 # Third-party boards:
 
