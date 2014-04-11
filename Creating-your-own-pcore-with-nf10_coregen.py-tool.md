@@ -46,59 +46,59 @@ Run xps to instantiate and wire the pcore:
 
 You should see in the "IP Catalog" panel a "Project Local PCores" tree, expanding its "NetFPGA-10G" item a "Packet Tracer" pcore should be available just like highlighted in the following picture:
 
-[[coregen_01.png]]
+![](coregen_01.png)
 
 Then right-click on "Packet Tracer" and choose "Add IP" and click:
 
-[[coregen_02.png]]
+![](coregen_02.png)
 
 An window will show up with buses information. See in the "Component Instance Name" field the instance's name you are creating. You should leave it as suggested. Make sure that "C_M_AXIS_DATA_WIDTH" and "C_S_AXIS_DATA_WIDTH" are 256 bits long and "C_M_AXIS_TUSER_WIDTH" and "C_S_AXIS_TUSER_WIDTH" are 128 bits long. Click "Ok"
 
-[[coregen_03.png]]
+![](coregen_03.png)
 
 Then select the MicroBlaze instance your pcore will be connected to. Should have just one instance, so click "Ok".
 
-[[coregen_04.png]]
+![](coregen_04.png)
 
 An instance of "Packet Tracer" pcore, called by default "packet_tracer_0" should appear at "Bus Interface" tab panel, as highlighted:
 
-[[coregen_05.png]]
+![](coregen_05.png)
 
 Since your pcore has registers, some address must be assigned to them. There's a probability that XPS can't assign such address during instantiation. So, you must click on "Address" Tab and check it out. If you pcore instance is listed on "Unmapped Address", you should click on the small yellow icon on the top right of the panel (Generate Address button). Doing so you should see that your pcore will go up to the "microblaze_0's Address Map" with a address assigned to it.
 
-[[coregen_06.png]]
+![](coregen_06.png)
 
 Now, go back to the "Bus Interfaces" tab and wire the "S_AXIS" bus of your pcore (by click in "No Connection") choosing "nf10_nic_output_port_lookup_0_M_AXIS".
 
-[[coregen_07.png]]
+![](coregen_07.png)
 
 Then expand the "nf10_bram_output_queues_0" instance and connect its "S_AXIS" bus (also by clickin in "No Connection" to "packet_tracer_0_M_AXIS". These two steps wired your pcore between "nf10_output_port_lookup" and "nf10_bram_output_queues". Of course you can place it elsewhere as you need.
 
-[[coregen_08.png]]
+![](coregen_08.png)
 
 As a final step, you must connect the reset and clock signals. Click on the "Ports" tab and expand the pcore signals. A `s_axi_aresetn` port should appear. Click on the red pencil area:
 
-[[coregen_09.png]]
+![](coregen_09.png)
 
 And select `reset_0`:
 
-[[coregen_10.png]]
+![](coregen_10.png)
 
 Then select `Peripheral_aresetn` and click elsewhere.
 
-[[coregen_11.png]]
+![](coregen_11.png)
 
 The selection should be made and the "Connected Port" should appear as `reset_0::Peripheral_aresetn`:
 
-[[coregen_12.png]]
+![](coregen_12.png)
 
 Expand `(BUS_IF) M_AXIS` and the `s_axi_aclk` signal and change the clock from `CLKOUT0` to `CLKOUT1`:
 
-[[coregen_13.png]]
+![](coregen_13.png)
 
 And so, the clock signal for the bus should appear as `clock_generator_0::CLKOUT1`:
 
-[[coregen_14.png]]
+![](coregen_14.png)
 
 **That's it!** Now you should close the project, exit XPS and start some tests, simulations and, then, synthesis. Please refer to the mentioned slides and other wiki pages to do so.
 
