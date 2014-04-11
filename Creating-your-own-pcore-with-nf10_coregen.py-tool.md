@@ -8,11 +8,11 @@ There is some ways to create a new pcore and add it to NetFPGA 10G datapath. Fir
 
 This documentation addresses the third option. You should not assume that this is the main or only way to create a pcore. Also referer to other documentations like [Stanford Summer Camp 2013 Slides](http://netfpga.org/tutorials/2013_SummerCamp/) (section VII) and [European Spring Camp 2013 Slides](http://netfpga.pl/#slides).
 
-This page assumes that you followed the [Getting Started Guide](wiki/Getting-Started-Guide), are familiar with [Xilinx EDK](wiki/EDK-Tutorials) and source'd the `bashrc_addon_NetFPGA_10G` file with your settings.
+This page assumes that you followed the [Getting Started Guide](Getting-Started-Guide), are familiar with [Xilinx EDK](EDK-Tutorials) and source'd the `bashrc_addon_NetFPGA_10G` file with your settings.
 
 ## Creating a new project and pcore
 
-Let's suppose that you what to create a new NIC design called `nic_tracer` based on [Reference NIC](wiki/NetFPGA-10G-Reference-NIC) which will contain a pcore called `packet_tracer` placed between the "Output Port Lookup" and "BRAM Output Queues" modules, as illustrated on [NetFPGA 10G Reference NIC](wiki/NetFPGA-10G-Reference-NIC#block-diagram) block diagram.
+Let's suppose that you what to create a new NIC design called `nic_tracer` based on [Reference NIC](NetFPGA-10G-Reference-NIC) which will contain a pcore called `packet_tracer` placed between the "Output Port Lookup" and "BRAM Output Queues" modules, as illustrated on [NetFPGA 10G Reference NIC](NetFPGA-10G-Reference-NIC#block-diagram) block diagram.
 
 The process, in a glance, is to copy `reference_nic` directory, create a pcore with `nf10_coregen.py` tool and wire up the pcore between `nf10_nic_output_port_lookup_v1_10_a` and `nf10_nic_output_port_lookup_v1_10_a` pcores.
 So, you should:
