@@ -36,7 +36,7 @@ The `packet_tracer.v` is your top module file, which instantiates a "user logic"
 
 The "user logic" module behaviour code should be defined within the `user_logic.v` file.
 
-By default is created one write-only and one read-only [registers](wiki/Register-System). You can customize the registers as you wish. See the `packet_tracer.v` "NUM_RW_REGS", "NUM_RO_REGS" and "NUM_WO_REGS" localparams declarations.
+By default is created one write-only and one read-only [registers](Register-System). You can customize the registers as you wish. See the `packet_tracer.v` "NUM_RW_REGS", "NUM_RO_REGS" and "NUM_WO_REGS" localparams declarations.
 
 Run xps to instantiate and wire the pcore:
 
