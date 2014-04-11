@@ -11,9 +11,9 @@ The following is a list of links to the documentation for each of the reference 
   * [NetFPGA-10G Reference NIC](NetFPGA-10G-Reference-NIC)
   * [NetFPGA-10G Reference NIC 1G ](NetFPGA-10G-Reference-NIC-1G)
   * [NetFPGA-10G Reference Flash ](NetFPGA 10G Reference Flash)
-  * [NetFPGA-10G Learning CAM Switch](NetFPGA-10G-Learning-CAM-Switch) _updates!_
+  * [NetFPGA-10G Learning CAM Switch](NetFPGA-10G-Learning-CAM-Switch)
   * [NetFPGA-10G Learning Switch (Lite)](NetFPGA-10G-Learning-Switch-%28Lite%29)
-  * [NetFPGA-10G Reference Router](NetFPGA-10G-Reference-Router) _new!_
+  * [NetFPGA-10G Reference Router](NetFPGA-10G-Reference-Router) 
 
 ## Contributions
 
@@ -24,10 +24,11 @@ The following is a list of links to the documentation for each of the reference 
   * [OpenFlow Switch](NetFPGA-10G-OpenFlow-Switch)
   * [NIC (SRAM)](NIC-SRAM)
   * [Simple 10G Switch]()
-  * [ARP Reply] (ARP-Reply-by-Yilong-Geng) _new!_
-  * [Encap & Decap] (Encap & Decap-by-Yilong-Geng) _new!_
-  * [NetFPGA-1G Ported Router OPED 10G](NetFPGA 1G Ported Router OPED 10G) _new!_
-  * [XAPP852 patch for RLDRAM](XAPP852-patch-by-Muhammad-Shahbaz) _new!_
-  * [Memory Mapped RLDRAM](Memory-Mapped-RLDRAM-by-Muhammad-Shahbaz) _new!_
-  * [Register IO](Register-IO-by-Muhammad-Shahbaz) _new!_
+  * [ARP Reply] (ARP-Reply-by-Yilong-Geng) 
+  * [Encap & Decap] (Encap & Decap-by-Yilong-Geng) 
+  * [NetFPGA-1G Ported Router OPED 10G](NetFPGA 1G Ported Router OPED 10G) 
+  * [XAPP852 patch for RLDRAM](XAPP852-patch-by-Muhammad-Shahbaz)
+  * [Memory Mapped RLDRAM](Memory-Mapped-RLDRAM-by-Muhammad-Shahbaz) 
+  * [Register IO](Register-IO-by-Muhammad-Shahbaz) 
   * [Memcached Client](Memcached-Client-Project) _new!_
+  * [NetFlow simple 10G Bram](NetFlow simple 10G Bram) _new!_
