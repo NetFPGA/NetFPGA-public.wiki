@@ -8,7 +8,7 @@ There is some ways to create a new pcore and add it to NetFPGA 10G datapath. Fir
 
 This documentation addresses the third option. You should not assume that this is the main or only way to create a pcore. Also referer to other documentations like [Stanford Summer Camp 2013 Slides](http://netfpga.org/tutorials/2013_SummerCamp/) (section VII) and [European Spring Camp 2013 Slides](http://netfpga.pl/#slides).
 
-This page assumes that you followed the [Getting Started Guide](Getting-Started-Guide), are familiar with [Xilinx EDK](EDK-Tutorials) and source'd the `bashrc_addon_NetFPGA_10G` file with your settings.
+This page assumes that you followed the [Getting Started Guide](Getting-Started-Guide), are familiar with [Xilinx EDK](EDK-Tutorials) and source'd the `bashrc_addon_NetFPGA_10G` file in your settings.
 
 ## Creating a new project and pcore
 
@@ -72,19 +72,34 @@ Now, go back to the "Bus Interfaces" tab and wire the "S_AXIS" bus of your pcore
 
 [[coregen_07.png]]
 
-Then expand the "nf10_bram_output_queues_0" instance and connect its "S_AXIS" bus (also by clickin in "No Connection" to "packet_tracer_0_M_AXIS". These two steps wired your pcore between "nf10_output_port_lookup" and "nf10_bram_output_queues". Of course you can place your pcore in other places, as you need.
+Then expand the "nf10_bram_output_queues_0" instance and connect its "S_AXIS" bus (also by clickin in "No Connection" to "packet_tracer_0_M_AXIS". These two steps wired your pcore between "nf10_output_port_lookup" and "nf10_bram_output_queues". Of course you can place it elsewhere as you need.
 
 [[coregen_08.png]]
 
+As a final step, you must connect the reset and clock signals. Click on the "Ports" tab and expand the pcore signals. A `s_axi_aresetn` port should appear. Click on the red pencil area:
 
+[[coregen_09.png]]
 
+And select `reset_0`:
 
+[[coregen_10.png]]
 
+Then select `Peripheral_aresetn` and click elsewhere.
 
+[[coregen_11.png]]
 
+The selection should be made and the "Connected Port" should appear as `reset_0::Peripheral_aresetn`:
 
- 
+[[coregen_12.png]]
 
+Expand `(BUS_IF) M_AXIS` and the `s_axi_aclk` signal and change the clock from `CLKOUT0` to `CLKOUT1`:
 
+[[coregen_13.png]]
 
+And so, the clock signal for the bus should appear as `clock_generator_0::CLKOUT1`:
 
+[[coregen_14.png]]
+
+**That's it!** Now you should close the project, exit XPS and start some tests, simulations and, then, synthesis. Please refer to the mentioned slides and other wiki pages to do so.
+
+The "template" pcore created by `nf10_coregen.py` is just a "bypass-like" pcore with only a FIFO. So it might be placed at datapath without disrupting it. Then you can add your own logic.
