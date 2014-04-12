@@ -18,7 +18,7 @@ The process, in a glance, is to copy `reference_nic` directory, create a pcore w
 So, you should:
 
 <pre>
-# cp $NF_ROOT/contrib-projects
+# cd $NF_ROOT/contrib-projects
 # cp -r ../projects/reference_nic nic_tracer
 # cd nic_tracer
 # make clean
