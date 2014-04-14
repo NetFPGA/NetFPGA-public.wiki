@@ -12,7 +12,13 @@ Please add the release version used in testing
         <td><b>Notes</b></td>
     </tr>
     <tr>
-       <td><a href="http://www.dell.com/us/business/p/precision-t7600/pd.aspx?c=us&cs=04&l=en&s=bsd&~ck=mn">Dell Precision T7600</a></td>
+       <td><a href="http://www.dell.com/us/business/p/precision-t3610-workstation/pd">Dell Precision T3610</a></td>
+      <td>Dell A06 rev 4.6</td>
+      <td>USC Information Sciences Institute</td>
+      <td>Tested in April 2014 on RHEL 5.10.<br>Production tests pass.</td>
+    </tr>
+    <tr>
+       <td><a href="http://www.dell.com/us/business/p/precision-t7600/pd">Dell Precision T7600</a></td>
       <td>Dell A07 rev 4.6</td>
       <td>USC Information Sciences Institute</td>
       <td>Tested in February 2014 on RHEL 5.8.<br>Production tests pass.</td>
