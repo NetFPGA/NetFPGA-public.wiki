@@ -100,6 +100,27 @@ And so, the clock signal for the bus should appear as `clock_generator_0::CLKOUT
 
 ![](coregen_14.png)
 
-**That's it!** Now you should close the project, exit XPS and start some tests, simulations and, then, synthesis. Please refer to the mentioned slides and other wiki pages to do so.
+**That's it!** Now you should close the project and exit XPS. After that you can generate the register include files:
 
-The "template" pcore created by `nf10_coregen.py` is just a "bypass-like" pcore with only a FIFO. So it might be placed at datapath without disrupting it. Then you can add your own logic.
+<pre>
+ # make -C hw regs
+</pre> 
+
+Be aware that the rules in reference_nic's Makefile are hardcoded, so it will produce register related filenames with "reference_nic", like the Python `lib/Python/reg_defines_reference_nic.py` script. You can change the Makefile then.
+
+The `sw/host/reg_defines.h` file should be generated with, at least, two C macros that labels the base and high address choosen by XPS above.
+
+<pre>
+# grep -i packet_tracer sw/host/reg_defines.h
+</pre>
+An output example:
+<pre>
+#define XPAR_PACKET_TRACER_0_BASEADDR 0x7EE00000
+#define XPAR_PACKET_TRACER_0_HIGHADDR 0x7EE0FFFF
+</pre>
+
+These addresses might vary. Keep in mind that those C macros are named after the pcore instance ("packet_tracer_0" in this example). Just for being informative, run `xps hw/system.xmp` again, click the "Addresses" tab and check that both addresses are the same.
+
+Now you can start some tests, simulations and, then, synthesis. Please refer to the mentioned slides and other wiki pages to do so.
+
+Finally, one last thing. The "template" pcore created by `nf10_coregen.py` is just a "bypass-like" pcore with only a FIFO. So it might be placed at datapath without disrupting it. Then you can add your own logic.
