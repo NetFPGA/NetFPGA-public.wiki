@@ -272,3 +272,5 @@ A: Constraints and options of all projects are optimized to meet timing closure.
 ```
 
 Most of the options are optimized without giving any timing violations. Therefore, users don’t need to modify the options. However, implementation with different –t (Placer Cost Table) values are sometimes effective to elimination the timing errors. [The values are possible to change from 1 to 100.] (http://www.xilinx.com/support/documentation/sw_manuals/xilinx13_1/devref.pdf).  Thus, if users can not find out any problems from  additional cores and logics, implementation with different Placer Cost Table values will help to meet timing required. 
+
+Another useful tool for solving timing issues is SmartXplorer. Look at [**UG688 - SmartXplorer for command line users**] (http://www.xilinx.com/support/documentation/user_guides/ug688.pdf) for examples on how to use SmartXplorer.
