@@ -1,3 +1,36 @@
+## _NetFPGA 10G v5.0.3_
+
+* nf10_coregen.py file
+
+   wiki: https://github.com/NetFPGA/NetFPGA-public/wiki/Creating-your-own-pcore-with-nf10_coregen.py-tool
+
+* User application to program the phy chips
+
+   wiki: https://github.com/NetFPGA/NetFPGA-public/wiki/AEL2005--PHY-Chips--Configuration
+
+* Driver updates
+
+  - Statistics relating to properly sent/received packets have been updated. 
+  - Added freeing of skb in all error conditions.
+  - updated driver to detect  the phy  configuration, dump details of the current image in the FPGA.
+
+
+* Two contrib projects have been added 
+
+ - NetFlow simple 10G Bram
+
+   wiki: https://github.com/NetFPGA/NetFPGA-public/wiki/NetFlow-simple-10G-Bram
+   
+ - Memcached-Client
+
+   wiki: https://github.com/NetFPGA/NetFPGA-public/wiki/Memcached-Client-Project
+
+   **Note:** We wish to inform the users that NetFPGA-Team is not maintaining the contrib projects. So any issues/questions pertaining to the contrib projects should be directed to the project owners. 
+
+
+* Some user updates/bug-fixes for the simulation framework.
+
+
 ## _NetFPGA 10G v5.0.2_
 
 * RLDRAM stream controller:
