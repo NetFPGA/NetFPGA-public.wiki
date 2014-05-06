@@ -46,3 +46,4 @@ We have tested NetFPGA-10G card with the following Third-Party device.
 ## 10G
 * Myricom 10G-PCIE2-8B2-2S NIC Dual Port NIC, available [[here|http://stordis.com/catalogue/product/s=myricom-10gpcie28b22s]].
 * [[Intel® 82599|http://ark.intel.com/products/series/32609]]
+* Solarflare SFN5162F Dual Port 10GbE SFP+ Server Adapter ([[product line|http://www.solarflare.com/10GbE-Performant-Server-Adapters]], [[PDF|http://www.solarflare.com/10GbE-Performant-Server-Adapters]])
