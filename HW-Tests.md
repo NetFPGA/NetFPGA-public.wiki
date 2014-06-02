@@ -93,7 +93,14 @@ cd NetFPGA-10G-live/tools/scripts
 </pre>
 If you don't see the device, you need to reprogram the FPGA.
 
-8. Run <tt>dmesg</tt> to confirm if the driver is properly loaded. If properly loaded, you should see nf10 device ready. 
+8. If the driver is not already loaded. Then you need to follow the following steps
+<pre>
+[root@nf-test109 scripts]# cd $NF_DESIGN_DIR
+[root@nf-test109 reference_nic]# cd sw/host/driver
+[root@nf-test109 driver]# make
+</pre> 
+
+9. Run <tt>dmesg</tt> to confirm if the driver is properly loaded. If properly loaded, you should see nf10 device ready. 
  
 Section 2 - Test directory file structure
 ==========================================
