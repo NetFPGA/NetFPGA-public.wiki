@@ -51,7 +51,7 @@ You can remove the files by doing <tt>make hwtestlibclean</tt>
 [root@nf-test109 driver]# make
 </pre>
 
-5. Do a <tt>make</tt> on the project of your interest.You can do a <tt>make regs</tt> after the <tt>make</tt> on the project if it has register infrastructure for the output port lookup (reference_switch, reference_switch_lite, reference_router).The <tt> make regs</tt> is currently not available for reference_nic project as it doesn't have any registers in the output port lookup, but we will be adding registers in the future. 
+5. Do a <tt>make</tt> on the project of your interest.You can do a <tt>make regs</tt> after the <tt>make</tt> on the project if it has register infrastructure for the output port lookup (reference_switch, reference_switch_lite, reference_router).
 <pre>
 [root@nf-test109 driver]# cd $NF_DESIGN_DIR 
 [root@nf-test109 reference_switch_lite]# make
