@@ -176,17 +176,19 @@ If not, please check that the board is properly installed and connected to the h
   
 cd projects/production_test/sw/  
 
-
     2. Build the test using:  
   
 make  
 
-
     3. Enter the scripts subdirectory and run the Production Test software using:  
   
 cd scripts  
+    
+    4. Based on the COM port used by your system (to connect to the UART on the board), edit the production_test.py (line 24). The script defaults to ttyS0, if not changed. Then run
+ 
 sudo ./production_test.py
 
+    
   8. The Production Test output should look something like this:  
 ![](productiontest_svrmoderesults.png)  
 If you would like the test to generate a report in the output/reports/ directory, you can provide the test script with a filename argument:  
