@@ -4,7 +4,7 @@ Used to store the epoch time in hexadecimal.
 We first obtain the epoch time using the 'date +%s' (shown below) and convert this to hex value. 
 
 ***************************
-nm525@boffin:~$ date +%s
+nm525@nf-test111:~$ date +%s
 
 1400850804
 ***************************
@@ -21,7 +21,7 @@ It is well known that a signed 4-byte integer has a maximum value of 2,147,483,6
 So this limits us to year 2038. For more accurate value see below.
 
 ************************************
-nm525@boffin:~$ date -d @2147483647
+nm525@nf-test111:~$ date -d @2147483647
 
 Tue Jan 19 03:14:07 GMT 2038
 ************************************
