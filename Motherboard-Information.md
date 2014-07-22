@@ -125,7 +125,7 @@ Please add the release version used in testing
        <td><a href="http://www.dell.com/us/dfb/p/optiplex-760/pd">Dell Optiplex 760</a></td>
       <td> No BIOS information</td>
       <td>University of Paderborn</td>
-      <td>No Notes</td>
+      <td>Seem not work with all bios versions</td>
     </tr>
     <tr>
        <td><a href="http://www.asus.com/Motherboards/SABERTOOTH_Z87/">ASUS Sabertooth Z87</a></td>
