@@ -1,3 +1,15 @@
+## _NetFPGA 10G v5.0.4_
+
+* Project related information stored in the bitfile
+
+  We have updated the nf10_identifier module to store information related to date and time the synthesis started, 
+board id, release tag, project identification, project features and misc details. So that once the bitfile is 
+loaded in the FPGA, the driver can parse these registers and give some useful information to the users.
+
+   wiki: https://github.com/NetFPGA/NetFPGA-public/wiki/Project-related-information-in-bitfiles
+
+
+
 ## _NetFPGA 10G v5.0.3_
 
 * nf10_coregen.py file
