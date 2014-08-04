@@ -3,7 +3,7 @@
 
 **Project Name:** Encap_Decap
 
-**Owner:** Ylong Geng
+**Owner:** Yilong Geng
 
 **Organization:** Stanford University
 
@@ -21,7 +21,7 @@
 
 **Project Name:** Arp_Reply
 
-**Owner:** Ylong Geng
+**Owner:** Yilong Geng
 
 **Organization:** Stanford University
 
