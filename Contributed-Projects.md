@@ -6,26 +6,31 @@
  <td>Organization</td>
  <td>Documentation</td>
  </tr>
+
  <tr>
  <td>Encap_Decap</td>
  <td>Stanford University</td>
  <td><a href="#encap_decap">Encap_Decap</a></td>
  </tr>
+
  <tr>
  <td>Arp_Reply</td>
  <td>Stanford University</td>
  <td><a href="#arp_reply">Arp_Reply</a></td>
  </tr>
+
  <tr>
  <td>Flash_Oped</td>
  <td>University of Cambridge</td>
  <td><a href="#flash_oped">Flash_Oped</a></td>
  </tr>
+
  <tr>
  <td>9</td>
  <td>10</td>
  <td>11</td>
  </tr>
+
 </table>
 
 
@@ -73,5 +78,19 @@ configuration registers.
 **Short Description:** This project provides a basic framework for automatic configuration of the NetFPGA-10G card's FPGA with OPED DMA.
 
 **Wiki Page:** [Flash_Oped wiki page](https://github.com/NetFPGA/NetFPGA-public/wiki/Flash%20OPED%20by%20Muhammad%20Shahbaz)
+
+**Github Repository:** 
+
+##Memcached_Client
+
+**Owner:** Michaela Blott
+
+**Organization:** Xilinx
+
+**Date Added:** 04/08/2014
+
+**Short Description:** The NetFPGA-10G Testclient can be used to test the performance, latency and correctness of an application server. It comes with an interactive configuration terminal for the host that can be fully automated using python. It allows to load test scenarios directly from packet capture files (.pcap). Finally, support scripts to use it as a memcached testclient right away are included in this project.
+
+**Wiki Page:** [Memcached_Client wiki page](https://github.com/NetFPGA/NetFPGA-public/wiki/Memcached-Client-Project)
 
 **Github Repository:** 
