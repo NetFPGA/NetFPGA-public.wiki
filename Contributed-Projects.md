@@ -2,7 +2,7 @@
 
 <table>
  <tr>
- <td>Project Name</td>
+ <td><b>Project Name</b></td>
  <td>Organization</td>
  <td>Documentation</td>
  </tr>
