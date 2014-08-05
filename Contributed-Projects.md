@@ -37,6 +37,12 @@
  <td><a href="#netflow_simple">Netflow_Simple</a></td>
  </tr>
 
+ <tr>
+ <td>NIC_Oped</td>
+ <td>Stanford University</td>
+ <td><a href="#nic_oped">NIC_Oped</a></td>
+ </tr>
+
 </table>
 
 
@@ -112,5 +118,19 @@ configuration registers.
 **Short Description:** This project captures the active flows received on a 10 Gbps Ethernet interface and exports them via other 10 Gbps Ethernet interface using the NetFlow v5 protocol.
 
 **Wiki Page:** [NetFlow_Simple wiki page](https://github.com/NetFPGA/NetFPGA-public/wiki/NetFlow%20simple%2010G%20Bram)
+
+**Github Repository:**
+
+##NIC_Oped
+
+**Owner:** Adam Covington
+
+**Organization:** Stanford University
+
+**Date Added:** 04/08/2014
+
+**Short Description:** This is a NIC project using OPED as DMA engine.
+
+**Wiki Page:** [NIC_Oped wiki page](https://github.com/NetFPGA/NetFPGA-public/wiki/NIC%20OPED%20by%20Mario-Flajslik)
 
 **Github Repository:** 
