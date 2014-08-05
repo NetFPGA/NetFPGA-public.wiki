@@ -103,6 +103,12 @@
  <td><a href="#rldram_xapp852">link</a></td>
  </tr>
 
+ <tr>
+ <td>Simple_Switch_Oped_10G</td>
+ <td>Xilinx</td>
+ <td><a href="#simple_switch_oped_10g">link</a></td>
+ </tr>
+
 </table>
 
 
@@ -332,5 +338,19 @@ configuration registers.
 **Short Description:** This project implements a patch for simulating and running the Xilinx Application Note (XAPP852) - RLDRAM II Memory Interface for Virtex-5 FPGAs.
 
 **Wiki Page:** [RLDRAM_xapp852 wiki page](https://github.com/NetFPGA/NetFPGA-public/wiki/XAPP852-patch-by-Muhammad-Shahbaz)
+
+**Github Repository:**
+
+##Simple_Switch_Oped_10G
+
+**Owner:** Michaela Blott
+
+**Organization:** Xilinx
+
+**Date Added:** 04/08/2014
+
+**Short Description:** This project implements a bare minimum functionality of a learning CAM switch. In general, it's useful as a base module for implementing more complex custom switching fabrics. 
+
+**Wiki Page:** [Simple_Switch_Oped_10G wiki page](https://github.com/NetFPGA/NetFPGA-public/wiki/Simple-Switch)
 
 **Github Repository:**
