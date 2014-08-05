@@ -46,7 +46,7 @@
  <tr>
  <td>NIC_Oped_1g</td>
  <td>University of Pisa</td>
- <td><a href="#nic_oped_1G">NIC_Oped_1G</a></td>
+ <td><a href="#nic_oped_1g">NIC_Oped_1G</a></td>
  </tr>
 
 </table>
