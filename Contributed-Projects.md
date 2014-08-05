@@ -3,8 +3,8 @@
 <table>
  <tr>
  <td><b>Project Name</b></td>
- <td>Organization</td>
- <td>Documentation</td>
+ <td><b>Organization</b></td>
+ <td><b>Documentation</b></td>
  </tr>
 
  <tr>
