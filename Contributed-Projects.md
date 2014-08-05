@@ -1,6 +1,4 @@
-
 # Contributed Project Table
-
 
 <table>
  <tr>
@@ -9,14 +7,14 @@
  <td>Documentation</td>
  </tr>
  <tr>
- <td>1</td>
- <td>2</td>
- <td><a href="#test">Encap_Decap</a></td>
+ <td>Encap_Decap</td>
+ <td>Stanford University</td>
+ <td><a href="#encap_decap">Encap_Decap</a></td>
  </tr>
  <tr>
- <td>3</td>
- <td>4</td>
- <td>5</td>
+ <td>Arp_Reply</td>
+ <td>Stanford University</td>
+ <td><a href="#arp_reply">Arp_Reply</a></td>
  </tr>
  <tr>
  <td>6</td>
@@ -35,8 +33,6 @@
 
 ##Encap_Decap
 
-**Project Name:** Encap_Decap
-
 **Owner:** Yilong Geng
 
 **Organization:** Stanford University
@@ -50,10 +46,7 @@
 **Github Repository:** 
 
 
-***
-
-
-**Project Name:** Arp_Reply
+##Arp_Reply
 
 **Owner:** Yilong Geng
 
@@ -68,9 +61,4 @@ configuration registers.
 
 **Github Repository:** 
 
-
-***
-
-
-##Test
 
