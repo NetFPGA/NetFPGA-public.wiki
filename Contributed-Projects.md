@@ -31,6 +31,12 @@
  <td><a href="#memcached_client">Memcached_Client</a></td>
  </tr>
 
+ <tr>
+ <td>Netflow_Simple</td>
+ <td>Universidad Autonoma de Madrid</td>
+ <td><a href="#netflow_simple">Netflow_Simple</a></td>
+ </tr>
+
 </table>
 
 
@@ -92,5 +98,19 @@ configuration registers.
 **Short Description:** The NetFPGA-10G Testclient can be used to test the performance, latency and correctness of an application server. It comes with an interactive configuration terminal for the host that can be fully automated using python. It allows to load test scenarios directly from packet capture files (.pcap). Finally, support scripts to use it as a memcached testclient right away are included in this project.
 
 **Wiki Page:** [Memcached_Client wiki page](https://github.com/NetFPGA/NetFPGA-public/wiki/Memcached-Client-Project)
+
+**Github Repository:** 
+
+##NetFlow_Simple 
+
+**Owner:** Marco Forconesi
+
+**Organization:** Universidad Autonoma de Madrid
+
+**Date Added:** 04/08/2014
+
+**Short Description:** This project captures the active flows received on a 10 Gbps Ethernet interface and exports them via other 10 Gbps Ethernet interface using the NetFlow v5 protocol.
+
+**Wiki Page:** [NetFlow_Simple wiki page](https://github.com/NetFPGA/NetFPGA-public/wiki/NetFlow%20simple%2010G%20Bram)
 
 **Github Repository:** 
