@@ -55,6 +55,12 @@
  <td><a href="#nic_sram">NIC_SRAM</a></td>
  </tr>
 
+ <tr>
+ <td>Openflow_Switch</td>
+ <td>Stanford University</td>
+ <td><a href="#openflow_switch">Openflow_Switch</a></td>
+ </tr>
+
 </table>
 
 
@@ -172,5 +178,19 @@ configuration registers.
 **Short Description:** This NIC uses the SRAM FIFO module to act as a packet buffer.
 
 **Wiki Page:** [NIC_SRAM wiki page](https://github.com/NetFPGA/NetFPGA-public/wiki/NIC-SRAM)
+
+**Github Repository:** 
+
+##Openflow_Switch
+
+**Owner:** Tatsuya Yabe
+
+**Organization:** Stanford University
+
+**Date Added:** 04/08/2014
+
+**Short Description:** This is a hardware portion of OpenFlow1.0 Switch on NetFPGA-10G. The main role of the hardware portion is to modify packet header fields and forward it from one port to another/other port(s) at a line rate, with referring to flow tables residing in hardware.
+
+**Wiki Page:** [Openflow_Switch wiki page](https://github.com/NetFPGA/NetFPGA-public/wiki/NetFPGA-10G-OpenFlow-Switch)
 
 **Github Repository:** 
