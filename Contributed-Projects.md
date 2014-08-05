@@ -49,6 +49,12 @@
  <td><a href="#nic_oped_1g">NIC_Oped_1G</a></td>
  </tr>
 
+ <tr>
+ <td>NIC_SRAM</td>
+ <td>Stanford University</td>
+ <td><a href="#nic_sram">NIC_SRAM</a></td>
+ </tr>
+
 </table>
 
 
@@ -152,5 +158,19 @@ configuration registers.
 **Short Description:** This project uses OPED as DMA engine and the Output Port Lookup module from the 1G pipeline.
 
 **Wiki Page:** [NIC_Oped_1G wiki page](https://github.com/NetFPGA/NetFPGA-public/wiki/NetFPGA%201G%20Ported%20NIC%20OPED%201G)
+
+**Github Repository:** 
+
+##NIC_SRAM
+
+**Owner:** Sam D'Amico
+
+**Organization:** Stanford University
+
+**Date Added:** 04/08/2014
+
+**Short Description:** This NIC uses the SRAM FIFO module to act as a packet buffer.
+
+**Wiki Page:** [NIC_SRAM wiki page](https://github.com/NetFPGA/NetFPGA-public/wiki/NIC-SRAM)
 
 **Github Repository:** 
