@@ -61,6 +61,30 @@
  <td><a href="#openflow_switch">Openflow_Switch</a></td>
  </tr>
 
+ <tr>
+ <td>Ported_NIC_Oped_1G</td>
+ <td>University of Pisa</td>
+ <td><a href="#ported_nic_oped_1g">Ported_NIC_Oped_1G</a></td>
+ </tr>
+
+ <tr>
+ <td>Ported_Router_10G</td>
+ <td>University of Pisa</td>
+ <td><a href="#ported_router_10g">Ported_Router_10G</a></td>
+ </tr>
+
+ <tr>
+ <td>Ported_Router_Oped_10G</td>
+ <td>University of Pisa</td>
+ <td><a href="#ported_router_oped_10g">Ported_Router_Oped_10G</a></td>
+ </tr>
+
+ <tr>
+ <td>Ported_Switch_Oped_10G</td>
+ <td>University of Pisa</td>
+ <td><a href="#ported_switch_oped_10g">Ported_Switch_Oped_10G</a></td>
+ </tr>
+
 </table>
 
 
@@ -193,4 +217,60 @@ configuration registers.
 
 **Wiki Page:** [Openflow_Switch wiki page](https://github.com/NetFPGA/NetFPGA-public/wiki/NetFPGA-10G-OpenFlow-Switch)
 
-**Github Repository:** 
+**Github Repository:**
+
+##Ported_NIC_Oped_1G
+
+**Owner:** Gianni Antichi
+
+**Organization:** University of Pisa
+
+**Date Added:** 04/08/2014
+
+**Short Description:** This is a NIC. It uses OPED as DMA engine and the Output Port Lookup logic taken from the NetFPGA-1G pipeline.
+
+**Wiki Page:** [Ported_NIC_Oped_1G wiki page](https://github.com/NetFPGA/NetFPGA-public/wiki/NetFPGA%201G%20Ported%20NIC%20OPED%201G)
+
+**Github Repository:**
+
+##Ported_Router_10G
+
+**Owner:** Gianni Antichi
+
+**Organization:** University of Pisa
+
+**Date Added:** 04/08/2014
+
+**Short Description:** This is a PW-OSPF Router. It uses the Output Port Lookup logic taken from the NetFPGA-1G pipeline.
+
+**Wiki Page:** [Ported_Router_10G wiki page](https://github.com/NetFPGA/NetFPGA-public/wiki/NetFPGA%201G%20Ported%20Router%20OPED%2010G)
+
+**Github Repository:**
+
+##Ported_Router_Oped_10G
+
+**Owner:** Gianni Antichi
+
+**Organization:** University of Pisa
+
+**Date Added:** 04/08/2014
+
+**Short Description:** This is a PW-OSPF Router. It OPED as DMA engine and the Output Port Lookup logic taken from the NetFPGA-1G pipeline.
+
+**Wiki Page:** [Ported_Router_Oped_10G wiki page](https://github.com/NetFPGA/NetFPGA-public/wiki/NetFPGA%201G%20Ported%20Router%20OPED%2010G)
+
+**Github Repository:**
+
+##Ported_Switch_Oped_10G
+
+**Owner:** Gianni Antichi
+
+**Organization:** University of Pisa
+
+**Date Added:** 04/08/2014
+
+**Short Description:** This is a L2 Switch. It OPED as DMA engine and the Output Port Lookup logic taken from the NetFPGA-1G pipeline.
+
+**Wiki Page:** [Ported_Switch_Oped_10G wiki page](https://github.com/NetFPGA/NetFPGA-public/wiki/NetFPGA%201G%20Ported%20Switch%20OPED%2010G)
+
+**Github Repository:**
