@@ -1,7 +1,7 @@
 ***
 
 
-**Project Name:** = Encap_Decap =
+**Project Name:** Encap_Decap
 
 **Owner:** Yilong Geng
 
@@ -19,7 +19,7 @@
 ***
 
 
-**Project Name:** = Arp_Reply =
+**Project Name:** Arp_Reply
 
 **Owner:** Yilong Geng
 
