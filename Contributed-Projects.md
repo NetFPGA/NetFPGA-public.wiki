@@ -91,6 +91,12 @@
  <td><a href="#reg_io">Reg_io</a></td>
  </tr>
 
+ <tr>
+ <td>RLDRAM_MMAP</td>
+ <td>University of Cambridge</td>
+ <td><a href="#rldram_mmap">link</a></td>
+ </tr>
+
 </table>
 
 
@@ -292,5 +298,19 @@ configuration registers.
 **Short Description:** This is a Register IO sample project using the DMA engine.
 
 **Wiki Page:** [Reg_io wiki page](https://github.com/NetFPGA/NetFPGA-public/wiki/Register-IO-by-Muhammad-Shahbaz)
+
+**Github Repository:**
+
+##RLDRAM_MMAP
+
+**Owner:** Muhammad Shahbaz
+
+**Organization:** University of Cambridge
+
+**Date Added:** 04/08/2014
+
+**Short Description:** This is a memory mapped RLDRAM project using the DMA engine.
+
+**Wiki Page:** [RLDRAM_MMAP wiki page](https://github.com/NetFPGA/NetFPGA-public/wiki/Memory-Mapped-RLDRAM-by-Muhammad-Shahbaz)
 
 **Github Repository:**
