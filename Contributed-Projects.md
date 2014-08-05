@@ -45,7 +45,7 @@
 
  <tr>
  <td>NIC_Oped_1G</td>
- <td>University of Pisa</td>
+ <td>Stanford University</td>
  <td><a href="#nic_oped_1g">NIC_Oped_1G</a></td>
  </tr>
 
@@ -155,15 +155,15 @@ configuration registers.
 
 ##NIC_Oped_1G
 
-**Owner:** Gianni Antichi
+**Owner:** Adam Covington
 
-**Organization:** University of Pisa
+**Organization:** Stanford University
 
 **Date Added:** 04/08/2014
 
-**Short Description:** This project uses OPED as DMA engine and the Output Port Lookup module from the 1G pipeline.
+**Short Description:** This project uses OPED as DMA engine and 1G Interfaces.
 
-**Wiki Page:** [NIC_Oped_1G wiki page](https://github.com/NetFPGA/NetFPGA-public/wiki/NetFPGA%201G%20Ported%20NIC%20OPED%201G)
+**Wiki Page:** [NIC_Oped_1G wiki page](https://github.com/NetFPGA/NetFPGA-public/wiki/NetFPGA-10G-Reference-NIC-1G)
 
 **Github Repository:** 
 
