@@ -97,6 +97,12 @@
  <td><a href="#rldram_mmap">link</a></td>
  </tr>
 
+ <tr>
+ <td>RLDRAM_xapp852</td>
+ <td>University of Cambridge</td>
+ <td><a href="#rldram_xapp852">link</a></td>
+ </tr>
+
 </table>
 
 
@@ -312,5 +318,19 @@ configuration registers.
 **Short Description:** This is a memory mapped RLDRAM project using the DMA engine.
 
 **Wiki Page:** [RLDRAM_MMAP wiki page](https://github.com/NetFPGA/NetFPGA-public/wiki/Memory-Mapped-RLDRAM-by-Muhammad-Shahbaz)
+
+**Github Repository:**
+
+##RLDRAM_xapp852
+
+**Owner:** Muhammad Shahbaz
+
+**Organization:** University of Cambridge
+
+**Date Added:** 04/08/2014
+
+**Short Description:** This project implements a patch for simulating and running the Xilinx Application Note (XAPP852) - RLDRAM II Memory Interface for Virtex-5 FPGAs.
+
+**Wiki Page:** [RLDRAM_xapp852 wiki page](https://github.com/NetFPGA/NetFPGA-public/wiki/XAPP852-patch-by-Muhammad-Shahbaz)
 
 **Github Repository:**
