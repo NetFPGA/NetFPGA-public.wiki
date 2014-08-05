@@ -85,6 +85,12 @@
  <td><a href="#ported_switch_oped_10g">Ported_Switch_Oped_10G</a></td>
  </tr>
 
+ <tr>
+ <td>Reg_io</td>
+ <td>University of Cambridge</td>
+ <td><a href="#reg_io">Reg_io</a></td>
+ </tr>
+
 </table>
 
 
@@ -272,5 +278,19 @@ configuration registers.
 **Short Description:** This is a L2 Switch. It OPED as DMA engine and the Output Port Lookup logic taken from the NetFPGA-1G pipeline.
 
 **Wiki Page:** [Ported_Switch_Oped_10G wiki page](https://github.com/NetFPGA/NetFPGA-public/wiki/NetFPGA%201G%20Ported%20Switch%20OPED%2010G)
+
+**Github Repository:**
+
+##Reg_io
+
+**Owner:** Muhammad Shahbaz
+
+**Organization:** University of Cambridge
+
+**Date Added:** 04/08/2014
+
+**Short Description:** This is a Register IO sample project using the DMA engine.
+
+**Wiki Page:** [Reg_io wiki page](https://github.com/NetFPGA/NetFPGA-public/wiki/Register-IO-by-Muhammad-Shahbaz)
 
 **Github Repository:**
