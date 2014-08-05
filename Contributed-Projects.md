@@ -43,6 +43,12 @@
  <td><a href="#nic_oped">NIC_Oped</a></td>
  </tr>
 
+ <tr>
+ <td>NIC_Oped_1g</td>
+ <td>University of Pisa</td>
+ <td><a href="#nic_oped_1g">NIC_Oped_1G</a></td>
+ </tr>
+
 </table>
 
 
@@ -132,5 +138,19 @@ configuration registers.
 **Short Description:** This is a NIC project using OPED as DMA engine.
 
 **Wiki Page:** [NIC_Oped wiki page](https://github.com/NetFPGA/NetFPGA-public/wiki/NIC%20OPED%20by%20Mario-Flajslik)
+
+**Github Repository:** 
+
+##NIC_Oped_1G
+
+**Owner:** Gianni Antichi
+
+**Organization:** University of Pisa
+
+**Date Added:** 04/08/2014
+
+**Short Description:** This project uses OPED as DMA engine and the Output Port Lookup module from the 1G pipeline.
+
+**Wiki Page:** [NIC_Oped_1G wiki page](https://github.com/NetFPGA/NetFPGA-public/wiki/NetFPGA%201G%20Ported%20NIC%20OPED%201G)
 
 **Github Repository:** 
