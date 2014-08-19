@@ -1,4 +1,4 @@
-[![](http://www.hitechglobal.com/images/NetFPGA_Logo_web.jpg)](http://www.netfpga.org)
+[![](https://github.com/NetFPGA/NetFPGA-public/blob/master/netfpga.png)](http://www.netfpga.org)
 
 Welcome to the NetFPGA wiki
 
