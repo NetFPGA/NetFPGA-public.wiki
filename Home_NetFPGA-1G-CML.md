@@ -15,7 +15,7 @@ The NetFPGA-1G-CML Platform is fully documented on this wiki and we hope you fin
   * [PCIe Interface](PCIe-Interface)
   * [Ethernet PHYs](Ethernet-PHYs)
   * [PIC Subsystem](PIC-Subsystem)
-  * [On-Board I/O](On-Board-I/O)
+  * [On-Board I/O](On-Board)
   * [PMOD Expansion Connectors](PMOD-Expansion-Connectors)
   * [FMC Expansion Connectors](FMC-Expansion-Connectors)
   * Getting Started Guide
