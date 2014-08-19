@@ -4,6 +4,7 @@ applied. Because of this, the device is configured (i.e. programmed) every time 
 also be re-configured at any time power is applied. Once power is removed, the most recently programmed logic 
 configuration is lost. The configuration data is commonly called a bitstream which is most often contained in files 
 of type “.bit” or “.mcs”. These files may be created several different ways using Xilinx development software.
+
 The FPGA may be configured from three different sources. These include the on-board BPI flash, an off-board USB 
 flash drive, or via a PC. The NetFPGA-1G follows a specific configuration sequence when it powers up and comes 
 out of reset. If a valid “download.bit” file is detected on an attached USB flash drive, that bitstream will be used to 
