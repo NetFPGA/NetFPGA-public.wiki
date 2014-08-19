@@ -4,7 +4,7 @@ The NetFPGA-10G Platform is a hardware device combined with an open source code 
 
 The NetFPGA-10G Platform is fully documented on this wiki and we hope you find it useful in learning about the platform. As a starting point, new users may find the [Getting Started Guide](wiki/Getting-Started-Guide) a good place to begin.
 
-  * [Getting Started Guide](wiki/wiki/Getting-Started-Guide)
+  * [Getting Started Guide](Getting-Started-Guide)
   * [Frequently Asked Questions](wiki/Frequent-Asked-Questions)
   * [Code Base Organization and Use](wiki/Code-Base-Organization-and-Use)
   * [Projects](wiki/Projects) and [Project Tracking](wiki/Project-Tracking)
