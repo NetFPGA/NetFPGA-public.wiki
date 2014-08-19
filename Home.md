@@ -4,7 +4,7 @@ Welcome to the NetFPGA wiki
 
 If you are interested to learn about NetFPGA-SUME Platform, refer to the wiki below
 
-[NetFPGA-SUME-Wiki](https://github.com/gkalogeridou/NetFPGA-public/wiki/sumewiki)
+[NetFPGA-SUME-Wiki](https://github.com/NetFPGA/NetFPGA-public/wiki/Home_SUME)
 
 If you are interested to learn about NetFPGA-1G-CML Platform, refer to the wiki below
 
