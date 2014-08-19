@@ -2,14 +2,18 @@
 
 Welcome to the NetFPGA wiki
 
-If you are interested in knowing about NetFPGA-10G Platform, refer to the wiki below
+If you are interested to learn about NetFPGA-SUME Platform, refer to the wiki below
 
-[NetFPGA-10G-Wiki](https://github.com/NetFPGA/NetFPGA-public/wiki)
+[NetFPGA-SUME-Wiki](https://github.com/gkalogeridou/NetFPGA-public/wiki/sumewiki)
 
-If you are interested in knowing about NetFPGA-1G CML, refer to the wiki below
+If you are interested to learn about NetFPGA-1G-CML Platform, refer to the wiki below
 
-[TBD](https://github.com/NetFPGA/NetFPGA-public/wiki)
+[NetFPGA-1G-CML-Wiki](https://github.com/gkalogeridou/NetFPGA-public/wiki/cmlwiki)
 
-If you are interested in knowing about NetFPGA-SUME Platform, refer to the wiki below
+If you are interested to learn about NetFPGA-10G Platform, refer to the wiki below
 
-[TBD](https://github.com/NetFPGA/NetFPGA-public/wiki)
+[NetFPGA-10G-Wiki](https://github.com/gkalogeridou/NetFPGA-public/wiki/10gwiki)
+
+(DEPRECATED) If you are interested to learn about NetFPGA-1G Platform, refer to the wiki below
+
+[NetFPGA-1G-Wiki](https://github.com/NetFPGA/netfpga/wiki)
