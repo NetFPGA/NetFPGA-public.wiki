@@ -16,6 +16,6 @@ If you are interested to learn about NetFPGA-10G Platform, refer to the wiki bel
 
 [NetFPGA-10G-Wiki](https://github.com/NetFPGA/NetFPGA-public/wiki/Home_NetFPGA-10G)
 
-(DEPRECATED) If you are interested to learn about NetFPGA-1G Platform, refer to the wiki below
+(Now in community-support) If you are interested to learn about NetFPGA-1G Platform, refer to the wiki below
 
 [NetFPGA-1G-Wiki](https://github.com/NetFPGA/netfpga/wiki)
