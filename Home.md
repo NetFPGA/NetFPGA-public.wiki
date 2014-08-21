@@ -2,6 +2,8 @@
 
 Welcome to the NetFPGA wiki
 
+The NetFPGA Project hardware devices that boards that, combined with an open source code base, together enable rapid prototyping of networking devices. 
+
 If you are interested to learn about NetFPGA-SUME Platform, refer to the wiki below
 
 [NetFPGA-SUME-Wiki](https://github.com/NetFPGA/NetFPGA-public/wiki/Home_NetFPGA-SUME)
