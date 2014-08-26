@@ -274,3 +274,16 @@ A: Constraints and options of all projects are optimized to meet timing closure.
 Most of the options are optimized without giving any timing violations. Therefore, users don’t need to modify the options. However, implementation with different –t (Placer Cost Table) values are sometimes effective to elimination the timing errors. [The values are possible to change from 1 to 100.] (http://www.xilinx.com/support/documentation/sw_manuals/xilinx13_1/devref.pdf).  Thus, if users can not find out any problems from  additional cores and logics, implementation with different Placer Cost Table values will help to meet timing required. 
 
 Another useful tool for solving timing issues is SmartXplorer. Look at [**UG688 - SmartXplorer for command line users**] (http://www.xilinx.com/support/documentation/user_guides/ug688.pdf) for examples on how to use SmartXplorer.
+
+**Q10: Why did my DMA Test fail ?**
+
+The result of the DMA test may dependent also on the spec of the machine on which the NetFPGA is running.
+Some users reported to have solved this issue by increasing their RAM resource. Other users have tried instructed the kernel to shut down its IOMMU, by writing an argument `intel_iommu=no` in grub configure. Please be very careful while configuring the grub, prior learning is suggested for novice users.
+
+**Q11: Why are some modules not supported for NetFPGA package ?**
+
+Some modules like AXI interconnect and Chipscope is not supported for Virtex5 FPGA's. But NetFPGA uses a
+teak to overcome the above issue.
+
+Refer to line 61 in the below [link](https://github.com/NetFPGA/NetFPGA-10G-live/blob/master/lib/hw/xilinx/pcores/axi_interconnect_v1_02_a/data/axi_interconnect_v2_1_0.mpd)
+
