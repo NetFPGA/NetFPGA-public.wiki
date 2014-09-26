@@ -8,7 +8,7 @@ The NetFPGA-1G-CML Platform is fully documented on this wiki and we hope you fin
   * [Power Supplies](Power-Supplies)
   * [Oscillators and Clocks](Oscillators-and-Clocks)
   * [FPGA Memory](FPGA-Memory)
-  * [DDR3 Memory](DDP3-Memory)
+  * [DDR3 Memory](DDR3-Memory)
   * [QDRII+ Memory](QDRII+-Memory)
   * [BPI Flash Memory](BPI-Flash-Memory)
   * [SD card](SD-card)
