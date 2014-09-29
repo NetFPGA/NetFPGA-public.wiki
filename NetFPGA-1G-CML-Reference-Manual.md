@@ -1,4 +1,35 @@
 <a name="Top"></a>
+
+#### Table of Contents
+* [Overview]                           (#Overview)
+* [FPGA Configuration]                 (#FPGA-Configuration)
+* [Power Supplies]                     (#Power-Supplies)
+* [Oscillators and Clocks]             (#Oscillators-and-Clocks)
+* [FPGA Memory]                        (#FPGA-Memory)
+* [DDR3 Memory]                        (#DDR3-Memory)
+* [QDRII+ Memory]                      (#QDRII+-Memory)
+* [BPI Flash Memory]                   (#BPI-Flash-Memory)
+* [SD Card]                            (#SD-Card)
+* [PCIe Interface]                     (#PCIe-Interface)
+* [Ethernet PHYs]                      (#Ethernet-PHYs)
+* [PIC Subsystem]                      (#PIC-Subsystem)
+* [On-Board I/O]                       (#On-Board-I/O)
+* [PMOD Expansion Connectors]          (#PMOD-Expansion-Connectors)
+* [FMC Expansion Connector]            (#FMC-Expansion-Connector)
+* [Appendix A: Manufacturing Test]     (#Appendix-A:-Manufacturing-Test)
+* [Appendix B: FPGA Pin Constraints]   (#Appendix-B:-FPGA-Pin-Constraints)
+  * [System Clock and Reset]           (#System-Clock-and-Reset)
+  * [DDR3 SDRAM]                       (#DDR3-SDRAM)
+  * [QDRII+]                           (#QDRII+)
+  * [SD Card Connector]                (#SD-Card-Connector)
+  * [PCI Express]                      (#PCI-Express)
+  * [Ethernet PHYS]                    (#Ethernet-PHYS)
+  * [PIC Interface]                    (#PIC-Interface)
+  * [On-Board LED and Button I/O]      (#On-Board-LED-and-Button-I/O)
+  * [PMOD Connectors]                  (#PMOD-Connectors)
+  * [FMC Connector]                    (#FMC-Connector)
+
+## Overview
 The NetFPGA-1G-CML is a versatile, low cost network hardware development
 platform featuring a Xilinx Kintex-7 XC7K325T FPGA and includes four Ethernet
 interfaces capable of negotiating up to 1 GB/s connections. 512 MB of 800 MHz
