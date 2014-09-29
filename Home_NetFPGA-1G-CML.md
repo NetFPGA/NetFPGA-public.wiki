@@ -5,7 +5,7 @@ The NetFPGA-1G-CML Platform is a hardware device combined with an open source co
 The NetFPGA-1G-CML Platform is fully documented on this wiki and we hope you find it useful in learning about the platform. As a starting point, new users may find the [Getting Started Guide](NetFPGA-1G-CML-Getting-Started-Guide) or the [Frequently Asked Questions](NetFPGA-1G-CML-FAQ) a good place to begin. For details on the board, check out the [Reference Manual](NetFPGA-1G-CML-Reference-Manual) and the [schematic](https://github.com/cmlab/NetFPGA-1G-CML/blob/master/doc/NetFPGA-1G-CML_sch.PDF?raw=true).
 
   * [Getting Started Guide](NetFPGA-1G-CML-Getting-Started-Guide)
-  * Frequently Asked Questions(NetFPGA-1G-CML-FAQ)
+  * [Frequently Asked Questions](NetFPGA-1G-CML-FAQ)
   * Code Base Organization and Use
   * Projects and Project Tracking
   * NetFPGA-1G-CML Reference Pipeline
