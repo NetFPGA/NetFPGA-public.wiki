@@ -1,0 +1,3 @@
+![NetFPGA-1G-CML Board](https://github.com/cmlab/NetFPGA-1G-CML/blob/master/images/NetFPGA-1G-CML.png)
+
+Technical specifications for the NetFPGA-1G-CML can be found in the [Reference Manual](NetFPGA-1G-CML-Reference-Manual). Ordering information can be found on the [Digilent website](http://www.digilentinc.com/Products/Detail.cfm?Prod=NETFPGA-1G-CML). The schematic can be found [here](https://github.com/cmlab/NetFPGA-1G-CML/blob/master/doc/NetFPGA-1G-CML_sch.PDF?raw=true).
