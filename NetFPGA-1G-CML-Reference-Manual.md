@@ -49,7 +49,7 @@ measurement, and control.
     <table align="center" border="">
     <tr>
         <td>
-            <a href="NetFPGA-1G-CML.png"><img src="NetFPGA-1G-CML.png"></a>
+            <a href="https://github.com/cmlab/NetFPGA-1G-CML/blob/master/images/NetFPGA-1G-CML.png"><img src="https://github.com/cmlab/NetFPGA-1G-CML/blob/master/images/NetFPGA-1G-CML.png"></a>
         </td>
         <td>
             <ul>
@@ -87,7 +87,7 @@ measurement, and control.
             </ul>
         </td>
         <td>
-            <a href="NetFPGA-1G-CML-Block-Diagram.png"><img src="NetFPGA-1G-CML-Block-Diagram.png"></a>
+            <a href="https://github.com/cmlab/NetFPGA-1G-CML/blob/master/images/NetFPGA-1G-CML-Block-Diagram.png"><img src="https://github.com/cmlab/NetFPGA-1G-CML/blob/master/images/NetFPGA-1G-CML-Block-Diagram.png"></a>
         </td>
     </tr>
     </table>
@@ -160,7 +160,7 @@ you wish to use a power brick with the NetFPGA-1G-CML on the desktop, construct 
 adapter like that shown in Fig. 1. Note that the connectors are shown from the
 connection side in the diagram.
 
-|![](power-connector.png)|
+|![](https://github.com/cmlab/NetFPGA-1G-CML/blob/master/images/NetFPGA-1G-CML-power-connector.png)|
 |------------------------|
 |Figure 1. Power Adapter for Digilent SWPS-60W (connector end view).|
 
@@ -456,7 +456,7 @@ connectors are not keyed, so care should be taken to verify that any connected
 devices have Pin 1 aligned with Pin 1 on the connector. Pin1, VCC and GND are
 clearly labeled on the PCB to help simplify proper connection.
 
-|![](pmod.png)|
+|![](https://github.com/cmlab/NetFPGA-1G-CML/blob/master/images/NetFPGA-1G-CML-pmod.png)|
 |-------------|
 |Figure 2. Pmod Connectors, End View.|
 ###### [Back to Top](#Top)
@@ -493,7 +493,7 @@ Figure 3 shows the signals that are connected on the FMC connector using the
 FMC standard signal names. No signals in the shaded areas are connected except
 for the GNDs.
 
-|[![](FMC-signal-population.jpg)](FMC-signal-population.jpg) |
+|[![](https://github.com/cmlab/NetFPGA-1G-CML/blob/master/images/NetFPGA-1G-CML-FMC-signal-population.jpg)](https://github.com/cmlab/NetFPGA-1G-CML/blob/master/images/NetFPGA-1G-CML-FMC-signal-population.jpg) |
 |--------------------------------|
 |Figure 3. FMC Signal Population |
 ###### [Back to Top](#Top)
