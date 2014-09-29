@@ -4,19 +4,12 @@ The NetFPGA-1G-CML Platform is a hardware device combined with an open source co
 
 The NetFPGA-1G-CML Platform is fully documented on this wiki and we hope you find it useful in learning about the platform. As a starting point, new users may find the [Getting Started Guide](NetFPGA-1G-CML-Getting-Started-Guide) or the [Frequently Asked Questions](NetFPGA-1G-CML-FAQ) a good place to begin. For details on the board, check out the [Reference Manual](NetFPGA-1G-CML-Reference-Manual) and the [schematic](https://github.com/cmlab/NetFPGA-1G-CML/blob/master/doc/NetFPGA-1G-CML_sch.PDF?raw=true).
 
+The NetFPGA-1G-CML shares the same code base as the NetFPGA-10G. This means that most of the IP available for the 10G board can be used with the 1G-CML board. Board specific IP, such as the Ethernet MAC, are unique to each board and therefore a 1G-CML Ethernet MAC has been created. The NetFPGA-1G-CML shares the same standard projects as well. This means that the documentation for the 10G projects also apply to the 1G-CML projects.
+
+  * [NetFPGA-1G-CML Board](NetFPGA-1G-CML-Board)
   * [Getting Started Guide](NetFPGA-1G-CML-Getting-Started-Guide)
   * [Frequently Asked Questions](NetFPGA-1G-CML-FAQ)
-  * Code Base Organization and Use
-  * Projects and Project Tracking
-  * NetFPGA-1G-CML Reference Pipeline
-  * IP Library
-  * Standard IP Interfaces
-  * Running NetFPGA 1G CML Simulations
-  * Running NetFPGA 1G CML Hardware Tests 
-  * Register System
-  * Licensing
-  * NetFPGA-1G-CML Board
-  * Code Base Version Numbering
-  * EDK Tutorials
-  * Performance results: NIC Benchmarks
-  * Release Notes
+  * [Code Base Organization and Use](Code-Base-Organization-and-Use)
+  * [Licensing](Licensing)
+  * [Code Base Version Numbering](Code-Base-Version-Numbering)
+  * [EDK Tutorials](EDK-Tutorials)
