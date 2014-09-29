@@ -103,7 +103,7 @@ To build the IP cores used by the NF1-CML projects:
 This may take a few minutes, and you should see a line that says `//Xilinx PCIe
 core installed.`  If you encounter any problems with this process, please
 consult the [NetFPGA-1G-CML
-FAQ](https://github.com/cmlab/NetFPGA-1G-CML/wiki/NetFPGA-1G-CML-FAQ) and the
+FAQ](NetFPGA-1G-CML-FAQ) and the
 [NetFPGA-1G-CML issue
 tracker](https://github.com/cmlab/NetFPGA-1G-CML/issues?page=1&state=closed) to
 see if there is a solution to your problem.
