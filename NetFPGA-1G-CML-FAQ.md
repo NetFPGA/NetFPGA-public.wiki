@@ -1,4 +1,4 @@
-# Frequently Asked Questions
+# NetFPGA-1G-CML Frequently Asked Questions
 
 ### Part 1 Operating Systems and Xilinx Tools
 
