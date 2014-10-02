@@ -6,10 +6,17 @@ The NetFPGA-1G-CML Platform is fully documented on this wiki and we hope you fin
 
 The NetFPGA-1G-CML shares the same code base as the [NetFPGA-10G](Home_NetFPGA-10G). This means that most of the IP available for the 10G board can be used with the 1G-CML board. Board specific IP, such as the Ethernet MAC, are unique to each board and therefore a 1G-CML Ethernet MAC has been created. The NetFPGA-1G-CML shares the same standard projects as well. This means that the documentation for the 10G projects also apply to the 1G-CML projects.
 
-  * [NetFPGA-1G-CML Board](NetFPGA-1G-CML-Board)
   * [Getting Started Guide](NetFPGA-1G-CML-Getting-Started-Guide)
   * [Frequently Asked Questions](NetFPGA-1G-CML-FAQ)
   * [Code Base Organization and Use](Code-Base-Organization-and-Use)
+  * [Projects](NetFPGA-1G-CML-Projects)
+  * [Reference Pipeline](NetFPGA-10G-Reference-pipeline)
+  * [IP Library](NetFPGA-1G-CML-IP-Library)
+  * [Standard IP Interfaces](Standard-IP-Interfaces)
+  * [Running NetFPGA-1G-CML Simulations](NetFPGA-10G-Simulations)
+  * [Running NetFPGA-1G-CML Hardware Tests](NetFPGA-1G-CML-Hardware-Tests)
+  * [Register System](Register-System)
   * [Licensing](Licensing)
+  * [NetFPGA-1G-CML Board](NetFPGA-1G-CML-Board)
   * [Code Base Version Numbering](Code-Base-Version-Numbering)
   * [EDK Tutorials](EDK-Tutorials)
