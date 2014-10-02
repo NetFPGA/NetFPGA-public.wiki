@@ -89,6 +89,7 @@ RX_FCS_EN, and RX_JUMBO_EN.**
 | 0x18   | TX_PAUSE_HI | TX pause control address high bits |
 | 0x1c   | TX_PAUSE_LO | TX pause control address low bits  |
 
+## Register Descriptions
 
 ##### RX_CTRL
 | Bits  | Name                   | Default Value            | Description                                 |
