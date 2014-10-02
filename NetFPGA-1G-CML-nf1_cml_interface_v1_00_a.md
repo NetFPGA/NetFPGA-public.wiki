@@ -31,23 +31,16 @@ S_AXIS:  Slave AXI4-Stream (TX) bus, 8 bit minimum
 | C_MAC_SEL            | Select which MAC implementation to use. 0: TRIMAC Lite, 1: TRIMAC, 2: UCSD Gig MAC                                 |
 | C_INCLUDE_IDELAYCTRL | All for 1G ports share the IDELAYCTRL between them. Only one of the instantiated ports may include the IDELAYCTRL. |
 | C_M_AXIS_DATA_WIDTH  | Width of AXIS Master (RX) bus. Can be 8, 32, 64, 256                                                               |
-| C_S_AXIS_DATA_WIDTH  | Width of AXIS Slave (TX) bus. Can be 8, 32, 64, 256                                                                |
-| C_TX_EN              | Enable TX by default                                                                                               |
-| C_TX_FC_EN           | Enable TX frame checksum generation by default                                                                     |
-| C_TX_JUMBO_EN        | Enable TX jumbo frames by default                                                                                  |
-| C_RX_EN              | Enable RX by default                                                                                               |
-| C_RX_FC_EN           | Enable RX frame checksum checking by default                                                                       |
-| C_RC_JUMBO_EN        | Enable RX jumbo frames by default                                                                                  |
-
+| C_S_AXIS_DATA_WIDTH  | Width of AXIS Slave (TX) bus. Can be 8, 32, 64, 256                                                                
 The following parameters are only available with the TRIMAC Lite and UCSD MAC:
 
 | Parameter     | Description                                 | Values      |
 | ------------- | ------------------------------------------- | ----------- |
 | C_TX_EN       | Enable TX by default?                       | 1=Yes, 0=No |
-| C_TX_FCS_EN   | Enable TX frame checksum by default         | 1=Yes, 0=No |
+| C_TX_FCS_EN   | Disable automatic padding and checksum generation by default | 1=Yes, 0=No |
 | C_TX_JUMBO_EN | Enable TX jumbo packets by default          | 1=Yes, 0=No |
 | C_RX_EN       | Enable RX by default                        | 1=Yes, 0=No |
-| C_RX_FCS_EN   | Enable RX frame checksum passing by default | 1=Yes, 0=No |
+| C_RX_FCS_EN   | Pass on the RX frame checksum by default    | 1=Yes, 0=No |
 | C_RX_JUMBO_EN | Enable RX jumbo packets by default          | 1=Yes, 0=No |
 
 The following parameters are only available with the TRIMAC Lite:
