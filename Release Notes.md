@@ -1,3 +1,14 @@
+## _NetFPGA 10G v5.0.5_
+
+* Added the Reference Router GUI interface:
+The Java GUI allows the user to change entries in the Routing Table and ARP
+cache as well as the router's MAC and IP addresses. It also provides updates
+on counter values and graphs of throughput and much more.
+
+   wiki: https://github.com/NetFPGA/NetFPGA-public/wiki/NetFPGA-10G-Reference-Router
+
+* Updated statistics for packets droped counter at the interface.
+
 ## _NetFPGA 10G v5.0.4_
 
 * Project related information stored in the bitfile
