@@ -1,21 +1,6 @@
 <a name="Top"></a>
 #### Table of Contents
-* [Overview]                           (NetFPGA-1G-CML-Reference-Manual#overview)
-* [FPGA Configuration]                 (NetFPGA-1G-CML-Reference-Manual#fpga-configuration)
-* [Power Supplies]                     (NetFPGA-1G-CML-Reference-Manual#power-supplies)
-* [Oscillators and Clocks]             (NetFPGA-1G-CML-Reference-Manual#oscillators-and-clocks)
-* [FPGA Memory]                        (NetFPGA-1G-CML-Reference-Manual#fpga-memory)
-* [DDR3 Memory]                        (NetFPGA-1G-CML-Reference-Manual#ddr3-memory)
-* [QDRII+ Memory]                      (NetFPGA-1G-CML-Reference-Manual#qdrii-memory)
-* [BPI Flash Memory]                   (NetFPGA-1G-CML-Reference-Manual#bpi-flash-memory)
-* [SD Card]                            (NetFPGA-1G-CML-Reference-Manual#sd-card)
-* [PCIe Interface]                     (NetFPGA-1G-CML-Reference-Manual#pcie-interface)                                                                                                                                                                                                                                       
-* [Ethernet PHYs]                      (NetFPGA-1G-CML-Reference-Manual#ethernet-phys)
-* [PIC Subsystem]                      (NetFPGA-1G-CML-Reference-Manual#pic-subsystem)
-* [On-Board I/O]                       (NetFPGA-1G-CML-Reference-Manual#on-board-io)
-* [PMOD Expansion Connectors]          (NetFPGA-1G-CML-Reference-Manual#pmod-expansion-connectors)
-* [FMC Expansion Connector]            (NetFPGA-1G-CML-Reference-Manual#fmc-expansion-connector)
-* [Appendix A: Manufacturing Test]     (NetFPGA-1G-CML-Reference-Manual-Appendix-A)
+* [Back to NetFPGA-1G-CML Reference Manual](NetFPGA-1G-CML-Reference-Manual)
 * [Appendix B: FPGA Pin Constraints]   (#Top)
   * [System Clock and Reset]           (#system-clock-and-reset)
   * [DDR3 SDRAM]                       (#ddr3-sdram)                                                                                                                                                                                                                                                                          
@@ -522,4 +507,4 @@ NET FMC_GBTCLK0_M2C_N | LOC = F5;   |
 NET FMC_GBTCLK0_M2C_P | LOC = F6;   |
 NET FMC_GBTCLK1_M2C_N | LOC = D5;   |
 NET FMC_GBTCLK1_M2C_P | LOC = D6;   |
-###### [Back to NetFPGA-1G-CML Reference Manual](NetFPGA-1G-CML-Reference-Manual)
+###### [Back to Top](#Top)
