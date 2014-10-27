@@ -33,6 +33,8 @@ There are a number of packages that should be installed in Fedora 20.  These
 can be installed via the command line using Fedora's package manager, yum.  The
 following command will install necessary packages:
 
+    $ sudo yum groups mark convert
+    $ sudo yum group install "Fedora Eclipse"
     $ sudo yum install make git minicom
 
 For navigating the repository, we also recommend downloading qgit, a graphical
