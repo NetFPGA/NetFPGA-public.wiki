@@ -25,7 +25,7 @@ NF1-CML reference designs, the following components were used:
 ## Preparation
 ### Registration
 You will need to register to gain access to the GitHub repository by visiting
-the [Registration page](https://github.com/cmlab/NetFPGA-1G-CML/wiki/Registration)
+the [Registration page](http://netfpga.org/2014/#/CML_reg_form/)
 and following the instructions there. 
 
 ### Operating System Setup
