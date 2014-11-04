@@ -133,7 +133,12 @@ Please add the release version used in testing
       <td>Instituto Nacional de Telecomunicações</td>
       <td>ICH8 on board ethernet controller (e1000e) "not supported" by Fedora 14</td>
     </tr>
-
+    <tr>
+       <td><a href="http://www8.hp.com/h20195/v2/GetDocument.aspx?docname=c04110962">HP Z800 Workstation</a></td>
+      <td>No BIOS information</td>
+      <td>INRIA, ENS de Lyon</td>
+      <td>No Notes</td>
+    </tr>
 </table>
 
 
