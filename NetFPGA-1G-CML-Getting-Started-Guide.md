@@ -52,12 +52,12 @@ switch on the NF1-CML to the ON position.
 
 ### Step 1: Clone the NetFPGA-1G-CML GitHub Repository
 To begin, clone the CML fork of the NetFPGA-10G-live repository.  The
-repository is located [here](https://github.com/cmlab/NetFPGA-10G-live) (if you
+repository is located [here](https://github.com/NetFPGA/NetFPGA-1G-CML-live) (if you
 receive a 404 page not found, make sure you are logged in to GitHub and revisit
 the site).  Copy the HTTPS clone URL from the right side of the page.  Then,
 clone the repository to a working directory:
 
-    $ git clone https://github.com/cmlab/NetFPGA-10G-live.git
+    $ git clone https://github.com/NetFPGA/NetFPGA-1G-CML-live.git
 
 You will be prompted for your GitHub username and password during this process.
 We recommend cloning the repository instead of downloading the .zip file of a
@@ -104,11 +104,7 @@ To build the IP cores used by the NF1-CML projects:
 
 This may take a few minutes, and you should see a line that says `//Xilinx PCIe
 core installed.`  If you encounter any problems with this process, please
-consult the [NetFPGA-1G-CML
-FAQ](NetFPGA-1G-CML-FAQ) and the
-[NetFPGA-1G-CML issue
-tracker](https://github.com/cmlab/NetFPGA-1G-CML/issues?page=1&state=closed) to
-see if there is a solution to your problem.
+consult the [NetFPGA-1G-CML FAQ](NetFPGA-1G-CML-FAQ) to see if there is a solution to your problem.
 
 ### Step 4: Build and Download the Project
 
