@@ -1,24 +1,18 @@
 # NetFPGA-1G-CML Frequently Asked Questions
 
-### Part 1 Operating Systems and Xilinx Tools
+### Part 1 - Operating Systems and Xilinx Tools
 
-**Q:  Are there any particular OS and Xilinx packages I should have installed before I get started:**
+**Q:  Are there any particular OS and Xilinx packages I should have installed before I get started?**
 
-A: Yes.  We have adopted Fedora 20 (x86_64) and Xilinx ISE Design Suite 14.6.
+A: Yes.  We have adopted Fedora 20 (x86_64) and Xilinx ISE Design Suite 14.6. Also, see the [Getting Started Guide](NetFPGA-1G-CML-Getting-Started-Guide) for a list of other packages that should be installed.
 
 **Q: Are there any other things I should do before I begin?**
 
-A: Please read the NetFPGA-1G-CML Reference Manual page, which provides
-information pertaining to the CML NetFPGA Design
+A: A good first step is to familiarize yourself with the board by going through the [NetFPGA-1G-CML Reference Manual](NetFPGA-1G-CML-Reference-Manual). When you're ready to begin checkout the [Getting Started Guide](NetFPGA-1G-CML-Getting-Started-Guide).
 
-**Q: I am getting the error 'Module windrvr6 is not loaded.  Please reinstall the cable drivers. What can I do?**
+### Part 2 - NetFPGA-1G-CML Codebase
 
-A: Perform the setup described at the link: [Fixing Windrvr6 Error in
-Xilinx](https://github.com/cmlab/NetFPGA-1G-CML/wiki/Fixing-Windrvr-6-Error-In-Xilinx)  
-
-### Part 2 NetFPGA-1G-CML Codebase
-
-**Q:  Have all previous NetFPGA-1G projects been ported to the NetFPGA-1G-CML Project.**
+**Q:  Have all previous NetFPGA-1G projects been ported to the NetFPGA-1G-CML Project?**
 
 A: The following NetFPGA-10G projects have been ported to NetFPGA-1G-CML:
 loopback_test, reference_nic, reference_switch_lite, reference_switch, and
@@ -30,14 +24,13 @@ A: No.  The NetFPGA-1G-CML projects were derived from the more recent
 NetFPGA-10G projects.  The original NetFPGA-1G projects were organized
 differently and were developed using Fedora-13 and Xilinx 10.1.  The
 NetFPGA-1G-CML projects have been developed using Fedora-20 and Xilinx ISE/EDK
-14.6, as mentioned in Part 1: Operating Systems.
+14.6, as mentioned in [Part 1 - Operating Systems and Xilinx Tools](Part_1_-_Operating_Systems_and_Xilinx_Tools).
 
 **Q:  Does the 7-series FPGA support the CAM generator used on the Virtex-5?**
 
-A: Yes, please the README file for the reference_switch and reference_router
-projects.  
+A: Yes, it does now. The CAM generator, as provided by Xilinx, doesn't support the Kintex7 device on the NetFPGA-1G-CML. However, we have provided patches for it that will allow it to work with the Kintex7. Please see the README file in the reference_switch_nf1_cml and reference_router_nf1_cml projects.  
 
-### Part 3 NetFPGA-1G-CML Hardware
+### Part 3 - NetFPGA-1G-CML Hardware
 
 **Q: Does the NetFPGA-1G-CML have to be installed into a host's PCIe socket for development?**
 
@@ -67,7 +60,7 @@ should be visible with VendorID 0x10ee and ProductID 0x4244.
 
 **Q: How should the UART be configured for testing the NetFPGA 1G CML board?**  
 
-A: CML has adopted Minicom for serial communication with the NetFPGA 1G CML
+A: CML has adopted Minicom for serial communication with the NetFPGA-1G-CML
 board.  The UART is accessed using a PmodUSBUART and is seen in the pictures
 connected to the PMOD connector.  
  
@@ -76,9 +69,9 @@ connected to the PMOD connector.
 A:  The loopback test is located in the projects directory,
 loopback_test_nf1_cml.  
 
-* The pcores must first be created by running [make] in the core directory,
-  NetFPGA-10G-live.  
-* Change directories to /NetFPGA-10G-live/projects/loopback_test_nf1_cml and
+* The pcores must first be created by running [make] in the netfpga root directory,
+  `NetFPGA-1G-CML-live`.
+* Change directories to /NetFPGA-1G-CML-live/projects/loopback_test_nf1_cml and
   run [make].
 * Connect the JTAG programming cable to JTAG header and PmodUARTUSB module with
   USB cable to the PMOD connector.  
@@ -97,13 +90,13 @@ loopback_test_nf1_cml.
 ![NetFPGA 1G CML Loopback Test](https://github.com/cmlab/NetFPGA-1G-CML/blob/master/images/NetFPGA-CML-1G-Loopback_comp.jpg?raw=true)  
 **Figure 4 - NetFPGA 1G CML Loopback Test**  
   
-**Q: How do I correct the following error:**   
+**Q: How do I correct the following error?**   
     _ERROR:EDK - BlackBox Netlist file nf1_cml_interface_v1_00_a/netlist/trimac_lite.ngc not found_ 
 
 A: Go to the NetFPGA-10G-live-cml directory and run the following command 'make
 cml_cores'.
 
-**Q: Is there a fix for reference_switch_lite_nf1_cml and reference_switch_nf1_cml Python hardware tests failing on the first run.**  
+**Q: Is there a fix for reference_switch_lite_nf1_cml and reference_switch_nf1_cml Python hardware tests failing on the first run?**  
 
 A: Yes, The issue is associated with a service called 'avahi' present on Fedora
 and Ubuntu which sends out MDNS packets. The service is not required and can be
@@ -132,7 +125,7 @@ std folders should be symbolic links, as shown below:
     lrwxrwxrwx 1 name name   19 Apr 23 10:03 std -> ../../../lib/hw/std  
   
 Extracting the code on a Windows system causes the symbolic links to convert to
-regular files.  This will result in EDK not finding the MPD for th pcores.
+regular files.  This will result in EDK not finding the MPD for the pcores.
 Convert these folders to symbolic pointing to /lib/hw/<folder> as shown above.  
 
 **Q: How do I select the MAC used in the nf1_cml_interface and are there license requirements and limitations?**  
