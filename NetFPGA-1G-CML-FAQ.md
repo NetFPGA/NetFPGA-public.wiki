@@ -24,7 +24,7 @@ A: No.  The NetFPGA-1G-CML projects were derived from the more recent
 NetFPGA-10G projects.  The original NetFPGA-1G projects were organized
 differently and were developed using Fedora-13 and Xilinx 10.1.  The
 NetFPGA-1G-CML projects have been developed using Fedora-20 and Xilinx ISE/EDK
-14.6, as mentioned in [Part 1 - Operating Systems and Xilinx Tools](Part_1_-_Operating_Systems_and_Xilinx_Tools).
+14.6, as mentioned in [Part 1 - Operating Systems and Xilinx Tools](part-1---operating-systems-and-xilinx-tools).
 
 **Q:  Does the 7-series FPGA support the CAM generator used on the Virtex-5?**
 
