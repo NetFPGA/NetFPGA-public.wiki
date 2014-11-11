@@ -48,14 +48,14 @@ the PMOD connector. See photos below.
 **Q: Does the PCIe mode require a specific PCIe driver?**
 
 A: Yes.  The specific Linux driver to access the card while in PCIe mode is
-located at **/projects/reference_nic_nf1_cml/sw/host/driver**.  Run the
-Makefile while in that directory [make].  The Makefile will create the nf10.ko
-file. The nf10.ko can be installed by running the following command [sudo
-insmod nf10.ko].  
+located at `NetFPGA-1G-CML/projects/reference_nic_nf1_cml/sw/host/driver`.  Run the
+Makefile while in that directory `make`.  The Makefile will create the nf10.ko
+file. The nf10.ko can be installed by running the following command `sudo
+insmod nf10.ko`.
 
 Note: The NetFPGA card must be loaded with correct bit stream to operate in
 PCIe mode.  The computer will need to be restarted after loading the bitstream.
-After restarting the computer, run the command [lspci] and the Xilinx card
+After restarting the computer, run the command `lspci` and the Xilinx card
 should be visible with VendorID 0x10ee and ProductID 0x4244.  
 
 **Q: How should the UART be configured for testing the NetFPGA 1G CML board?**  
@@ -66,18 +66,17 @@ connected to the PMOD connector.
  
 **Q: How is the board tested using the loopback test?**  
 
-A:  The loopback test is located in the projects directory,
-loopback_test_nf1_cml.  
+A:  The loopback test is located in the projects directory, loopback_test_nf1_cml.
 
-* The pcores must first be created by running [make] in the netfpga root directory,
+* The pcores must first be created by running `make` in the netfpga root directory,
   `NetFPGA-1G-CML-live`.
 * Change directories to /NetFPGA-1G-CML-live/projects/loopback_test_nf1_cml and
-  run [make].
+  run `make`.
 * Connect the JTAG programming cable to JTAG header and PmodUARTUSB module with
   USB cable to the PMOD connector.  
 * Connect one Ethernet cable between ETH1 and ETH2 and another between ETH3 and
   ETH4. 
-* After the [make] has successfully completed, run [make download].  
+* After the `make` has successfully completed, run `make download`.
      * This will download bitfile located in
        /projects/loopback_test_nf1_cml/bitfiles into the FPGA.
 * Upon completion the Minicom terminal should display the test configuration
@@ -93,7 +92,7 @@ loopback_test_nf1_cml.
 **Q: How do I correct the following error?**   
     _ERROR:EDK - BlackBox Netlist file nf1_cml_interface_v1_00_a/netlist/trimac_lite.ngc not found_ 
 
-A: Go to the NetFPGA-10G-live-cml directory and run the following command 'make
+A: Go to the NetFPGA-1G-CML-live directory and run the following command 'make
 cml_cores'.
 
 **Q: Is there a fix for reference_switch_lite_nf1_cml and reference_switch_nf1_cml Python hardware tests failing on the first run?**  
