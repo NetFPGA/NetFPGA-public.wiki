@@ -109,6 +109,12 @@
  <td><a href="#simple_switch_oped_10g">link</a></td>
  </tr>
 
+ <tr>
+ <td>RLDRAM Stream</td>
+ <td>University of Cambridge</td>
+ <td><a href="#RLDRAM Stream">link</a></td>
+ </tr>
+
 </table>
 
 
@@ -352,5 +358,19 @@ configuration registers.
 **Short Description:** This project implements a bare minimum functionality of a learning CAM switch. In general, it's useful as a base module for implementing more complex custom switching fabrics. 
 
 **Wiki Page:** [Simple_Switch_Oped_10G wiki page](https://github.com/NetFPGA/NetFPGA-public/wiki/Simple-Switch)
+
+**Github Repository:**
+
+##RLDRAM Stream
+
+**Owner:** Jong Hun Han
+
+**Organization:** University of Cambridge
+
+**Date Added:** 06/03/2014
+
+**Short Description:** This RLDRAM AXI-Stream contrib project is to implement a reference nic with a Xilinx RLDRAM controller to use the RLDRAM as a packet buffer.
+
+**Wiki Page:** [RLDRAM Stream wiki page](https://github.com/NetFPGA/NetFPGA-public/wiki/NetFPGA-10G-RLDRAM-Stream)
 
 **Github Repository:**
