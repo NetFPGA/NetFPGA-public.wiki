@@ -18,7 +18,7 @@ NF1-CML reference designs, the following components were used:
 **Software**
 
 * Operating System: [Fedora 20 64-bit](http://fedoraproject.org/en/get-fedora) (kernel version 3.14.7 at the time of writing)
-* Xilinx Tools - [ISE Design Suite 14.6](http://www.xilinx.com/support/download/index.html/content/xilinx/en/downloadNav/design-tools/v2012_4---14_6.html)
+* Xilinx Tools - [ISE Design Suite 14.6](http://www.xilinx.com/support/download/index.html/content/xilinx/en/downloadNav/design-tools/v2012_4---14_6.html) *(See the [Licensing page](NetFPGA-1G-CML-Licensing) for details on Xilinx licenses.)*
 
 
 
