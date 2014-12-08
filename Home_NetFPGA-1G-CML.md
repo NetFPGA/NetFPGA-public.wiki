@@ -17,7 +17,7 @@ The NetFPGA-1G-CML shares the same code base as the [NetFPGA-10G](Home_NetFPGA-1
   * [Running NetFPGA-1G-CML Simulations](NetFPGA-10G-Simulations)
   * [Running NetFPGA-1G-CML Hardware Tests](NetFPGA-1G-CML-Hardware-Tests)
   * [Register System](Register-System)
-  * [Licensing](Licensing)
+  * [Licensing](NetFPGA-1G-CML-Licensing)
   * [NetFPGA-1G-CML Board](NetFPGA-1G-CML-Board)
   * [Code Base Version Numbering](Code-Base-Version-Numbering)
   * [EDK Tutorials](EDK-Tutorials)
