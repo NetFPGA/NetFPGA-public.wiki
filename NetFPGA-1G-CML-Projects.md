@@ -10,3 +10,7 @@ The following is a list of links to the documentation for each of the reference 
   * [NetFPGA-1G-CML Learning CAM Switch](NetFPGA-1G-CML-Learning-CAM-Switch)
   * [NetFPGA-1G-CML Learning Switch (Lite)](NetFPGA-1G-CML-Learning-Switch-Lite)
   * [NetFPGA-1G-CML Reference Router](NetFPGA-1G-CML-Reference-Router) 
+
+The following is a list of the contributed projects for the NetFPGA-1G-CML.
+
+  * [IO Example Design](NetFPGA-1G-CML-IO-Example-Design)
