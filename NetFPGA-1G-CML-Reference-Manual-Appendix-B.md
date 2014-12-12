@@ -237,6 +237,13 @@ NET sd-d3   | LOC = AE18    | IOSTANDARD = LVCMOS18;
 
 
 #### PCI Express
+PCIe Lane       | Transceiver Placement
+----------------|----------------------
+Lane 0          | GTXE2_CHANNEL_X0Y3
+Lane 1          | GTXE2_CHANNEL_X0Y2
+Lane 2          | GTXE2_CHANNEL_X0Y1
+Lane 3          | GTXE2_CHANNEL_X0Y0
+
 Port Name       | IO Location | IO Standard Type
 ----------------|-------------|-----------------
 NET pcie-tx0_p  | LOC = H2;   |
