@@ -239,22 +239,22 @@ NET sd-d3   | LOC = AE18    | IOSTANDARD = LVCMOS18;
 #### PCI Express
 Port Name       | IO Location | IO Standard Type
 ----------------|-------------|-----------------
-NET pcie-rx0_p  | LOC = H2;   |
-NET pcie-tx0_p  | LOC = J4;   |
-NET pcie-rx0_n  | LOC = H1;   |
-NET pcie-tx0_n  | LOC = J3;   |
-NET pcie-rx1_p  | LOC = K2;   |
-NET pcie-tx1_p  | LOC = L4;   |
-NET pcie-rx1_n  | LOC = K1;   |
-NET pcie-tx1_n  | LOC = L3;   |
-NET pcie-rx2_p  | LOC = M2;   |
-NET pcie-tx2_p  | LOC = N4;   |
-NET pcie-rx2_n  | LOC = M1;   |
-NET pcie-tx2_n  | LOC = N3;   |
-NET pcie-rx3_p  | LOC = P2;   |
-NET pcie-tx3_p  | LOC = R4;   |
-NET pcie-rx3_n  | LOC = P1;   |
-NET pcie-tx3_n  | LOC = R3;   |
+NET pcie-tx0_p  | LOC = H2;   |
+NET pcie-rx0_p  | LOC = J4;   |
+NET pcie-tx0_n  | LOC = H1;   |
+NET pcie-rx0_n  | LOC = J3;   |
+NET pcie-tx1_p  | LOC = K2;   |
+NET pcie-rx1_p  | LOC = L4;   |
+NET pcie-tx1_n  | LOC = K1;   |
+NET pcie-rx1_n  | LOC = L3;   |
+NET pcie-tx2_p  | LOC = M2;   |
+NET pcie-rx2_p  | LOC = N4;   |
+NET pcie-tx2_n  | LOC = M1;   |
+NET pcie-rx2_n  | LOC = N3;   |
+NET pcie-tx3_p  | LOC = P2;   |
+NET pcie-rx3_p  | LOC = R4;   |
+NET pcie-tx3_n  | LOC = P1;   |
+NET pcie-rx3_n  | LOC = R3;   |
 NET pcie-clk_p  | LOC = H6;   |
 NET pcie-clk_n  | LOC = H5;   |
 NET pcie-perstn | LOC = L17   | IOSTANDARD = LVCMOS33 \| PULLUP \| NODELAY;
