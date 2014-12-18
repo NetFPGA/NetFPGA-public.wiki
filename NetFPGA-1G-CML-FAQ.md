@@ -15,6 +15,10 @@ A: In short, you'll need to have a Xilinx ISE/EDK license. The XC7K325T FPGA dev
 
 A: A good first step is to familiarize yourself with the board by going through the [NetFPGA-1G-CML Reference Manual](NetFPGA-1G-CML-Reference-Manual). When you're ready to begin checkout the [Getting Started Guide](NetFPGA-1G-CML-Getting-Started-Guide).
 
+**Q: Why does my on-board JTAG stop working after a reboot?**
+
+A: You are most likely using an older version of the Digilent Adept software. Go to the [Digilent website](http://digilentinc.com/Products/Detail.cfm?NavPath=2,66,828&Prod=ADEPT2) and install the Adept 2.16.1 Runtime if you're on Linux or the Adept 2.16.1 System if you're on Windows.
+
 ### Part 2 - NetFPGA-1G-CML Codebase
 
 **Q:  Have all previous NetFPGA-1G projects been ported to the NetFPGA-1G-CML Project?**
