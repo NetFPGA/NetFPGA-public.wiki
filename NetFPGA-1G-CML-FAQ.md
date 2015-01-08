@@ -17,7 +17,7 @@ A: A good first step is to familiarize yourself with the board by going through 
 
 **Q: Why does my on-board JTAG stop working after a reboot?**
 
-A: You are most likely using an older version of the Digilent Adept software. Go to the [Digilent website](http://digilentinc.com/Products/Detail.cfm?NavPath=2,66,828&Prod=ADEPT2) and install the Adept 2.16.1 Runtime if you're on Linux or the Adept 2.16.1 System if you're on Windows.
+A: You are most likely using an older version of the Digilent Adept software. Go to the [Digilent website](http://digilentinc.com/Products/Detail.cfm?NavPath=2,66,828&Prod=ADEPT2) and install the Adept 2.16.1 Runtime  (or later version) if you're on Linux or the Adept 2.16.1 System (or later version) if you're on Windows.
 
 ### Part 2 - NetFPGA-1G-CML Codebase
 
