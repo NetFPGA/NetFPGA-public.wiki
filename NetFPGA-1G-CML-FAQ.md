@@ -147,7 +147,7 @@ C_MAC_SEL = 0 : Xilinx tri-mode Ethernet MAC with external registers (TRIMAC_LIT
 C_MAC_SEL = 1 : Xilinx tri-mode Ethernet MAC with internal registers (TRIMAC)
 C_MAC_SEL = 2 : UCSD Ethernet MAC (default)
 
-**Q: Hardware tests occasionally fail with a message saying the received packet was an unexpected length of 62.  How do I fix this?
+**Q: Hardware tests occasionally fail with a message saying the received packet was an unexpected length of 62.  How do I fix this?**
 
 A:  Interfaces using IPv6 may periodically send Router Solicitation packets which have a length of 62 bytes.  If you are using a dual-port NIC for tests (e.g. reference_nic_nf1_cml project), the system may send these router solicitation packets out of the dual NICs while the test is running, which will cause the test to fail.  You can verify that this is the cause on your system by analyzing the dual NIC interfaces with Wireshark and looking for Router Solicitation packets.
 
