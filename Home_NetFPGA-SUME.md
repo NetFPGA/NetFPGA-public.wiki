@@ -10,7 +10,7 @@ The peripheral subsystems adds to the four SFP+ transceivers with replaceable DD
 
 An article describing the card is to appear in the upcoming September/October issue of IEEE Micro Magazine - the official link to the article is [here](http://ieeexplore.ieee.org/xpl/login.jsp?tp=&arnumber=6866035&url=http%3A%2F%2Fieeexplore.ieee.org%2Fstamp%2Fstamp.jsp%3Ftp%3D%26arnumber%3D6866035). You can access the pre-print version of the paper [here](http://www.cl.cam.ac.uk/~nz247/publications/zilberman2014sume.pdf).
 
-At this stage, we want to register the interest in purchasing the board, so as to adapt the upcoming assembly’s quantities. If you are interested as an early adopter: joining the alpha programme, or would like to be kept up to date on NetFPGA SUME, please fill this [form](http://netfpga.org/SUME_reg_form.html).
+If you would like to be kept up to date on NetFPGA SUME, please fill this [form](http://netfpga.org/SUME_reg_form.html).
 
 We hope you are as excited as we are to have this new addition to our growing family of open-source NetFPGA platforms, and we hope that you will be part of our exciting future.
 
