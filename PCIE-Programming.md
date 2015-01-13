@@ -70,7 +70,7 @@ e.g.) ./impact_run.sh ../../projects/reference_nic/bitfiles/reference_nic.bit ..
 
 8)	Find out PCIE configuration
 
-    lspci –d *:4244 –vxx
+    lspci -d *:4244 -vxx
 
 You should see NetFPGA-10G  Xilinx PCIE configuration information from this command.
 
@@ -139,9 +139,7 @@ Remove and load nf10.ko kernel driver.
 
      insmod nf10.ko
 
-Go to ./NetFPGA-10G-live/ projects/reference_nic/sw/host/apps/
-
-    ./netfpga10g_ver
+Then run dmesg and verify the image details
 
 Configure back to Flash B
 
@@ -159,9 +157,7 @@ Remove and load nf10.ko kernel driver.
 
     insmod nf10.ko
 
-Go to ./NetFPGA-10G-live/ projects/reference_nic/sw/host/apps/
-
-    ./netfpga10g_ver
+Then run dmesg and verify the image details
 
 
 
