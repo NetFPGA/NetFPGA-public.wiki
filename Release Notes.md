@@ -1,3 +1,9 @@
+## _NetFPGA 10G v5.0.6_
+
+* Patch for reference nic project to enable PCIe programming
+
+   wiki: https://github.com/NetFPGA/NetFPGA-public/wiki/PCIE-Programming
+
 ## _NetFPGA 10G v5.0.5_
 
 * Added the Reference Router GUI interface:
