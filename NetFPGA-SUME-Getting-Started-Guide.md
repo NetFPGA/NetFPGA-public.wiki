@@ -47,3 +47,12 @@ Continue on from here once you registered.
 
 ## Download the Code Base
 
+The code base for NetFPGA-SUME board is available as a git repository hosted on GitHub.
+
+After you have gained access to the repository, change into your desired directory and execute the following command:
+
+    git clone git@github.com:NetFPGA/NetFPGA-SUME-live.git
+
+For more information about git and GitHub in general, please consult GitHub help.
+
+# Section III: 
