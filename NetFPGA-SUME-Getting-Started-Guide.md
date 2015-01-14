@@ -1,1 +1,49 @@
 Welcome to the NetFPGA-SUME getting started guide!
+
+This guide is for new users. It covers:
+
+* System Requirements.
+* Downloading the code repository.
+* Installation.
+* Testing your board.
+* What to do next!
+
+Let's get started...
+
+# Section I: System Requirement
+
+## Operating Systems
+
+In principle, any operating system that can run Xilinx ISE Design Suite should work for composing and synthesizing the IP in the code base. However, please note that the NetFPGA team develops strictly on Linux. While hardware composition and synthesis can be done on any platform which runs the Xilinx tools, software components of the NetFPGA-10G platform have been and will continue to be developed initially for Linux. The Linux Operating System that NetFPGA team has been using to develop the software packages include CentOS/RHEL 6.5/7.0 (x86_64), Fedora 19/20 (x86_64). Special care is needed for installing the driver on Linux Operating Systems. The Reference Operating System page (coming soon) will provide you instructions about how to set up the development system.
+
+## Xilinx Tools
+
+To do any devgelopment you will need the Xilinx Vivado Design Suite. Please note that the NetFPGA team strives to always use the latest version of the tools, and we strongly advise all other developers to do the same. At the time of writing, the version is Xilinx Vivado Design Suite 2014.4.
+
+## Xilinx IP Core License
+
+In order to build bitstreams, you must have a valid license for Xilinx 10G MAC
+
+## Network Cables
+
+THe NetFPGA-SUME board have four SFP+ connectors for 10Gb Ethernet. The IP core supports 10GBASE-SR/LR PHYs.
+The PHYs we used in development is AVAGO AFBR-709SMZ with Multimode OM3 10Gb Fibre. Here is a list of Verified 10G cables (Comming Soon).
+
+## Host Motherboard
+
+The NetFPGA-SUME board works both standalone and in hosts. If you intended to use the NetFPGA-SUME board win a host, you need to make sure that the motherboard supports PCI Express Gen3 X8 configuration. It is recommended that have up-to-date firmware on your motherboard. For some motherboard, you may need to set the PCI Express configuration to Gen3 in BIOS configuration manually.
+
+## Other Stuff
+
+You need a micro-USB cable to access the JTAG chain or serial port of the reference design. You can also use a Xilinx Platform Programming cable to access the JTAG chain on board.
+
+# Section II: Register for the Beta Program
+
+Prior to accessing code, we need you to register. We do this uto understand who is using NetFPGA-SUME so please give as complete answers as you can. The better usage we can show, the more support we can motivate sponsors to provide.
+
+Feel free to explore the wiki, it is publicly readable.
+
+Continue on from here once you registered.
+
+## Download the Code Base
+
