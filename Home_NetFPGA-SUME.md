@@ -12,6 +12,8 @@ An article describing the card is to appear in the upcoming September/October is
 
 If you would like to be kept up to date on NetFPGA SUME, please fill this [form](http://netfpga.org/2014/#SUME_reg_form).
 
+As a starting point, new users may find the [Getting Started Guide](NetFPGA-SUME-Getting-Started-Guide) a good place to begin.
+
 We hope you are as excited as we are to have this new addition to our growing family of open-source NetFPGA platforms, and we hope that you will be part of our exciting future.
 
 --- The NetFPGA SUME team. ---
