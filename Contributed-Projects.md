@@ -110,9 +110,9 @@
  </tr>
 
  <tr>
- <td>RLDRAM Stream</td>
+ <td>RLDRAM_Stream</td>
  <td>University of Cambridge</td>
- <td><a href="#RLDRAM Stream">link</a></td>
+ <td><a href="#rldram_stream">link</a></td>
  </tr>
 
 </table>
@@ -361,7 +361,7 @@ configuration registers.
 
 **Github Repository:**
 
-##RLDRAM Stream
+##RLDRAM_Stream
 
 **Owner:** Jong Hun Han
 
