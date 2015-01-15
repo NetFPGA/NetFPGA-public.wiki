@@ -84,7 +84,7 @@ PlanAhead is provided with 32-bit binaries, and thus it requires that 32-bit OS 
 
 A: Both simulations and regression tests depend on the library scapy, which itself requires a python 2.x interpreter version 2.5 or newer. Some operating systems, including Redhat EL 4 and 5, provide only python 2.4, which cannot be upgraded without breaking RHEL's own system management scripts.
 
-There are 3rd party RPMs that provide suitable versions of python as documented [here](http://blog.boxedice.com/2010/01/19/updating-python-on-rhelcentos), [here](http://agilesysadmin.net/recent-python-on-rhel-or-centos) and [here](http://www.geekymedia.com/uncategorized/rhel5-centos5-rpms-for-python-2-5-and-2-6), amongst others. If there are dependency problems, or your local environment prevents you from installing 3rd party RPMs, you can [download and install from source](http://www.python.org/getit/releases/2.7.2/). If you don't have root on your own machine, python can be installed into your home directory. After unpacking the source tarball, run configure like so:
+There are 3rd party RPMs that provide suitable versions of python as documented [here](http://blog.boxedice.com/2010/01/19/updating-python-on-rhelcentos), [here](http://agilesysadmin.net/recent-python-on-rhel-or-centos) and [here](http://www.geekymedia.com/uncategorized/rhel5-centos5-rpms-for-python-2-5-and-2-6), amongst others. If there are dependency problems, or your local environment prevents you from installing 3rd party RPMs, you can [download and install from source](https://www.python.org/getit/releases). If you don't have root on your own machine, python can be installed into your home directory. After unpacking the source tarball, run configure like so:
 
 ```bash
 machine:~/Python-2.7.2$ ./configure --prefix=$HOME
@@ -286,4 +286,3 @@ Some modules like AXI interconnect and Chipscope is not supported for Virtex5 FP
 teak to overcome the above issue.
 
 Refer to line 61 in the below [link](https://github.com/NetFPGA/NetFPGA-10G-live/blob/master/lib/hw/xilinx/pcores/axi_interconnect_v1_02_a/data/axi_interconnect_v2_1_0.mpd)
-
