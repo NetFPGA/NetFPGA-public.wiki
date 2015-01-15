@@ -28,13 +28,13 @@ contrib-projects/ported_router_10g
   * Contribution
     * [nf10_axis_pbs_bridge](https://github.com/NetFPGA/NetFPGA-public/wiki/AXI4-Stream-and-Packet-Bus-Bridge)
     * [nf10_axilite_rbs_bridge](https://github.com/NetFPGA/NetFPGA-public/wiki/AXI4-Lite-and-Register-Bus-Bridge)
-    * [nf1g_router_port](NetFPGA-1G-Router-Port)
+    * nf1g_router_port
   * Other
     * [diff_input_buf](http://www.xilinx.com/support/answers/19539.htm)
 
 ## Description
 
-This section describes the mechanism for integrating existing [1G Output Port Lookup modules](www.netfpga.org) into the 10G pipeline. This has been achieved using two newly developed IP cores namely, [AXI4-Stream to Packet Bus Bridge](AXI4-Stream-and-Packet-Bus-%28nf1g%29-Bridge) and [AX4-Lite to Register Bus Bridge](AXI4-Lite-and-Register-Bus-%28nf1g%29-Bridge). Remainder of the section is on how to use these two bridges in a 10G design. For information on rest of the reference pipeline, visit [NetFPGA 10G Reference NIC 1G](NetFPGA-10G-Reference-NIC-1G).
+This section describes the mechanism for integrating existing [1G Output Port Lookup modules](www.netfpga.org) into the 10G pipeline. This has been achieved using two newly developed IP cores namely, [AXI4-Stream to Packet Bus Bridge](https://github.com/NetFPGA/NetFPGA-public/wiki/AXI4-Stream-and-Packet-Bus-Bridge) and [AX4-Lite to Register Bus Bridge](https://github.com/NetFPGA/NetFPGA-public/wiki/AXI4-Lite-and-Register-Bus-Bridge). Remainder of the section is on how to use these two bridges in a 10G design. For information on rest of the reference pipeline, visit [NetFPGA 10G Reference NIC 1G](NetFPGA-10G-Reference-NIC-1G).
 
 ## Using the Bridges
 These two libraries are tested using Output Port Lookup Modules (OPL) taken from NetFPGA-1G core library e.g. NIC, Learning CAM Switch and CAM Router. Here we provide a general
@@ -139,8 +139,8 @@ In this section, we describe the process of porting the NetFPGA-1G CAM router to
 ## Software Plane
 Three are the main software utilities provided with the router:
    * CLI (Command Line Interface, useful to manage ARP table and Forwarding Table).
-   * Router Kit Daemon (simple approach to providing hardware acceleration to an unmodified Linux system) - for more information, refer to : [Router Kit Daemon Web Page](http://wiki.netfpga.org/foswiki/bin/view/NetFPGA/OneGig/RouterKitWalkthrough)
-   * SCONE (Software Component of NetFPGA, a user level router that performs IPv4 forwarding) - for more information, refer to: [SCONE Web Page](http://wiki.netfpga.org/foswiki/bin/view/NetFPGA/OneGig/SCONEWalkthrough)
+   * Router Kit Daemon (simple approach to providing hardware acceleration to an unmodified Linux system)
+   * SCONE (Software Component of NetFPGA, a user level router that performs IPv4 forwarding)
 
 ## Functional Testing
 
