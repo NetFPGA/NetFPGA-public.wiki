@@ -6,7 +6,7 @@ To enable the register system, user must ensure that following exists:
 
 1) In the _project/Makefile_ verify that the _exporttosdk_ flag exists under the _all_ target. 
 
-For example in [contrib-projects/flash/Makefile](https://github.com/NetFPGA/NetFPGA-10G-live/blob/master/contrib-projects/flash/Makefile):
+For example in [contrib-projects/flash/Makefile](https://github.com/NetFPGA/NetFPGA-10G-live/blob/master/contrib-projects/flash_oped/Makefile):
 
 ```bash
 all:
@@ -16,7 +16,7 @@ all:
 	cp $(HW)/implementation/download.bit bitfiles/
 ```
 
-or in the [contrib-projects/openflowswitch/Makefile](https://github.com/NetFPGA/NetFPGA-10G-live/blob/master/contrib-projects/openflowswitch/Makefile):
+or in the [contrib-projects/openflowswitch/Makefile](https://github.com/NetFPGA/NetFPGA-10G-live/blob/master/contrib-projects/openflow_switch/Makefile):
 
 ```bash
 all:
@@ -73,7 +73,7 @@ Upon successful build, following code structure will be created under the _proje
     |  ...
     |  `-- xparameters.h
 
-This is an example taken from the [Contributed Flash](Contributed-Flash-by-Muhammad-Shahbaz) project. The _xparameters.h_ is the global defines file containing project specific definitions like base addresses and some other core specific parameter definitions. The [emc_v4_00_a](https://github.com/NetFPGA/NetFPGA-10G-live/tree/master/lib/sw/xilinx/drivers/emc_v4_00_a) driver, in the above example, operates with the [axi_emc_v1_01_a](https://github.com/NetFPGA/NetFPGA-10G-live/tree/master/lib/hw/xilinx/pcores/axi_emc_v1_01_a) core. It provides register offset definitions and functions for flash read(s)/write(s) and programming operations. The [nf10_configure](https://github.com/NetFPGA/NetFPGA-10G-live/tree/master/contrib-projects/flash/sw/host/nf10_configure) utility provided with the Contributed Flash project, utilises these header/code files and provides a user-space flash application for configuring and programming on-board flash devices.
+This is an example taken from the [Contributed Flash](Contributed-Flash-by-Muhammad-Shahbaz) project. The _xparameters.h_ is the global defines file containing project specific definitions like base addresses and some other core specific parameter definitions. The [emc_v4_00_a](https://github.com/NetFPGA/NetFPGA-10G-live/tree/master/lib/sw/xilinx/drivers/emc_v4_00_a) driver, in the above example, operates with the [axi_emc_v1_01_a](https://github.com/NetFPGA/NetFPGA-10G-live/tree/master/lib/hw/xilinx/pcores/axi_emc_v1_01_a) core. It provides register offset definitions and functions for flash read(s)/write(s) and programming operations. The [nf10_configure](https://github.com/NetFPGA/NetFPGA-10G-live/tree/master/contrib-projects/flash_oped/sw/host/nf10_configure) utility provided with the Contributed Flash project, utilises these header/code files and provides a user-space flash application for configuring and programming on-board flash devices.
 
 ## Examples
 
