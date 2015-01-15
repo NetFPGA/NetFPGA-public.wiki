@@ -21,7 +21,7 @@ In addition the input arbiter will have one AXI lite interface for control and s
 
 All streaming interfaces will provide the standardized AXI streaming interface parameters relating to data width etc. - see interface description:
 
-[Standard Interfaces for NetFPGA-10G Platform IP](Standard+Interfaces+for+NetFPGA-10G+Platform+IP)
+[Standard Interfaces for NetFPGA-10G Platform IP](https://github.com/NetFPGA/NetFPGA-public/wiki/Standard-IP-Interfaces)
 
 The AXI lite interface provides the standardized AXI lite parameters - again see interface description.
 
@@ -68,7 +68,7 @@ In addition the input arbiter will have one AXI lite interface for control and s
 
 All streaming interfaces will provide the standardized AXI streaming interface parameters relating to data width etc. - see interface description:
 
-[Standard Interfaces for NetFPGA-10G Platform IP](Standard+Interfaces+for+NetFPGA-10G+Platform+IP)
+[Standard Interfaces for NetFPGA-10G Platform IP](https://github.com/NetFPGA/NetFPGA-public/wiki/Standard-IP-Interfaces)
 
 The AXI lite interface provides the standardized AXI lite parameters - again see interface description.
 
