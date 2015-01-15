@@ -55,3 +55,5 @@ After you have gained access to the repository, change into your desired directo
 For more information about git and GitHub in general, please consult GitHub help.
 
 # Section III: 
+
+![NetFPGA-SUME Out of Box](https://reference.digilentinc.com/_media/sume:netfpga-sume_iic.svg)
