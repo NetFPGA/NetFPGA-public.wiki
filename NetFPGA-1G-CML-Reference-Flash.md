@@ -142,7 +142,7 @@ download the bitstream to the flash.
    You should see a line beginning with nf10_eth_driver. If not, follow the
    instructions on the [Driver Quick Start](NIC%20Driver%20Quick%20Start) page.
 
-6. Run the [nf1_cml_configure](nf1_cml_configure) command as follows:
+6. Run the nf1_cml_configure command as follows:
    `./nf1_cml_configure -b <BITSTREAM> -a 0x00000000 -i` Replace <BITSTREAM>
    with the appropriate bitstream to download to the BPI flash.
 5. The FPGA should now be reconfigured and running the bitstream that was
