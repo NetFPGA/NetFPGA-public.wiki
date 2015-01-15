@@ -26,8 +26,8 @@ contrib-projects/ported_router_10g
     * [proc_sys_reset](http://www.xilinx.com/support/documentation/ip_documentation/proc_sys_reset.pdf)
     * [clock_generator](http://www.xilinx.com/support/documentation/ip_documentation/clock_generator.pdf)
   * Contribution
-    * [nf10_axis_pbs_bridge](AXI4-Stream-and-Packet-Bus-%28nf1g%29-Bridge)
-    * [nf10_axilite_rbs_bridge](AXI4-Lite-and-Register-Bus-%28nf1g%29-Bridge)
+    * [nf10_axis_pbs_bridge](https://github.com/NetFPGA/NetFPGA-public/wiki/AXI4-Stream-and-Packet-Bus-Bridge)
+    * [nf10_axilite_rbs_bridge](https://github.com/NetFPGA/NetFPGA-public/wiki/AXI4-Lite-and-Register-Bus-Bridge)
     * [nf1g_router_port](NetFPGA-1G-Router-Port)
   * Other
     * [diff_input_buf](http://www.xilinx.com/support/answers/19539.htm)
