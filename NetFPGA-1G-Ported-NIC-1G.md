@@ -38,7 +38,7 @@ contrib-projects/ported_nic_1g
 
 ## Description
 
-For information on the NetFPGA-1G NIC module and how to port it on the new 10G platform, visit [NetFPGA-1G Ported Switch 10G](NetFPGA-1G-Ported-Switch-10G) respectively. 
+For information on the NetFPGA-1G NIC module and how to port it on the new 10G platform, visit [NetFPGA-1G Ported Switch 10G](NetFPGA-1G-Ported-Switch-10G). 
 
 ## Block Diagram
 
