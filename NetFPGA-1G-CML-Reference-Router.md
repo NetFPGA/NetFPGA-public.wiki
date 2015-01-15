@@ -109,8 +109,7 @@ NetFPGA.
 The router SCONE ( '''S''' oftware '''C'''omponent '''O'''f '''Ne'''tFPGA) is a
 user level router that performs IPv4 forwarding, handles ARPs and various ICMP
 messages, has telnet (port 23) and web (port 8080) interfaces to handle router
-control, and also implements a subset of OSPF named
-[http://yuba.stanford.edu/cs344_public/docs/pwospf_ref.txt PW-OSPF]. SCONE
+control, and also implements a subset of OSPF named PW-OSPF. SCONE
 mirrors a copy of its MAC addresses, IP addresses, routing table, and ARP table
 to the NetFPGA card which hardware accelerates the forwarding path.
 
@@ -140,8 +139,7 @@ to the NetFPGA card which hardware accelerates the forwarding path.
 1. (Optional) Specify a file to log packets in pcap format 
   * Specify a file using the '-l' command line parameter, ie '-l scone.log',
     all packets received by SCONE will be logged using pcap format to this
-    file. This file can be opened and examined using [http://www.wireshark.org/
-    Wireshark]. Note packets that take the hardware forwarding path will not
+    file. This file can be opened and examined using [Wireshark](http://www.wireshark.org/). Note packets that take the hardware forwarding path will not
     appear in this log file.
 
 To modify the way SCONE operates after launch, use the telnet command line
