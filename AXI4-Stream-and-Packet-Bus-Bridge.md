@@ -60,7 +60,3 @@ This block functions as a bridge between the AXI stream bus and the native NetFP
 ![Example of valid transaction](ModuleInterface.png)
 
 Note: This core provides bridging support for the streaming interfaces only. For register path please visit [AXI4-Lite and Register Bus Bridge](AXI4-Lite-and-Register-Bus-Bridge).
-
-## External references
-
-1. Reference router (NetFPGA-1G): [http://netfpga.org/foswiki/bin/view/NetFPGA/OneGig/ReferenceRouterWalkthrough](http://netfpga.org/foswiki/bin/view/NetFPGA/OneGig/ReferenceRouterWalkthrough)
