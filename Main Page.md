@@ -6,7 +6,7 @@
 
 We are proud to announce the Beta program is now open for the 4x10GE version of NetFPGA: The NetFPGA-10G!
 
-The Beta programme is open and once you have registered, as explained on the [Getting Started Guide](Getting%20Started%20Guide), you will be able to download the code base as a git repository from the [NetFPGA-10G GitHub](https://github.com/NetFPGA-10G)[ site](https://github.com/NetFPGA-10G).
+The Beta programme is open and once you have registered, as explained on the [Getting Started Guide](Getting%20Started%20Guide), you will be able to download the code base as a git repository from the [NetFPGA-10G GitHub site](https://github.com/NetFPGA/NetFPGA-10G-live.git).
 
 * * *
 
