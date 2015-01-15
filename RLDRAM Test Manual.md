@@ -32,7 +32,7 @@ The following items are required to conduct the test:
 
   * Serial Terminal Emulation software to communicate with the NetFPGA-10G board over the RS232 interface:  
   
-For Windows, there are a number of freely-available Terminal Emulators, including _[PuTTY](http://www.chiark.greenend.org.uk/~sgtatham/putty/download.html)_. On Linux, use _minicom_. Fedora's built-in package manager should allow you to install minicom from the GUI using Add/Remove Software. If not, RPMs for [minicom](http://pkgs.org/fedora-14/fedora-updates-x86_64/minicom-2.5-3.fc14.x86_64.rpm.html) (and [lrzsz](http://pkgs.org/fedora-14/fedora-x86_64/lrzsz-0.12.20-27.fc12.x86_64.rpm.html), on which it depends) can be found at [pkgs.org](http://pkgs.org/).
+For Windows, there are a number of freely-available Terminal Emulators, including _[PuTTY](http://www.chiark.greenend.org.uk/~sgtatham/putty/download.html)_. On Linux, use _minicom_. Fedora's built-in package manager should allow you to install minicom from the GUI using Add/Remove Software. If not, RPMs for minicom (and lrzsz, on which it depends) can be found at [pkgs.org](http://pkgs.org/).
 
 Before running the RLDRAM Test, follow these steps to set up your board:
 
