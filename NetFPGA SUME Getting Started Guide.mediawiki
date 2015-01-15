@@ -54,6 +54,11 @@ After you have gained access to the repository, change into your desired directo
 
 For more information about git and GitHub in general, please consult GitHub help.
 
-# Section III: 
+# Section III: NetFPGA-SUME Board Kit Content
 
-![NetFPGA-SUME Out of Box](https://reference.digilentinc.com/_media/sume:netfpga-sume_iic.svg)
+# Section IV: NetFPGA-SUME First Power Up
+
+# Section V: NetFPGA-SUME Built-in Self Test
+
+# Section VI: Known issues and Trouble Shoot
+
