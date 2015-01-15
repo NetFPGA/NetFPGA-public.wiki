@@ -4,7 +4,7 @@ Technical specifications and board ordering information can be found on the boar
 
 For FPGA pinout (or UCF files), please refer to the board user manual or contact the manufacturer. Alternatively, UCF files can be found in the github repository, for example:
 
-[https://github.com/NetFPGA/netfpga-10g/tree/master/projects/loopback_test/hw/data](https://github.com/NetFPGA/netfpga-10g/tree/master/projects/loopback_test/hw/data).
+[https://github.com/NetFPGA/NetFPGA-10G-live/tree/master/projects/loopback_test/hw/data](https://github.com/NetFPGA/NetFPGA-10G-live/tree/master/projects/loopback_test/hw/data).
 
 The schematic for the board may also be obtained from the manufacturer.
 
