@@ -36,7 +36,7 @@ See [Xilinx AXI Ethernet Lite](http://www.xilinx.com/support/documentation/ipemb
 
 Reuse is good. To program AEL2005 with MDIO, we reuse the MDIO engine that is already shipped with Xilinx AXI Ethernet Lite IP core. This core is a derived work of the original Xilinx IP, minus ALL the MAC functionality, such as ping-pong buffer, client side AXI stream, and the MAC itself. We reuse the MDIO engine hardware (HDL) and the software (emaclite driver).
 
-As one modification we have add to Xilinx AXI Ethernet Lite is IEEE 802.3 Clause 45 capability (i.e. 10 Gigabit Ethernet MDIO) in addition to Clause 22. You may find the embedded software in projects [loopback_test](loopback_test) and [loopback_test_1g](loopback_test_1g) useful in terms of demonstrating reading/writing AEL2005 MDIO registers.
+As one modification we have add to Xilinx AXI Ethernet Lite is IEEE 802.3 Clause 45 capability (i.e. 10 Gigabit Ethernet MDIO) in addition to Clause 22. You may find the embedded software in projects [loopback_test](https://github.com/NetFPGA/NetFPGA-public/wiki/NetFPGA-10G-10G-Ethernet-Interface-Loopback-Test) and [loopback_test_1g](https://github.com/NetFPGA/NetFPGA-public/wiki/NetFPGA-10G-1G-Ethernet-Interface-Loopback-Test) useful in terms of demonstrating reading/writing AEL2005 MDIO registers.
 
 ## External references
 
