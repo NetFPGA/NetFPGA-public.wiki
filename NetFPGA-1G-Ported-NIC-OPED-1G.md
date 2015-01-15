@@ -26,19 +26,19 @@ contrib-projects/ported_nic_oped_1g
     * [proc_sys_reset](http://www.xilinx.com/support/documentation/ip_documentation/proc_sys_reset.pdf)
     * [clock_generator](http://www.xilinx.com/support/documentation/ip_documentation/clock_generator.pdf)
   * Contribution
-    * [nf10_axis_pbs_bridge](AXI4-Stream-and-Packet-Bus-%28nf1g%29-Bridge)
-    * [nf10_axilite_rbs_bridge](AXI4-Lite-and-Register-Bus-%28nf1g%29-Bridge)
+    * [nf10_axis_pbs_bridge](https://github.com/NetFPGA/NetFPGA-public/wiki/AXI4-Stream-and-Packet-Bus-Bridge)
+    * [nf10_axilite_rbs_bridge](https://github.com/NetFPGA/NetFPGA-public/wiki/AXI4-Lite-and-Register-Bus-Bridge)
     * [nf1g_nic_port](NetFPGA-1G-NIC-Port)
   * Other
     * [diff_input_buf](http://www.xilinx.com/support/answers/19539.htm)
 
 ## Software
 
-  * [Linux Ethernet Driver](/NetFPGA-10G%20Reference%20NIC%20Ethernet%20Driver)
+  * [Linux Ethernet Driver](https://github.com/NetFPGA/NetFPGA-public/wiki/NetFPGA-10G-Reference-NIC-Ethernet-Driver)
 
 ## Description
 
-For information on the NetFPGA-1G NIC module and how to port it on the new 10G platform, visit [1G Reference Pipeline](http://netfpga.org/foswiki/bin/view/NetFPGA/OneGig/ReferenceNICWalkthrough#Reference_Pipeline) and [NetFPGA-1G Ported Switch 10G](NetFPGA-1G-Ported-Switch-10G) respectively. 
+For information on the NetFPGA-1G NIC module and how to port it on the new 10G platform, visit [NetFPGA-1G Ported Switch 10G](NetFPGA-1G-Ported-Switch-10G). 
 
 ## Block Diagram
 
