@@ -45,4 +45,4 @@ This project captures the active flows received on a 10 Gbps Ethernet interface 
 
 ## Block Diagram
 
-![](netflow_simple_10g_block_diagram.png)
+Please refer to the design document provided above for further details.
