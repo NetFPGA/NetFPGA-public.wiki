@@ -38,10 +38,6 @@ Hardware Features
   * User LEDs & Push Buttons
   * 9.5" x 4.25" board size
 
-Hardware
-
-![NetFPGA10G_front.jpg](http://netfpga.org/foswiki/pub/NetFPGA/TenGig/Netfpga10gInitInfoSite/NetFPGA10G_front_b.jpg)
-
 FPGA Design
 
 The current NetFPGA infrastructure release comes with reference designs that operate the NetFPGA-10G as a NIC in 1G or 10G mode with all 4 ports active. In addition, the release provides the basic building blocks of all future designs, including and PCIe endpoint with DMA, as well as software. A board self-test suite is also included.
