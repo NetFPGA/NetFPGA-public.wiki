@@ -51,7 +51,3 @@ C_RBS_SRC_WIDTH: Source width of the Register-Stream bus.
 ## Register map
 
 No registers are implemented for v1.00a.
-
-## Description
-
-For more information on NetFPGA-1G NIC visit, [http://netfpga.org/foswiki/bin/view/NetFPGA/OneGig/ReferenceNICWalkthrough](http://netfpga.org/foswiki/bin/view/NetFPGA/OneGig/ReferenceNICWalkthrough)
