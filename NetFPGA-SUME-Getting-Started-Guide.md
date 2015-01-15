@@ -18,7 +18,7 @@ In principle, any operating system that can run Xilinx Vivado Design Suite shoul
 
 ## Xilinx Tools
 
-To do any devgelopment you will need the Xilinx Vivado Design Suite. Please note that the NetFPGA team strives to always use the latest version of the tools, and we strongly advise all other developers to do the same. At the time of writing, the version is Xilinx Vivado Design Suite 2014.4.
+To do any development you will need the Xilinx Vivado Design Suite. Please note that the NetFPGA team strives to always use the latest version of the tools, and we strongly advise all other developers to do the same. At the time of writing, the version is Xilinx Vivado Design Suite 2014.4.
 
 ## Xilinx IP Core License
 
