@@ -6,7 +6,7 @@ There is some ways to create a new pcore and add it to NetFPGA 10G datapath. Fir
 
 3. use the nf10_coregen.py tool to generate a pcore template where you might add your functionality.
 
-This documentation addresses the third option. You should not assume that this is the main or only way to create a pcore. Also referer to other documentations like [Stanford Summer Camp 2013 Slides](http://netfpga.org/tutorials/2013_SummerCamp/) (section VII) and [European Spring Camp 2013 Slides](http://netfpga.pl/#slides).
+This documentation addresses the third option. You should not assume that this is the main or only way to create a pcore. Also referer to other documentations like [Stanford Summer Camp 2013 Slides](http://netfpga.org/2014/#/events/2013_SummerCamp/) (section VII) and [European Spring Camp 2013 Slides](http://netfpga.pl/#slides).
 
 This page assumes that you followed the [Getting Started Guide](Getting-Started-Guide), are familiar with [Xilinx EDK](EDK-Tutorials) and source'd the `bashrc_addon_NetFPGA_10G` file in your settings.
 
