@@ -76,7 +76,7 @@ Install the following mandatory packages.
 | Package | Version | How to Install | Used for | 
 |:----:|:-----------:|:----:|:-----------:|
 | gcc gcc-c++  | updated version| yum install gcc gcc-c++ | installing gcc and gcc+ compiler |
-| lrzsz | lrzsz.x86_64 | 0.12.20-27.fc12 | Download an RPM from [pkgs.org](http://pkgs.org/fedora-14/fedora-x86_64/lrzsz-0.12.20-27.fc12.x86_64.rpm.html)| RS-232 link to NetFPGA-10G card |
+| lrzsz | lrzsz.x86_64 | 0.12.20-27.fc12 | Download an RPM from [pkgs.org](http://pkgs.org/)| RS-232 link to NetFPGA-10G card |
 | minicom | minicom.x86_64 2.5-3.fc14 | yum install minicom | RS-232 link to NetFPGA-10G card
 | libusb-devel | libusb-devel.x86_64 | yum install libusb-devel | Third-party driver for Xilinx JTAG programming cable |
 | glibc.i686 | glibc.i686 2.12.90-17 | yum install glibc.i686 |32-bit statically-linked Microblaze compiler and binutils |
@@ -146,7 +146,7 @@ For users on Red Hat Enterprise Linux 4.x/5.x or CentOS 4.x/5.x, you will need t
 
   * **python**, version 2.5 or newer. The system python installation in RedHat 4/5 and CentOS 4/5 is old, but should not be replaced to avoid interfering with the operation of yum and other system components. We recommend obtaining the source for python 2.7 from [python.org/download/](http://www.python.org/download/). Compile python and install it to a local directory, ensuring that the main binary is named python27 or equivalent to prevent it from interfering with the machine's older pre-installed version. Be sure that the shell script located in tools/scripts/link_py_interpreter.sh within the NetFPGA-10G repository correctly locates your python 2.7 binary.
   * **scapy**, a program for manipulating packets, available from [www.secdev.org/projects/scapy/](http://www.secdev.org/projects/scapy/)
-  * **fxload**, for downloading to EZ-USB-powered devices, available as an RPM from [pkgs.org](http://www.pkgs.org/), among other places
+  * **fxload**, for downloading to EZ-USB-powered devices, available as an RPM from [pkgs.org](http://pkgs.org/), among other places
   * **minicom**, for serial communication with a NetFPGA-10G board over the RS232 interface
   * **gcc**
   * **gcc-c++**
