@@ -56,7 +56,7 @@ No registers are implemented for v1.00a.
 
 ## Description
 
-This block functions as a bridge between the AXI lite bus and the native NetFPGA-1G Register stream bus. It enables existing NetFPGA-1G modules to be integrated in the new 10G platform with minimal changes. Visit [register pipeline](http://netfpga.org/foswiki/bin/view/NetFPGA/OneGig/ReferenceRouterWalkthrough#Register_Pipeline), for more information on the register stream bus.
+This block functions as a bridge between the AXI lite bus and the native NetFPGA-1G Register stream bus. It enables existing NetFPGA-1G modules to be integrated in the new 10G platform with minimal changes.
 
 ## Instructions
 
