@@ -318,7 +318,7 @@ Many of these recommendations are courtesy of Paul Zimmer.
 For further reading on Verilog styles, synthesis techniques, useful
 scripts, etc I recommend the following papers:
 
-* "RTL Implementation Guide", Jack Marshall, Tera Systems: http://www.terasystems.com/products/Marshall_RTL_Guide.pdf
+* "RTL Implementation Guide", Jack Marshall, Tera Systems: http://read.pudn.com/downloads97/doc/399559/RTL%20Implementation%20Guide.pdf
 * Cliff Cummings' papers at: http://www.sunburst-design.com/papers/
 * Steve Golson's papers at: http://www.trilobyte.com/papers/
 
