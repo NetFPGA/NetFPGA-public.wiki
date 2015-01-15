@@ -41,8 +41,6 @@ This project captures the active flows received on a 10 Gbps Ethernet interface 
   1. Build the bitfile. Please read the README under projects/netflow_simple_10g_bram/ for detailed instructions. You can also use the pre-built bitfile supplied with the code to skip this step.
   2. Follow Section 5 of the [design document](http://db.tt/hJv9CleV) for testing the design.
 
-![](netflow_simple_10g_bram_test.png)
-
 ## Block Diagram
 
 Please refer to the design document provided above for further details.
