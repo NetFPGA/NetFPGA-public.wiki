@@ -2,7 +2,7 @@ The following is a specification for the OpenCPI Endpoint for DMA (OPED)
 
 # Reference Documentation
 
-[Standard Interfaces for NetFPGA-10G Platform IP](Standard+Interfaces+for+NetFPGA-10G+Platform+IP)
+[Standard Interfaces for NetFPGA-10G Platform IP](https://github.com/NetFPGA/NetFPGA-public/wiki/Standard-IP-Interfaces)
 
 # Interfaces
 
