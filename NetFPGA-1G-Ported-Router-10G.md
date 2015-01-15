@@ -34,7 +34,7 @@ contrib-projects/ported_router_10g
 
 ## Description
 
-This section describes the mechanism for integrating existing [1G Output Port Lookup modules](www.netfpga.org) into the 10G pipeline. This has been achieved using two newly developed IP cores namely, [AXI4-Stream to Packet Bus Bridge](https://github.com/NetFPGA/NetFPGA-public/wiki/AXI4-Stream-and-Packet-Bus-Bridge) and [AX4-Lite to Register Bus Bridge](https://github.com/NetFPGA/NetFPGA-public/wiki/AXI4-Lite-and-Register-Bus-Bridge). Remainder of the section is on how to use these two bridges in a 10G design. For information on rest of the reference pipeline, visit [NetFPGA 10G Reference NIC 1G](NetFPGA-10G-Reference-NIC-1G).
+This section describes the mechanism for integrating existing 1G Output Port Lookup modules into the 10G pipeline. This has been achieved using two newly developed IP cores namely, [AXI4-Stream to Packet Bus Bridge](https://github.com/NetFPGA/NetFPGA-public/wiki/AXI4-Stream-and-Packet-Bus-Bridge) and [AX4-Lite to Register Bus Bridge](https://github.com/NetFPGA/NetFPGA-public/wiki/AXI4-Lite-and-Register-Bus-Bridge). Remainder of the section is on how to use these two bridges in a 10G design. For information on rest of the reference pipeline, visit [NetFPGA 10G Reference NIC 1G](NetFPGA-10G-Reference-NIC-1G).
 
 ## Using the Bridges
 These two libraries are tested using Output Port Lookup Modules (OPL) taken from NetFPGA-1G core library e.g. NIC, Learning CAM Switch and CAM Router. Here we provide a general
