@@ -26,15 +26,15 @@ contrib-projects/ported_switch_10g
     * [proc_sys_reset](http://www.xilinx.com/support/documentation/ip_documentation/proc_sys_reset.pdf)
     * [clock_generator](http://www.xilinx.com/support/documentation/ip_documentation/clock_generator.pdf)
   * Contribution
-    * [nf10_axis_pbs_bridge](AXI4-Stream-and-Packet-Bus-%28nf1g%29-Bridge)
-    * [nf10_axilite_rbs_bridge](AXI4-Lite-and-Register-Bus-%28nf1g%29-Bridge)
+    * [nf10_axis_pbs_bridge](https://github.com/NetFPGA/NetFPGA-public/wiki/AXI4-Stream-and-Packet-Bus-Bridge)
+    * [nf10_axilite_rbs_bridge](https://github.com/NetFPGA/NetFPGA-public/wiki/AXI4-Lite-and-Register-Bus-Bridge)
     * [nf1g_switch_port](NetFPGA-1G-Switch-Port)
   * Other
     * [diff_input_buf](http://www.xilinx.com/support/answers/19539.htm)
 
 ## Description
 
-This section describes the mechanism for integrating existing [1G Output Port Lookup modules](www.netfpga.org) into the 10G pipeline. This has been achieved using two newly developed IP cores namely, [AXI4-Stream to Packet Bus Bridge](AXI4-Stream-and-Packet-Bus-%28nf1g%29-Bridge) and [AX4-Lite to Register Bus Bridge](AXI4-Lite-and-Register-Bus-%28nf1g%29-Bridge). Remainder of the section is on how to use these two bridges in a 10G design. For information on rest of the reference pipeline, visit [NetFPGA 10G Reference NIC 1G](NetFPGA-10G-Reference-NIC-1G).
+This section describes the mechanism for integrating existing 1G Output Port Lookup modules into the 10G pipeline. This has been achieved using two newly developed IP cores namely, [AXI4-Stream to Packet Bus Bridge](https://github.com/NetFPGA/NetFPGA-public/wiki/AXI4-Stream-and-Packet-Bus-Bridge) and [AX4-Lite to Register Bus Bridge](https://github.com/NetFPGA/NetFPGA-public/wiki/AXI4-Lite-and-Register-Bus-Bridge). Remainder of the section is on how to use these two bridges in a 10G design. For information on rest of the reference pipeline, visit [NetFPGA 10G Reference NIC 1G](NetFPGA-10G-Reference-NIC-1G).
 
 ## Using the Bridges
 These two libraries are tested using Output Port Lookup Modules (OPL) taken from NetFPGA-1G core library e.g. NIC and Learning CAM Switch. Here we provide a general
