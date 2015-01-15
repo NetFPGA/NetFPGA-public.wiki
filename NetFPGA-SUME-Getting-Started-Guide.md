@@ -14,7 +14,7 @@ Let's get started...
 
 ## Operating Systems
 
-In principle, any operating system that can run Xilinx ISE Design Suite should work for composing and synthesizing the IP in the code base. However, please note that the NetFPGA team develops strictly on Linux. While hardware composition and synthesis can be done on any platform which runs the Xilinx tools, software components of the NetFPGA-10G platform have been and will continue to be developed initially for Linux. The Linux Operating System that NetFPGA team has been using to develop the software packages include CentOS/RHEL 6.5/7.0 (x86_64), Fedora 19/20 (x86_64). Special care is needed for installing the driver on Linux Operating Systems. The Reference Operating System page (coming soon) will provide you instructions about how to set up the development system.
+In principle, any operating system that can run Xilinx Vivado Design Suite should work for composing and synthesizing the IP in the code base. However, please note that the NetFPGA team develops strictly on Linux. While hardware composition and synthesis can be done on any platform which runs the Xilinx tools, software components of the NetFPGA-SUME platform have been and will continue to be developed initially for Linux. The Linux Operating System that NetFPGA team has been using to develop the software packages include CentOS 6.5 (x86_64), Fedora 19/20 (x86_64). Special care is needed for installing the driver on Linux Operating Systems. The Reference Operating System page (coming soon) will provide you instructions about how to set up the development system.
 
 ## Xilinx Tools
 
@@ -26,12 +26,11 @@ In order to build bitstreams, you must have a valid license for Xilinx 10G MAC
 
 ## Network Cables
 
-THe NetFPGA-SUME board have four SFP+ connectors for 10Gb Ethernet. The IP core supports 10GBASE-SR/LR PHYs.
-The PHYs we used in development is AVAGO AFBR-709SMZ with Multimode OM3 10Gb Fibre. Here is a list of Verified 10G cables (Comming Soon).
+THe NetFPGA-SUME board have four SFP+ connectors for 10Gb Ethernet. The IP core supports 10GBASE-SR/LR transceivers. The transceiver we used in development is AVAGO AFBR-709SMZ with Multimode OM3 10Gb Fibre. 
 
 ## Host Motherboard
 
-The NetFPGA-SUME board works both standalone and in hosts. If you intended to use the NetFPGA-SUME board win a host, you need to make sure that the motherboard supports PCI Express Gen3 X8 configuration. It is recommended that have up-to-date firmware on your motherboard. For some motherboard, you may need to set the PCI Express configuration to Gen3 in BIOS configuration manually.
+The NetFPGA-SUME board works both standalone and in hosts. If you intend to use the NetFPGA-SUME board in a host, you need to make sure that the motherboard supports PCI Express Gen3 X8 configuration. It is recommended that have up-to-date firmware on your motherboard. For some motherboard, you may need to set the PCI Express configuration to Gen3 in BIOS configuration manually.
 
 ## Other Stuff
 
@@ -39,7 +38,7 @@ You need a micro-USB cable to access the JTAG chain or serial port of the refere
 
 # Section II: Register for the Beta Program
 
-Prior to accessing code, we need you to register. We do this uto understand who is using NetFPGA-SUME so please give as complete answers as you can. The better usage we can show, the more support we can motivate sponsors to provide.
+Prior to accessing code, we need you to register. We do this to understand who is using NetFPGA-SUME, so please give as complete answers as you can. The better usage we can show, the more support we can motivate sponsors to provide.
 
 Feel free to explore the wiki, it is publicly readable.
 
