@@ -58,7 +58,7 @@ For more information about git and GitHub in general, please consult GitHub help
 
 In the NetFPGA-SUME package, it contains a micro-USB cable, a NetFPGA-SUME board and 4 unique MAC address stickers for four 10Gb Ethernet Ports. The following is an image of the NetFPGA-SUME board out of the box.
 
-![NetFPGA-SUME out-of-box Board Image](https://github.com/Digilent/NetFPGA-SUME-wiki/raw/master/images/NetFPGA-SUME-OutofBox.svg)
+![NetFPGA-SUME out-of-box Board Image](https://github.com/Digilent/NetFPGA-SUME-wiki/blob/master/images/NetFPGA-SUME-OutofBox.svg)
 
 ## Section IV: NetFPGA-SUME First Power Up
 
