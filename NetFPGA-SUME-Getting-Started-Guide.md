@@ -66,7 +66,7 @@ After you plug in the PCI-E 2x3/2x4-pin power connector into the 2x4-pin PCI Exp
 
 The NetFPGA-SUME board is pre-configured with a "Production Test" Project. You can connect the USB-JTAG port on NetFPGA-SUME board to your PC with the micro-USB cable, and communicate with the board through hyper-terminal by opening the corresponding serial port with a baud rate of 115200, 8 data bits, 1 stop bit, no parity checking, and no flow control. In the following image, minicom is used as the hyper-terminal program in Linux to open the serial port /dev/ttyUSB1. Note that the "production test" here is used for manufacturer to verify the functionality of the board with some external test fixtures. So, you may not able to run the project but with the Power LED, DONE LED and UART terminal on, you have already verified the functionality of power circuit, FPGA configuration circuit and programming interface. At the time of the writing of this documentation, the NetFPGA group is still working on a production test project for users to fully verify their boards with minimum amount of external test fixtures. We will update as soon as we finalize the production test project. The new production test project will be available at the NetFPGA-SUME-live repository.
 
-![NetFPGA-SUME out-of-box Terminal Screen Shot](https://rawgithub.com/Digilent/NetFPGA-SUME-wiki/master/images/NetFPGA-SUME_Terminal_OOB.PNG)
+<img src="https://rawgithub.com/Digilent/NetFPGA-SUME-wiki/master/images/NetFPGA-SUME_Terminal_OOB.PNG" alt="NetFPGA-SUME out-of-box Terminal Screen Shot" style="width:200px">
 
 ## Section V: Known issues and Trouble Shoot
 
