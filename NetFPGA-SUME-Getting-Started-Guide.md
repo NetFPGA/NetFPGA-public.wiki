@@ -69,16 +69,16 @@ Below is an image of the NetFPGA-SUME board, out of the box:
 The NetFPGA-SUME board is pre-configured with a manufacturing production test project.
 The board can be powered up either in a stand alone mode or within a host. 
 The following instructions apply to both modes:
-1. Plug a PCI-E 2x3/2x4-pin power connector into the 2x4-pin PCI Express Auxiliary Power receptacle (header J14)
-2. Connect the USB-JTAG port (J-TBD) on NetFPGA-SUME board to your PC with the micro-USB cable
-3. Turn on the power switch (SW1)
-4. You should see Power LED (LD10) and DONE LED (LD4) turn on immediately. This is an indication of functioning power circuit and FPGA configuration circuit.
-5. Communicate with the board through hyper-terminal by opening the corresponding serial port with a baud rate of 115200, 8 data bits, 1 stop bit, no parity checking, and no flow control. An operating UART interface also indicates a functioning programming interface. 
+* Plug a PCI-E 2x3/2x4-pin power connector into the 2x4-pin PCI Express Auxiliary Power receptacle (header J14)
+* Connect the USB-JTAG port (J-TBD) on NetFPGA-SUME board to your PC with the micro-USB cable
+* Turn on the power switch (SW1)
+* You should see Power LED (LD10) and DONE LED (LD4) turn on immediately. This is an indication of functioning power circuit and FPGA configuration circuit.
+* Communicate with the board through hyper-terminal by opening the corresponding serial port with a baud rate of 115200, 8 data bits, 1 stop bit, no parity checking, and no flow control. An operating UART interface also indicates a functioning programming interface. 
 In the following image, minicom is used as the hyper-terminal program in Linux to open the serial port /dev/ttyUSB1. 
 
 <img src="https://rawgithub.com/Digilent/NetFPGA-SUME-wiki/master/images/NetFPGA-SUME_Terminal_OOB.PNG" alt="NetFPGA-SUME out-of-box Terminal Screen Shot" style="width:200px">
 
-6. The NetFPGA group is still working on an acceptance test project for users to fully verify their boards with minimum amount of external test fixtures. We will update as soon as we finalize the production test project. The new production test project will be available at the NetFPGA-SUME-live repository.
+* The NetFPGA group is still working on an acceptance test project for users to fully verify their boards with minimum amount of external test fixtures. We will update as soon as we finalize the production test project. The new production test project will be available at the NetFPGA-SUME-live repository.
 
 ## Section V: Known issues and Trouble Shoot
 
