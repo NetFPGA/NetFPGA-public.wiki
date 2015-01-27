@@ -70,7 +70,7 @@ The NetFPGA-SUME board is pre-configured with a manufacturing production test pr
 The board can be powered up either in a stand alone mode or within a host. 
 The following instructions apply to both modes:
 * Plug a PCI-E 2x3/2x4-pin power connector into the 2x4-pin PCI Express Auxiliary Power receptacle (header J14)
-* Connect the USB-JTAG port (J-TBD) on NetFPGA-SUME board to your PC with the micro-USB cable
+* Connect the USB-JTAG port (J16, marked by a "USB JTAG" label) on NetFPGA-SUME board to your PC with the micro-USB cable
 * Turn on the power switch (SW1)
 * You should see Power LED (LD10) and DONE LED (LD4) turn on immediately. This is an indication of functioning power circuit and FPGA configuration circuit.
 * Communicate with the board through hyper-terminal by opening the corresponding serial port with a baud rate of 115200, 8 data bits, 1 stop bit, no parity checking, and no flow control. An operating UART interface also indicates a functioning programming interface. 
