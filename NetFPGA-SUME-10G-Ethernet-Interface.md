@@ -29,6 +29,7 @@ AXI-Stream (Master/Slave): xilinx.com:interface:axis_rtl:1.0
 ## Register Map
 
 | Index | Offset | Name | Comment |
+|-------|--------|------|---------|
 | 0 | 0x0000 | Counter Reset | Reset Counters |
 
 ## Description
