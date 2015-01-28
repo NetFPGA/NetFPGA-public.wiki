@@ -17,6 +17,7 @@ lib/hw/cores/nf_sume_10g_interface
 ## Interface Types
 
 AXI-Lite (Slave): xilinx.com:interface:aximm_rtl:1.0
+
 AXI-Stream (Master/Slave): xilinx.com:interface:axis_rtl:1.0
 
 ## Buses
