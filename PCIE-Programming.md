@@ -78,7 +78,7 @@ You should see NetFPGA-10G  Xilinx PCIE configuration information from this comm
 
     rmmod nf10.ko
 
-    insmod ./NetFPGA-10G-live/ projects/reference_nic/sw/host/driver/nf10.ko
+    insmod ./NetFPGA-10G-live/projects/reference_nic/sw/host/driver/nf10.ko
 
 A user may need to compile before loading the kernel driver.
 
@@ -101,7 +101,7 @@ This command shows message on below.
     Programming flash 'a'.
     [........................................................
 
-Transfer bitstream to flash a
+Transfer bitstream to flash b
 
     ./nf10_configure -b <bin_file_path_name> -f b
 
@@ -131,7 +131,7 @@ Go to ./NetFPGA-10G-live/ projects/reference_nic/sw/host/pcieprog/
 
 Reconfigure PCIE configuration
 
-     ./ NetFPGA-10G-live/tools/scripts/pci_rescan_run.sh
+     ./NetFPGA-10G-live/tools/scripts/pci_rescan_run.sh
 
 Remove and load nf10.ko kernel driver.
 
@@ -149,7 +149,7 @@ Go to ./NetFPGA-10G-live/ projects/reference_nic/sw/host/pcieprog/
 
 Reconfigure PCIE configuration
 
-    ./ NetFPGA-10G-live/tools/scripts/pci_rescan_run.sh
+    ./NetFPGA-10G-live/tools/scripts/pci_rescan_run.sh
 
 Remove and load nf10.ko kernel driver.
 
