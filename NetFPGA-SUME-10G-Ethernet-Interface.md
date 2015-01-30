@@ -50,12 +50,12 @@ AXI-Stream (Master/Slave): xilinx.com:interface:axis_rtl:1.0
 |   17  | 0x0044 | rx_bytes_dropped | RO | number of bytes dropped at the RX queue |
 |   18  | 0x0048 | version | RO | IP Version |
 |   19  | 0x004C | reserved | RO | Reserved |
-|   20  | 0x0050 | mac_configuration_vector[32:0] | RO | Rx Bad Frame Counter |
-|   21  | 0x0054 | mac_configuration_vector[32:0] | RO | Rx Bad Frame Counter |
-|   22  | 0x0058 | mac_configuration_vector[32:0] | RO | Rx Bad Frame Counter |
-|   23  | 0x0050 | mac_configuration_vector[32:0] | RO | Rx Bad Frame Counter |
-|   24  | 0x0054 | mac_configuration_vector[32:0] | RO | Rx Bad Frame Counter |
-|   25  | 0x0058 | mac_configuration_vector[32:0] | RO | Rx Bad Frame Counter |
+|   20  | 0x0050 | mac_rx_configuration_vector[31:0] | RW | RX Configuration Vector |
+|   21  | 0x0054 | mac_rx_configuration_vector[63:32] | RW | RX Configuration Vector |
+|   22  | 0x0058 | mac_rx_configuration_vector[79:64] | RW | RX Configuration Vector |
+|   23  | 0x0050 | mac_tx_configuration_vector[31:0] | RW | TX Configuration Vector |
+|   24  | 0x0054 | mac_tx_configuration_vector[63:32] | RW | TX Configuration Vector |
+|   25  | 0x0058 | mac_tx_configuration_vector[79:64] | RW | TX Configuration Vector |
 
 
 ## Description
