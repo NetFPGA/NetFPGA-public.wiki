@@ -69,6 +69,7 @@ AXI-Stream (Master/Slave): xilinx.com:interface:axis_rtl:1.0
 | Name | Type | Default | Description |
 |------|------|---------|-------------|
 | USE_SHARED_TXUSERCLK | String | "TRUE" | Does not generate txusrclk if set to "TRUE". Otherwise, the block will output an txusrclk for external user logic |
+| FIFO_SIZE | integer | 512 | TX/RX FIFO size (in 8-bytes words) |
 | C_PRTAD | 5-bit integer | 0 | MDIO address |
 | C_MPA_PMD_TYPE | 3-bit integer | 3'b101 | PMA_PMD type set to 10GBASE-SR |
 
