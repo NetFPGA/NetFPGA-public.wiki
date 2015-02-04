@@ -10,19 +10,19 @@ Depending on how you install the Linux distributions, the operating system can b
 
 To run package installation in CentOS, Fedora, RHEL:
 
-`yum install <package_name>`
+`$ yum install <package_name>`
 
 To search package in CentOS, Fedora, RHEL:
 
-`yum search <regular_expression>`
+`$ yum search <regular_expression>`
 
 To run package installation in Ubuntu:
 
-`apt-get install <package_name>`
+`$ apt-get install <package_name>`
 
 To search package in Ubuntu:
 
-`apt-cache search <regular_expression>`
+`$ apt-cache search <regular_expression>`
 
 Here are the list of mandatory packages:
 
@@ -39,11 +39,11 @@ Xilinx Vivado Design Suite 2014.4 will work on most of the Linux distributions, 
 
 To extract the package, you can use the following command:
 
-`tar zxvf Xilinx_Vivado_SDK_2014.4_1119_1.tar.gz`
+`$ tar zxvf Xilinx_Vivado_SDK_2014.4_1119_1.tar.gz`
 
 Get into the extraction directory (usually *Xilinx_Vivado_SDK_2014.4_1119_1*), run xsetup with root previlidge.
 
-`sudo ./xsetup &`
+`$ sudo ./xsetup &`
 
 You will see the installation window pop up as follows:
 
