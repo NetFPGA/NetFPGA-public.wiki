@@ -46,7 +46,7 @@ Get into the extraction directory (usually *Xilinx_Vivado_SDK_2014.4_1119_1*), r
 `$ sudo ./xsetup`
 
 Read and Accept License Agreements and select **Vivado System Edition** in **Select Edition to Install** page.
-In **Vivado System Edition** page, deselect **Vivado High Level Synthesis** (if you are not going to use it), select **Software Development Kit** and ** Install Cable Drivers** as shown in the figure below:
+In **Vivado System Edition** page, deselect **Vivado High Level Synthesis** (if you are not going to use it), select **Software Development Kit** and **Install Cable Drivers** as shown in the figure below:
 
 ![Vivado Installation Configuration](https://rawgithub.com/Digilent/NetFPGA-SUME-wiki/master/images/OperatingSystemSetup/VivadoInstallation.PNG)
 
