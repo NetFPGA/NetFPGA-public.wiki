@@ -62,6 +62,8 @@ Click *Open Target* on the green bar in the *Hardware Manager* window, and selec
 The *Open New Hardware Target* dialog will appear and click Next until *Sleect Hardware Target* tab.
 In the tab, you should see a Xilinx_tcf type target shows up in the Hardware Targets table, and xc7vx690t and xc2c512 device showed up in Hardware Devices table. If you see both of them available, the driver has been successfully installed.
 
+![NetFPGA-SUME Adept Tools Test](https://rawgithub.com/Digilent/NetFPGA-SUME-wiki/master/images/OperatingSystemSetup/OpenNewHardwareTarget.PNG)
+
 ## Installation of Digilent Adept Tools
 
 You need to install Digilent Adept Tools to write bitfiles to the Flash. The on-board Flash is divided into 4 sections and you can configure which section to load the bitfile from when the board is powered up (please refer to the FPGA configuration section of [NetFPGA-SUME Reference Manual](https://reference.digilentinc.com/sume:refmanual#fpga_configuration)). Digilent Adept Tools can be downloaded from Software->Adept2 section on [Digilent Website](http://www.digilentinc.com/Products/Detail.cfm?NavPath=2,66,828&Prod=ADEPT2). You need to download and install both Adept 2.16.1 Runtime and Adept 2.2.1 Utilities. Both of them are distributed in three format: DEB package, RPM package or compressed file with installation scripts. You can use DEB package for Ubuntu distribution and RPM for CentOS, RHEL, and Fedora.
@@ -98,6 +100,6 @@ To test the installation of Digilent Adept Tools, power on the NetFPGA-SUME boar
 
 and you should get something like the screen shot below:
 
-[NetFPGA-SUME Adept Tools Test](https://rawgithub.com/Digilent/NetFPGA-SUME-wiki/master/images/OperatingSystemSetup/AdeptToolsCheck.PNG)
+![NetFPGA-SUME Adept Tools Test](https://rawgithub.com/Digilent/NetFPGA-SUME-wiki/master/images/OperatingSystemSetup/AdeptToolsCheck.PNG)
 
 
