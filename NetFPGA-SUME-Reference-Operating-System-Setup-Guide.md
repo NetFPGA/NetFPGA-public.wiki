@@ -26,12 +26,12 @@ To search package in Ubuntu:
 
 Here are the list of mandatory packages:
 
-| Package | Version | How to Install | Used for | 
-|:----:|:-----------:|:----:|:-----------:|
-| gcc gcc-c++  | updated version| yum(/apt-get) install gcc gcc-c++ | installing gcc and gcc+ compiler |
-| minicom | minicom.x86_64 2.5-3.fc14 | yum(/apt-get) install minicom | RS-232 link to NetFPGA-SUME card
-| libusb-devel | libusb-devel.x86_64 | yum(/apt-get) install libusb-devel | Third-party driver for Xilinx JTAG programming cable |
-| glibc.i686 | glibc.i686 2.12.90-17 | yum(/apt-get) install glibc.i686 |32-bit statically-linked Microblaze compiler and binutils |
+| Package | How to Install | Used for | 
+|:----:|:----:|:-----------:|
+| gcc gcc-c++  | yum(/apt-get) install gcc gcc-c++ | installing gcc and gcc+ compiler |
+| minicom | yum(/apt-get) install minicom | RS-232 link to NetFPGA-SUME card
+| libusb-devel | yum(/apt-get) install libusb-devel | Third-party driver for Xilinx JTAG programming cable |
+| glibc.i686 | yum(/apt-get) install glibc.i686 |32-bit statically-linked Microblaze compiler and binutils |
 
 ## Install Xilinx Vivado Design Suite 2014.4
 
