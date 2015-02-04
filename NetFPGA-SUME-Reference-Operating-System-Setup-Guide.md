@@ -1,0 +1,84 @@
+## Introduction
+
+NetFPGA-SUME development should be possible on any Linux distribution which supports the Xilinx Vivado Design Suite. We are currently using Xilinx Vivado Design Suite 2014.4. Xilinx provides a list of officially-supported Linux distributions for Vivado Design Suite 2014.4 under Architecture Support and Requirements section of [UG973](http://www.xilinx.com/support/documentation/sw_manuals/xilinx2014_4/ug973-vivado-release-notes-install-license.pdf).
+
+In this guide, we will provide instructions on setting up Vivado Design Suite, and programming solutions for NetFPGA-SUME board on RHEL, CentOS, and Ubuntu distributions. The screen shot are taken from a machine running Ubuntu 14.04 LTS. However, the same procedure can be adapted to CentOS, RHEL, and even Fedora.
+
+## Additional Required Packages
+
+Depending on how you install the Linux distributions, the operating system can be configured with different set of packages. The following list of packages are needed so that your environment is ready for development for NetFPGA-SUME board. Please install the following packages using package manager that comes with your distribution, e.g. *yum* for CentOS, Fedora, RHEL; *apt* for Ubuntu.
+
+To run package installation in CentOS, Fedora, RHEL:
+
+`yum install <package_name>`
+
+To search package in CentOS, Fedora, RHEL:
+
+`yum search <regular_expression>`
+
+To run package installation in Ubuntu:
+
+`apt-get install <package_name>`
+
+To search package in Ubuntu:
+
+`apt-cache search <regular_expression>`
+
+Here are the list of mandatory packages:
+
+| Package | Version | How to Install | Used for | 
+|:----:|:-----------:|:----:|:-----------:|
+| gcc gcc-c++  | updated version| yum(/apt-get) install gcc gcc-c++ | installing gcc and gcc+ compiler |
+| minicom | minicom.x86_64 2.5-3.fc14 | yum(/apt-get) install minicom | RS-232 link to NetFPGA-SUME card
+| libusb-devel | libusb-devel.x86_64 | yum(/apt-get) install libusb-devel | Third-party driver for Xilinx JTAG programming cable |
+| glibc.i686 | glibc.i686 2.12.90-17 | yum(/apt-get) install glibc.i686 |32-bit statically-linked Microblaze compiler and binutils |
+
+## Install Xilinx Vivado Design Suite 2014.4
+
+Xilinx Vivado Design Suite 2014.4 will work on most of the Linux distributions, including some that are not officially supported (e.g. CentOS 7, Fedora 19, Fedora 20, etc.). You can download Xilinx Vivado Design Suite 2014.4 from [here](http://www.xilinx.com/download). Please check the *MD5 SUM Value* before installation to make sure that the package is not corrupted.
+
+To extract the package, you can use the following command:
+
+`tar zxvf Xilinx_Vivado_SDK_2014.4_1119_1.tar.gz`
+
+Get into the extraction directory (usually *Xilinx_Vivado_SDK_2014.4_1119_1*), run xsetup with root previlidge.
+
+`sudo ./xsetup &`
+
+You will see the installation window pop up as follows:
+
+Select *Vivado System Edition* in the next screen and select *install Cable Driver* as follows;
+
+The installation may takes several minutes to half an hour to finish depending on your computer performance.
+
+After the installation, to start Vivado Design Suite, open a command prompt, source the environment setting script and start vivado:
+
+`$ source /opt/Xilinx/Vivado/2014.4/settings64.sh`
+`$ vivado &`
+
+To test if the Vivado Cable driver works or not, connect NetFPGA-SUME to your PC, turn on the power supply for NetFPGA-SUME board, and click *Open Hardware Manager* in Vivado Welcom Window.
+Click *Open Target* on the green bar in the *Hardware Manager* window, and select *Open New Target...*.
+The *Open New Hardware Target* dialog will appear and click Next until *Sleect Hardware Target* tab.
+In the tab, you should see a Xilinx_tcf type target shows up in the Hardware Targets table, and xc7vx690t and xc2c512 device showed up in Hardware Devices table. If you see both of them available, the driver has been successfully installed.
+
+## Installation of Digilent Adept Tools
+
+You need to install Digilent Adept Tools to write bitfiles to the Flash. The on-board Flash is divided into 4 sections and you can configure which section to load the bitfile from when the board is powered up (please refer to the FPGA configuration section of [NetFPGA-SUME Reference Manual](https://reference.digilentinc.com/sume:refmanual#fpga_configuration)). Digilent Adept Tools can be downloaded from Software->Adept2 section on [Digilent Website](http://www.digilentinc.com/Products/Detail.cfm?NavPath=2,66,828&Prod=ADEPT2). You need to download and install both Adept 2.16.1 Runtime and Adept 2.2.1 Utilities. Both of them are distributed in three format: DEB package, RPM package or compressed file with installation scripts. You can use DEB package for Ubuntu distribution and RPM for CentOS, RHEL, and Fedora.
+
+To install the DEB package in Ubuntu:
+
+`$ sudo dpkg -i digilent.adept.runtime_2.16.1-2_amd64.deb`
+`$ sudo dpkg -i digilent.adept.utilities_2.2.1-amd64.deb`
+
+To install the RPM package in CentOS, RHEL, Fedora:
+
+`$ sudo rpm -ivh digilent.adept.runtime-2.16.1.x86_64.rpm`
+`$ sudo rpm -ivh digilent.adept.utilities-2.2.1.x86_64.rpm`
+
+To test the installation of Digilent Adept Tools, power on the NetFPGA-SUME board and connect it to your PC using the micro-USB cable. Open up a terminal and in command line:
+
+`$ dsumecfg enum`
+
+and you should get something like the screen shot below:
+
+
