@@ -43,11 +43,12 @@ To extract the package, you can use the following command:
 
 Get into the extraction directory (usually *Xilinx_Vivado_SDK_2014.4_1119_1*), run xsetup with root previlidge.
 
-`$ sudo ./xsetup &`
+`$ sudo ./xsetup`
 
-You will see the installation window pop up as follows:
+Read and Accept License Agreements and select **Vivado System Edition** in **Select Edition to Install** page.
+In **Vivado System Edition** page, deselect **Vivado High Level Synthesis** (if you are not going to use it), select **Software Development Kit** and ** Install Cable Drivers** as shown in the figure below:
 
-Select *Vivado System Edition* in the next screen and select *install Cable Driver* as follows;
+![Vivado Installation Configuration](https://rawgithub.com/Digilent/NetFPGA-SUME-wiki/master/images/OperatingSystemSetup/VivadoInstallation.PNG)
 
 The installation may takes several minutes to half an hour to finish depending on your computer performance.
 
