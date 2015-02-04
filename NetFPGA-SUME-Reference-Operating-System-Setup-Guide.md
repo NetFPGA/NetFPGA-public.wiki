@@ -80,10 +80,24 @@ To install the RPM package in CentOS, RHEL, Fedora:
 
 To test the installation of Digilent Adept Tools, power on the NetFPGA-SUME board and connect it to your PC using the micro-USB cable. Open up a terminal and in command line:
 
-`$ dsumecfg enum`
+- Enumerate the devices (discover and list) with
+
+`$ djtgcfg enum`
+
+- Initialize JTAG Scan Chain
 
 `$ djtgcfg init -d NetSUME`
 
+- Enumerate devices with dsumecfg
+
+`$ dsumecfg enum`
+
+- Configure NetFPGA-SUME with bitfile stored in Flash section 0
+
+`$ dsumecfg reconfig -d NetSUME -s 0`
+
 and you should get something like the screen shot below:
+
+[NetFPGA-SUME Adept Tools Test](https://rawgithub.com/Digilent/NetFPGA-SUME-wiki/master/images/OperatingSystemSetup/AdeptToolsCheck.PNG)
 
 
