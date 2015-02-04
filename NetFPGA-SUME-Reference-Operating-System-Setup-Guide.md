@@ -2,7 +2,7 @@
 
 NetFPGA-SUME development should be possible on any Linux distribution which supports the Xilinx Vivado Design Suite. We are currently using Xilinx Vivado Design Suite 2014.4. Xilinx provides a list of officially-supported Linux distributions for Vivado Design Suite 2014.4 under Architecture Support and Requirements section of [UG973](http://www.xilinx.com/support/documentation/sw_manuals/xilinx2014_4/ug973-vivado-release-notes-install-license.pdf).
 
-In this guide, we will provide instructions on setting up Vivado Design Suite, and programming solutions for NetFPGA-SUME board on RHEL, CentOS, and Ubuntu distributions. The screen shot are taken from a machine running Ubuntu 14.04 LTS. However, the same procedure can be adapted to CentOS, RHEL, and even Fedora.
+In this guide, we will provide instructions on setting up Vivado Design Suite, and programming solutions for NetFPGA-SUME board on RHEL, CentOS, and Ubuntu distributions. The screen shot are taken from a machine running Ubuntu 14.04 LTS. However, the same procedure can be adapted to CentOS, RHEL, and even Fedora (Note that Fedora is not officially supported by Xilinx Vivado 2014.4).
 
 ## Additional Required Packages
 
