@@ -54,6 +54,7 @@ The installation may takes several minutes to half an hour to finish depending o
 After the installation, to start Vivado Design Suite, open a command prompt, source the environment setting script and start vivado:
 
 `$ source /opt/Xilinx/Vivado/2014.4/settings64.sh`
+
 `$ vivado &`
 
 To test if the Vivado Cable driver works or not, connect NetFPGA-SUME to your PC, turn on the power supply for NetFPGA-SUME board, and click *Open Hardware Manager* in Vivado Welcom Window.
@@ -68,11 +69,13 @@ You need to install Digilent Adept Tools to write bitfiles to the Flash. The on-
 To install the DEB package in Ubuntu:
 
 `$ sudo dpkg -i digilent.adept.runtime_2.16.1-2_amd64.deb`
+
 `$ sudo dpkg -i digilent.adept.utilities_2.2.1-amd64.deb`
 
 To install the RPM package in CentOS, RHEL, Fedora:
 
 `$ sudo rpm -ivh digilent.adept.runtime-2.16.1.x86_64.rpm`
+
 `$ sudo rpm -ivh digilent.adept.utilities-2.2.1.x86_64.rpm`
 
 To test the installation of Digilent Adept Tools, power on the NetFPGA-SUME board and connect it to your PC using the micro-USB cable. Open up a terminal and in command line:
