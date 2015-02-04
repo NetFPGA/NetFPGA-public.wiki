@@ -82,6 +82,8 @@ To test the installation of Digilent Adept Tools, power on the NetFPGA-SUME boar
 
 `$ dsumecfg enum`
 
+`$ djtgcfg init -d NetSUME`
+
 and you should get something like the screen shot below:
 
 
