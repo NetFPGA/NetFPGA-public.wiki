@@ -340,10 +340,12 @@ until the Tx queue is ready to accept the packet for transmission.
 The Tx queues are analogous to the Rx queues and they send packets out of the
 IO ports instead of receiving.
 
-CAM generation: All the information could be found [here](https://github.com/NetFPGA/NetFPGA-1G-CML-live/blob/master/lib/hw/std/pcores/nf10_router_output_port_lookup_v1_00_a/README).
-
 _Note: Actually, the reference router is not able to support the fully 40G line
 rate in the worst case scenario._
+
+#### CAM generation 
+
+All the information could be found [here](https://github.com/NetFPGA/NetFPGA-1G-CML-live/blob/master/lib/hw/std/pcores/nf10_router_output_port_lookup_v1_00_a/README).
 
 ### Testing
 
