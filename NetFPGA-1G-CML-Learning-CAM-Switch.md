@@ -65,7 +65,7 @@ packet for transmission.
 The Tx queues are analogous to the Rx queues and they send packets out of the
 IO ports instead of receiving.
 
-###### CAM generation
+##### CAM generation
 
 All the informations could be found [here](https://github.com/NetFPGA/NetFPGA-1G-CML-live/blob/master/lib/hw/std/pcores/nf10_switch_output_port_lookup_v1_10_a/README).
 
