@@ -1,6 +1,6 @@
 ## Description
 
-Understanding the hardware modules is essential in making the most of the available designs. The distributed projects in the NetFPGA package, all follow the same modular structure except for modifications in the output port lookup module. Here we consider the Referene NIC project as an example. We shall discuss the pipeline where each stage is a separate module. The diagram of the pipeline is shown below.
+Understanding the hardware modules is essential in making the most of the available designs. The distributed projects in the NetFPGA package, all follow the same modular structure except for modifications in the output port lookup module. Here we consider the Reference NIC project as an example. We shall discuss the pipeline where each stage is a separate module. The diagram of the pipeline is shown below.
 
 ![](contributed-nic.png)
 
