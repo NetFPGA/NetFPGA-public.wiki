@@ -1,0 +1,63 @@
+## Introduction
+
+NetFPGA-SUME Acceptance Test is a collection of tests for each interfaces for NetFPGA-SUME board.
+The project is located under projects/acceptance_test folder.
+
+The tests included in the acceptance_test project are shown as follows:
+* DDR3 A/B Tests
+* QDR A/B/C Tests
+* FMC GTX Loopback Test (FMC Loopback Board required)
+* FMC Aurora Loopback Test (FMC Loopback Board required)
+* FMC iBert Test (FMC Loopback Board required)
+* SATA GTX Loopback Test (SATA III Cross-over Cable required)
+* PCI-E Gen3 x8 In-box R/W Test (Host driver included)
+* PCI-E Loopback Test (PCI-E Loopback Board required)
+* QTH Aurora Loopback Test (QTH Loopback Board required)
+* QTH GTX Loopback Test (QTH Loopback Board required)
+* QTH iBert Test (QTH Loopback Board required)
+* 10G Ethernet Loopback Test (SFP+ adapters and cable required)
+* IIC/UART/GPIO General Test (FMC Looopback Board, Pmod Loopback Test Fixture required)
+
+In this documentation, instructions on how to compile, run and debug each test are provided. 
+The configuration of each interface are listed in each test section.
+This project can serve as a guidance on how to configure and test the interface.
+
+(Note: As the project is still in development, the content of this page will be populated gradually)
+
+## DDR3 A/B Test
+
+DDR3 A/B Test is built based on Xilinx 7 Series MIG Example Design with a Uart interface to read the status of the test. Logic analyzer core is inserted to provide more detailed debugging information to the users if the test fails.
+
+### MIG Configuration
+
+| Parameter Name | Value | Coment |
+|----------------|-------|--------|
+| Clock Period   | 1225 ps | 849.62MHz, 1700MTps, Please Refer to Xilinx AR61853 |
+| DDR Type       | DDR3 SODIMM | |
+| Part No        | MT8KTF51264Hz-1G9| |
+| Voltage        | 1.5V | |
+| Axi Data Width | 128 | |
+| Arbitrition    | RD_PRI_REG | |
+| Narror Burst Support | Disabled | |
+| Input Clock    | 4288 ps | 233.209MHz |
+| Read Burst     | Sequential | |
+| Output Drive Impedance | RZQ/7 | |
+| ODT            | RZQ/6 | |
+| CS             | Enabled | |
+| Reset Polarity | Active High | |
+| IO Power Reduction | ON | |
+
+### Compile the project
+
+Under Acceptance Test folder, run
+
+    [tinghui.wang@localhost acceptance_test]$ make ddr3A
+    [tinghui.wang@localhost acceptance_test]$ make ddr3B
+
+The script will generate the hardware of the project under folder hw/project/nf_sume_ddr3A_example and hw/project/nf_sume_ddr3B_example respectively. The synthesize and implementation procedure of both projects will start automatically. After generating the bitfiles, the hardware profile will be exported to sw/nf_sume_ddr3A, and a SDK project will be created there for microblaze software compilation. The generated elf file will be linked back to the hardware project and a compressed bitfile will be generated and copied to bitfiles folder.
+
+### Test and Debug
+
+You can open the project in Vivado, connect NetFPGA-SUME board to your PC and download the bitfile to the board. Please refer to Xilinx document __UG586: Zynq-7000 AP SoC and 7 Series Devices Memory Interface Solutions v2.3__ for detailed explanation of debugging signals. LD0 is used to indicate the presence of DDR3 233MHz reference clock, and LD1 is used to indicate whether DDR3 calibration is successfully or not.
+
+## QDR A/B/C Test
