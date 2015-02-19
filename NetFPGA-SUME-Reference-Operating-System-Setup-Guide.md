@@ -2,19 +2,15 @@
 
 NetFPGA-SUME development should be possible on any Linux distribution which supports the Xilinx Vivado Design Suite. We are currently using Xilinx Vivado Design Suite 2014.4. Xilinx provides a list of officially-supported Linux distributions for Vivado Design Suite 2014.4 under Architecture Support and Requirements section of [UG973](http://www.xilinx.com/support/documentation/sw_manuals/xilinx2014_4/ug973-vivado-release-notes-install-license.pdf).
 
-In this guide, we will provide instructions on setting up Vivado Design Suite, and programming solutions for NetFPGA-SUME board on RHEL, CentOS, and Ubuntu distributions. The screen shot are taken from a machine running Ubuntu 14.04 LTS. However, the same procedure can be adapted to CentOS, RHEL, and even Fedora (Note that Fedora is not officially supported by Xilinx Vivado 2014.4).
+In this guide, we will provide instructions on setting up Vivado Design Suite, and programming solutions for NetFPGA-SUME board on Ubuntu 14.04 LTS. The screen shot are taken from a machine running Ubuntu 14.04 LTS. 
 
 ## Additional Required Packages
 
-Depending on how you install the Linux distributions, the operating system can be configured with different set of packages. The following list of packages are needed so that your environment is ready for development for NetFPGA-SUME board. Please install the following packages using package manager that comes with your distribution, e.g. *yum* for CentOS, Fedora, RHEL; *apt* for Ubuntu.
+Depending on how you install the Linux distributions, the operating system can be configured with different set of packages. The following list of packages are needed so that your environment is ready for development for NetFPGA-SUME board. Please install the following packages using package manager that comes with your distribution, e.g. *apt* for Ubuntu.
 
 To run package installation in CentOS, Fedora, RHEL:
 
 `$ yum install <package_name>`
-
-To search package in CentOS, Fedora, RHEL:
-
-`$ yum search <regular_expression>`
 
 To run package installation in Ubuntu:
 
@@ -25,18 +21,26 @@ To search package in Ubuntu:
 `$ apt-cache search <regular_expression>`
 
 Here are the list of mandatory packages:
+<!-- The following packages need to be fixes -->
 
 | Package | How to Install | Used for | 
 |:----:|:----:|:-----------:|
-| gcc gcc-c++  | yum(/apt-get) install gcc gcc-c++ | installing gcc and gcc+ compiler |
-| minicom | yum(/apt-get) install minicom | RS-232 link to NetFPGA-SUME card
-| libusb-devel | yum(/apt-get) install libusb-devel | Third-party driver for Xilinx JTAG programming cable |
-| glibc.i686 | yum(/apt-get) install glibc.i686 |32-bit statically-linked Microblaze compiler and binutils |
+| gcc gcc-c++  | apt-get install gcc gcc-c++ | installing gcc and gcc+ compiler |
+| minicom | apt-get install minicom | RS-232 link to NetFPGA-SUME card
+| libusb-devel | apt-get install libusb-devel | Third-party driver for Xilinx JTAG programming cable |
+| glibc.i686 | apt-get install glibc.i686 |32-bit statically-linked Microblaze compiler and binutils |
 
 ## Install Xilinx Vivado Design Suite 2014.4
 
-Xilinx Vivado Design Suite 2014.4 will work on most of the Linux distributions, including some that are not officially supported (e.g. CentOS 7, Fedora 19, Fedora 20, etc.). You can download Xilinx Vivado Design Suite 2014.4 from [here](http://www.xilinx.com/download). Please check the *MD5 SUM Value* before installation to make sure that the package is not corrupted.
+Xilinx Vivado Design Suite 2014.4 will work on most of the Linux distributions. You can download Xilinx Vivado Design Suite 2014.4 from [here](http://www.xilinx.com/download). You can use webinstall or download the full installation package. If you download the full package, please check the *MD5 SUM Value* before installation to make sure that the package is not corrupted.
 
+If you downloaded webinstall, you can use the following commands:
+
+`$ chmod +x Xilinx_Vivado_SDK_2014.4_1119_1_Lin64.bin`
+
+`$ ./Xilinx_Vivado_SDK_2014.4_1119_1_Lin64.bin`
+
+If you downloaded the full package, follow the next two steps:
 To extract the package, you can use the following command:
 
 `$ tar zxvf Xilinx_Vivado_SDK_2014.4_1119_1.tar.gz`
@@ -44,6 +48,8 @@ To extract the package, you can use the following command:
 Get into the extraction directory (usually *Xilinx_Vivado_SDK_2014.4_1119_1*), run xsetup with root previlidge.
 
 `$ sudo ./xsetup`
+
+The following steps are common to all installation modes:
 
 Read and Accept License Agreements and select **Vivado System Edition** in **Select Edition to Install** page.
 In **Vivado System Edition** page, deselect **Vivado High Level Synthesis** (if you are not going to use it), select **Software Development Kit** and **Install Cable Drivers** as shown in the figure below:
