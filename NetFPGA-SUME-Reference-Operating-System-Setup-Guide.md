@@ -94,7 +94,6 @@ To test the installation of Digilent Adept Tools, power on the NetFPGA-SUME boar
 
 - Configure NetFPGA-SUME with bitfile stored in Flash section 0
 
-<!-- The command does not work -->
 
 `$ dsumecfg reconfig -d NetSUME -s 0`
 
