@@ -8,10 +8,6 @@ In this guide, we will provide instructions on setting up Vivado Design Suite, a
 
 Depending on how you install the Linux distributions, the operating system can be configured with different set of packages. The following list of packages are needed so that your environment is ready for development for NetFPGA-SUME board. Please install the following packages using package manager that comes with your distribution, e.g. *apt* for Ubuntu.
 
-To run package installation in CentOS, Fedora, RHEL:
-
-`$ yum install <package_name>`
-
 To run package installation in Ubuntu:
 
 `$ apt-get install <package_name>`
@@ -73,7 +69,7 @@ In the tab, you should see a Xilinx_tcf type target shows up in the Hardware Tar
 
 ## Installation of Digilent Adept Tools
 
-You need to install Digilent Adept Tools to write bitfiles to the Flash. The on-board Flash is divided into 4 sections and you can configure which section to load the bitfile from when the board is powered up (please refer to the FPGA configuration section of [NetFPGA-SUME Reference Manual](https://reference.digilentinc.com/sume:refmanual#fpga_configuration)). Digilent Adept Tools can be downloaded from Software->Adept2 section on [Digilent Website](http://www.digilentinc.com/Products/Detail.cfm?NavPath=2,66,828&Prod=ADEPT2). You need to download and install both Adept 2.16.1 Runtime and Adept 2.2.1 Utilities. Both of them are distributed in three format: DEB package, RPM package or compressed file with installation scripts. You can use DEB package for Ubuntu distribution and RPM for CentOS, RHEL, and Fedora.
+You need to install Digilent Adept Tools to write bitfiles to the Flash. The on-board Flash is divided into 4 sections and you can configure which section to load the bitfile from when the board is powered up (please refer to the FPGA configuration section of [NetFPGA-SUME Reference Manual](https://reference.digilentinc.com/sume:refmanual#fpga_configuration)). Digilent Adept Tools can be downloaded from Software->Adept2 section on [Digilent Website](http://www.digilentinc.com/Products/Detail.cfm?NavPath=2,66,828&Prod=ADEPT2). You need to download and install both Adept 2.16.1 Runtime and Adept 2.2.1 Utilities. Both of them are distributed in three format: DEB package, RPM package or compressed file with installation scripts. You can use DEB package for Ubuntu distribution.
 
 To install the DEB package in Ubuntu:
 
@@ -81,11 +77,6 @@ To install the DEB package in Ubuntu:
 
 `$ sudo dpkg -i digilent.adept.utilities_2.2.1-amd64.deb`
 
-To install the RPM package in CentOS, RHEL, Fedora:
-
-`$ sudo rpm -ivh digilent.adept.runtime-2.16.1.x86_64.rpm`
-
-`$ sudo rpm -ivh digilent.adept.utilities-2.2.1.x86_64.rpm`
 
 To test the installation of Digilent Adept Tools, power on the NetFPGA-SUME board and connect it to your PC using the micro-USB cable. Open up a terminal and in command line:
 
@@ -103,10 +94,11 @@ To test the installation of Digilent Adept Tools, power on the NetFPGA-SUME boar
 
 - Configure NetFPGA-SUME with bitfile stored in Flash section 0
 
+<!-- The command does not work -->
+
 `$ dsumecfg reconfig -d NetSUME -s 0`
 
 and you should get something like the screen shot below:
 
 ![NetFPGA-SUME Adept Tools Test](https://rawgithub.com/Digilent/NetFPGA-SUME-wiki/master/images/OperatingSystemSetup/AdeptToolsCheck.PNG)
-
 
