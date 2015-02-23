@@ -10,7 +10,7 @@ about cables is provided below.
 
 The tests included in the acceptance_test project are shown as follows:
 (Out of the box tests)
-* [DDR3 A/B Tests](## DDR3 A/B Test)
+* [DDR3 A/B Tests](#ddr3-ab-test)
 * QDR A/B/C Tests
 * PCI-E Gen3 x8 In-box R/W Test (Host driver included)
 * 10G Ethernet Loopback Test (SFP+ transceivers and fibers are required)
