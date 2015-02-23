@@ -96,6 +96,47 @@ The script will generate the hardware of the project under folder hw/project/nf_
 
 You can open the project in Vivado, connect NetFPGA-SUME board to your PC and download the bitfile to the board. Please refer to Xilinx document __UG586: Zynq-7000 AP SoC and 7 Series Devices Memory Interface Solutions v2.3__ for detailed explanation of debugging signals. LD0 is used to indicate read/write data mismatch, and LD1 is used to indicate whether QDR calibration is successfully or not.
 
-### PCI-E Gen3 x8 in-box R/W Test
+## PCI-E Gen3 x8 in-box R/W Test
 
+PCI-Express Gen3 x8 inbox register R/W test is bult based on Xilinx VC709 PCI-Express Reference Design (XTP237, rdf0235). Host driver and user application are provided under sw/host folder. The project utilizes Xilinx 7 Series PCI-Express Gen3 IP Core with a PCI-Express to Axi-Lite bridge to perform 32-bit word based Read/Write to Block RAM instantiated.
 
+### PCI-Express Configuration
+
+| Parameter Name | Value | Coment |
+|----------------|-------|--------|
+| Device/Port Type | PCI Express Endpoint Device | |
+| PCIe Block Location | X0Y1 | |
+| Reference Clock Frequency | 100MHz | |
+| Xilinx Development Board | None | |
+| Silicon Revision | Production | |
+| Number of Lanes | x8 | |
+| Maximum Link Speed | 8.0GT/s | |
+| AXI-ST Interface Width | 256-bit | |
+| AXI-ST Interface Frequency | 250MHz | |
+| AXI-ST Alignment Mode | DWORD Aligned | |
+| Tandem Configuration | None | |
+| Vendor ID | 0x10EE | |
+| Device ID | 0x0007 | |
+| Revision ID | 0x0000 | |
+| Subsystem Vendor ID | 0x10EE | |
+| Subsystem ID | 0x0007 | |
+| Class Code | 0x058000 | Simple Communication, General XT Compatible Controller, Interface 0 |
+| Number of BARs | 2 | |
+| BAR0 | Memory, 8KB | |
+| BAR1 | Memory, 4KB | |
+| PF0 Interrupt Pin | INTA | |
+| PF0 MSI Capability Structure | Enabled | |
+| Shared Logic | (None Selected) | |
+| Core Interface Parameter | (None Selected) | |
+
+### Compile the project
+
+Under Acceptance Test folder, run
+
+`$ make pcie_g3`
+
+The script will generate the hardware of the project under folder hw/project/nf_sume_pcie_g3_example. The synthesize and implementation procedure of both projects will start automatically. A compressed bitfile will be generated and copied to bitfiles folder after the compilation.
+
+### Test
+
+Plug NetFPGA-SUME board into a PCI-E slot that is compatible with PCI-Express Gen3 x8. In our development environment, we uses ASUS Z87-A motherboard. 
