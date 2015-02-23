@@ -69,3 +69,33 @@ The script will generate the hardware of the project under folder hw/project/nf_
 You can open the project in Vivado, connect NetFPGA-SUME board to your PC and download the bitfile to the board. Please refer to Xilinx document __UG586: Zynq-7000 AP SoC and 7 Series Devices Memory Interface Solutions v2.3__ for detailed explanation of debugging signals. LD0 is used to indicate the presence of DDR3 233MHz reference clock, and LD1 is used to indicate whether DDR3 calibration is successfully or not.
 
 ## QDR A/B/C Test
+
+QDR A/B/C Test is built based on Xilinx 7 Series MIG Example Design with a Uart interface to read the status of the test. Logic analyzer core is inserted to provide more detailed debugging information to the users if the test fails.
+
+### MIG Configuration
+
+| Parameter Name | Value | Coment |
+|----------------|-------|--------|
+| Clock Period   | 2000 ps | 500MHz |
+| DDR Type       | Components-BL4 | |
+| Part No        | CY7C25652KV18-500BZC | |
+| Fixed Latency  | Disabled | |
+| Input Clock    | 5000 ps | 200MHz |
+| Reset Polarity | Active High | |
+| DCI for Data and Read Clocks | Enabled | |
+
+### Compile the project
+
+Under Acceptance Test folder, run
+
+`$ make qdrA qdrB qdrC`
+
+The script will generate the hardware of the project under folder hw/project/nf_sume_qdrA_example, hw/project/nf_sume_qdrB_example and hw/project/nf_sume_qdrC_example respectively. The synthesize and implementation procedure of both projects will start automatically. After generating the bitfiles, the hardware profile will be exported to sw/nf_sume_qdrA, sw/nf_sume_qdrB and sw/nf_sume_qdrC, and a SDK project will be created there for microblaze software compilation. The generated elf file will be linked back to the hardware project and a compressed bitfile will be generated and copied to bitfiles folder.
+
+### Test and Debug
+
+You can open the project in Vivado, connect NetFPGA-SUME board to your PC and download the bitfile to the board. Please refer to Xilinx document __UG586: Zynq-7000 AP SoC and 7 Series Devices Memory Interface Solutions v2.3__ for detailed explanation of debugging signals. LD0 is used to indicate read/write data mismatch, and LD1 is used to indicate whether QDR calibration is successfully or not.
+
+### PCI-E Gen3 x8 in-box R/W Test
+
+
