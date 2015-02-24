@@ -65,7 +65,7 @@ Click *Open Target* on the green bar in the *Hardware Manager* window, and selec
 The *Open New Hardware Target* dialog will appear and click Next until *Sleect Hardware Target* tab.
 In the tab, you should see a Xilinx_tcf type target shows up in the Hardware Targets table, and xc7vx690t and xc2c512 device showed up in Hardware Devices table. If you see both of them available, the driver has been successfully installed.
 
-![NetFPGA-SUME Adept Tools Test](https://rawgithub.com/Digilent/NetFPGA-SUME-wiki/master/images/OperatingSystemSetup/OpenNewHardwareTarget.PNG)
+![NetFPGA-SUME Adept Tools Test](OpenNewHardwareTarget.PNG)
 
 ## Installation of Digilent Adept Tools
 
@@ -99,5 +99,5 @@ To test the installation of Digilent Adept Tools, power on the NetFPGA-SUME boar
 
 and you should get something like the screen shot below:
 
-![NetFPGA-SUME Adept Tools Test](https://rawgithub.com/Digilent/NetFPGA-SUME-wiki/master/images/OperatingSystemSetup/AdeptToolsCheck.PNG)
+![NetFPGA-SUME Adept Tools Test](AdeptToolsCheck.PNG)
 
