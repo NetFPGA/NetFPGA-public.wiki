@@ -76,7 +76,7 @@ The following instructions apply to both modes:
 * Communicate with the board through hyper-terminal by opening the corresponding serial port with a baud rate of 115200, 8 data bits, 1 stop bit, no parity checking, and no flow control. An operating UART interface also indicates a functioning programming interface. 
 In the following image, minicom is used as the hyper-terminal program in Linux to open the serial port /dev/ttyUSB1. 
 
-<img src="https://rawgithub.com/Digilent/NetFPGA-SUME-wiki/master/images/NetFPGA-SUME_Terminal_OOB.PNG" alt="NetFPGA-SUME out-of-box Terminal Screen Shot" style="width:200px">
+<img src="NetFPGA-SUME_Terminal_OOB.PNG" alt="NetFPGA-SUME out-of-box Terminal Screen Shot" style="width:200px">
 
 * The NetFPGA group is still working on an acceptance test project for users to fully verify their boards with minimum amount of external test fixtures. We will update as soon as we finalize the production test project. The new production test project will be available at the NetFPGA-SUME-live repository.
 
