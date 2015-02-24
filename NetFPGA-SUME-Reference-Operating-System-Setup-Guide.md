@@ -50,7 +50,7 @@ The following steps are common to all installation modes:
 Read and Accept License Agreements and select **Vivado System Edition** in **Select Edition to Install** page.
 In **Vivado System Edition** page, deselect **Vivado High Level Synthesis** (if you are not going to use it), select **Software Development Kit** and **Install Cable Drivers** as shown in the figure below:
 
-![Vivado Installation Configuration](https://rawgithub.com/Digilent/NetFPGA-SUME-wiki/master/images/OperatingSystemSetup/VivadoInstallation.PNG)
+![Vivado Installation Configuration](VivadoInstallation.PNG)
 
 The installation may takes several minutes to half an hour to finish depending on your computer performance.
 
