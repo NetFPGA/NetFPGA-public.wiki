@@ -62,7 +62,7 @@ The NetFPGA-SUME package contains the following:
 
 Below is an image of the NetFPGA-SUME board, out of the box:
 
-![NetFPGA-SUME out-of-box Board Image](NetFPGA-SUME-OutofBox.svg)
+![NetFPGA-SUME out-of-box Board Image](NetFPGA-SUME-OutofBox.png)
 
 ## Section IV: NetFPGA-SUME First Power Up
 
