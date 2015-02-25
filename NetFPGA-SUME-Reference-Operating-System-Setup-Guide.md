@@ -21,10 +21,10 @@ Here are the list of mandatory packages:
 
 | Package | How to Install | Used for | 
 |:----:|:----:|:-----------:|
-| gcc gcc-c++  | apt-get install gcc gcc-c++ | installing gcc and gcc+ compiler |
+| gcc g++  | apt-get install gcc gcc-c++ | installing gcc and gcc+ compiler |
 | minicom | apt-get install minicom | RS-232 link to NetFPGA-SUME card
-| libusb-devel | apt-get install libusb-devel | Third-party driver for Xilinx JTAG programming cable |
-| glibc.i686 | apt-get install glibc.i686 |32-bit statically-linked Microblaze compiler and binutils |
+| libusb-devel | apt-get install libusb-dev | Third-party driver for Xilinx JTAG programming cable |
+| glibc.i686 | apt-get install libc6-i386 |32-bit statically-linked Microblaze compiler and binutils |
 
 ## Install Xilinx Vivado Design Suite 2014.4
 
