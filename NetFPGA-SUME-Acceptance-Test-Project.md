@@ -140,3 +140,39 @@ The script will generate the hardware of the project under folder hw/project/nf_
 ### Test
 
 Plug NetFPGA-SUME board into a PCI-E slot that is compatible with PCI-Express Gen3 x8. In our development environment, we uses ASUS Z87-A motherboard. 
+
+## QTH iBERT Test
+
+QTH iBERT test utilizes Xilinx iBERT 7-series GTH cores that exercise all 8 GTH lanes on QTH connectors at 12.5Gbps with 156.25Mhz Reference Clock. QTH Loopback board is required to run this project.
+
+### iBERT Core Configuration
+
+| Parameter Name | Value | Coment |
+|----------------|-------|--------|
+| Silicon Version | General ES/Production | |
+| Protocol | Custom | |
+| Line Rate | 12.5Gbps | |
+| Data Width | 32 | |
+| Refclk | 156.25MHz | |
+| Quad Count | 2 | 8 lanes |
+| Quad PLL | Checked | |
+| Protocol Selection | QUAD 117/118: Custom/12.5Gbps, Others: None | |
+| Refclk Selection | QUAD 117/118: MGTREFCLK0118, Others: None | |
+| TXUSRCLK Source | Channel 0 | |
+| System Clock Source | External | |
+| System Clock IO Standard | DIFF SSTL15 | |
+| System Clock P Package Pin | H19 | |
+| System Clock N Package Pin | G18 | |
+| System Clock Frequency | 200MHz | |
+
+### Compile the project
+
+Under Acceptance Test folder, run
+
+`$ make qth_ibert`
+
+The script will generate the hardware of the project under folder hw/project/nf_sume_qth_ibert_example. The synthesize and implementation procedure of both projects will start automatically. A compressed bitfile will be generated and copied to bitfiles folder after the compilation.
+
+### Test
+
+Plug-in QTH Loopback board, start vivado Design Suite and open project nf_sume_qth_ibert_example under folder hw/project/nf_sume_qth_ibert_example. Open Hardware Manager and start QTH iBERT Test.
