@@ -176,3 +176,42 @@ The script will generate the hardware of the project under folder hw/project/nf_
 ### Test
 
 Plug-in QTH Loopback board, start vivado Design Suite and open project nf_sume_qth_ibert_example under folder hw/project/nf_sume_qth_ibert_example. Open Hardware Manager and start QTH iBERT Test.
+
+## QTH GT-Wizard Test
+
+QTH GT-Wizard test utilizes Xilinx 7 series FPGAs Transceiver Wizard that exercise all 8 GTH lanes on QTH connectors at 12.5Gbps with 156.25Mhz Reference Clock. QTH Loopback board is required to run this project.
+
+### GT Wizard Core Configuration
+
+| Parameter Name | Value | Coment |
+|----------------|-------|--------|
+| GT Type | GTH | |
+| Shared Logic | include in Example Design | |
+| TX Line Rate | 12.5Gbps | |
+| TX Reference Clock | 156.25MHz | |
+| RX Line Rate | 12.5Gbps | |
+| RX Reference Clock | 156.25MHz | |
+| PLL Selection | TX/RX: QPLL | |
+| GTH X1Y28 - X1Y35 | TX/RX Clock Source: REFCLK0 Q8 | |
+| Vivado Lab Tools | Enabled | |
+| TX External Data Width | 32 | |
+| TX Encoding | 64/66 With Ext Seq Ctr | |
+| TX Internal Data Width | 32 | |
+| RX External Data Width | 32 | |
+| RX Encoding | 64/66 | |
+| RX Internal Data Width | 32 | |
+| Use DRP | Disabled | |
+| TX Buffer | Enabled | |
+| RX BUffer | Enabled | |
+
+### Compile the project
+
+Under Acceptance Test folder, run
+
+`$ make qth_ibert`
+
+The script will generate the hardware of the project under folder hw/project/nf_sume_qth_ibert_example. The synthesize and implementation procedure of both projects will start automatically. A compressed bitfile will be generated and copied to bitfiles folder after the compilation.
+
+### Test
+
+Plug-in QTH Loopback board, start vivado Design Suite and open project nf_sume_qth_ibert_example under folder hw/project/nf_sume_qth_ibert_example. Open Hardware Manager and start QTH iBERT Test.
