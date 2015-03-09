@@ -251,3 +251,41 @@ The script will generate the hardware of the project under folder hw/project/nf_
 ### Test
 
 Plug-in FMC Loopback board, start vivado Design Suite and open project nf_sume_fmc_ibert_example under folder hw/project/nf_sume_fmc_ibert_example. Open Hardware Manager and start FMC iBERT Test.
+
+## SATA Test
+
+SATA test utilizes Xilinx 7 series FPGAs Transceiver Wizard that exercise all 2 GTH lanes on two SATA connectors at 6Gbps (SATA-III) with 150Mhz Reference Clock. SATA Crossover cable is required to run this project.
+
+### GT Wizard Core Configuration
+
+| Parameter Name | Value | Coment |
+|----------------|-------|--------|
+| GT Type | GTH | |
+| Shared Logic | include in Example Design | |
+| TX Line Rate | 6Gbps | |
+| TX Reference Clock | 150MHz | |
+| RX Line Rate | 6Gbps | |
+| RX Reference Clock | 150MHz | |
+| PLL Selection | TX/RX: CPLL | |
+| GTH X1Y24 - X1Y25 | TX/RX Clock Source: REFCLK1 Q6 | |
+| Vivado Lab Tools | Enabled | |
+| TX External Data Width | 16 | |
+| TX Encoding | 8B/10B | |
+| TX Internal Data Width | 20 | |
+| RX External Data Width | 16 | |
+| RX Encoding | 8B/10B | |
+| RX Internal Data Width | 20 | |
+| Use DRP | Disabled | |
+| SATA COM Sequence | 6 Bursts/ 6 Idles | |
+| TX Buffer | Enabled | |
+| RX BUffer | Enabled | |
+
+### Compile the project
+
+Under Acceptance Test folder, run
+
+`$ make sata`
+
+The script will generate the hardware of the project under folder hw/project/nf_sume_sata_example. The synthesize and implementation procedure of both projects will start automatically. A compressed bitfile will be generated and copied to bitfiles folder after the compilation.
+
+### Test
