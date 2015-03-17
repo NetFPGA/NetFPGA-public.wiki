@@ -289,3 +289,41 @@ Under Acceptance Test folder, run
 The script will generate the hardware of the project under folder hw/project/nf_sume_sata_example. The synthesize and implementation procedure of both projects will start automatically. A compressed bitfile will be generated and copied to bitfiles folder after the compilation.
 
 ### Test
+
+
+## PCIE Test
+
+PCIE test utilizes Xilinx 7 series FPGAs Transceiver Wizard that exercise all 8 GTH lanes on PCIE connectors at 8Gbps (Gen-III) with 100Mhz Reference Clock. PCI-E Loopback board is required to run this project.
+
+### GT Wizard Core Configuration
+
+| Parameter Name | Value | Coment |
+|----------------|-------|--------|
+| GT Type | GTH | |
+| Shared Logic | include in Example Design | |
+| TX Line Rate | 8Gbps | |
+| TX Reference Clock | 100MHz | |
+| RX Line Rate | 8Gbps | |
+| RX Reference Clock | 100MHz | |
+| PLL Selection | TX/RX: QPLL | |
+| GTH X1Y16 - X1Y23 | TX/RX Clock Source: REFCLK1 Q5 | |
+| Vivado Lab Tools | Enabled | |
+| TX External Data Width | 64 | |
+| TX Encoding | 64B/66B with Ext Seq Ctr | |
+| TX Internal Data Width | 32 | |
+| RX External Data Width | 64 | |
+| RX Encoding | 64B/66B | |
+| RX Internal Data Width | 32 | |
+| Use DRP | Disabled | |
+| TX Buffer | Enabled | |
+| RX BUffer | Enabled | |
+
+### Compile the project
+
+Under Acceptance Test folder, run
+
+`$ make pcie`
+
+The script will generate the hardware of the project under folder hw/project/nf_sume_pcie_example. The synthesize and implementation procedure of both projects will start automatically. A compressed bitfile will be generated and copied to bitfiles folder after the compilation.
+
+### Test
