@@ -2,6 +2,10 @@
 
 nic_naas
 
+## Author
+
+Marco Forconesi (marco.forconesi_at_cl.cam.ac.uk)
+
 ## Location
 
 contrib-projects/nic_naas/
