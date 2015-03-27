@@ -252,6 +252,46 @@ The script will generate the hardware of the project under folder hw/project/nf_
 
 Plug-in FMC Loopback board, start vivado Design Suite and open project nf_sume_fmc_ibert_example under folder hw/project/nf_sume_fmc_ibert_example. Open Hardware Manager and start FMC iBERT Test.
 
+## FMC GT-Wizard Test
+
+FMC GT-Wizard test utilizes Xilinx 7 series FPGAs Transceiver Wizard that exercise all 10 GTH lanes on FMC connectors at 12.5Gbps with 156.25Mhz Reference Clock. FMC Loopback board is required to run this project.
+
+### GT Wizard Core Configuration
+
+| Parameter Name | Value | Coment |
+|----------------|-------|--------|
+| GT Type | GTH | |
+| Shared Logic | include in Example Design | |
+| TX Line Rate | 12.5Gbps | |
+| TX Reference Clock | 156.25MHz | |
+| RX Line Rate | 12.5Gbps | |
+| RX Reference Clock | 156.25MHz | |
+| PLL Selection | TX/RX: QPLL | |
+| GTH X1Y4 - X1Y13 | TX/RX Clock Source: REFCLK0 Q2 | |
+| Vivado Lab Tools | Enabled | |
+| TX External Data Width | 32 | |
+| TX Encoding | 64/66 With Ext Seq Ctr | |
+| TX Internal Data Width | 32 | |
+| RX External Data Width | 32 | |
+| RX Encoding | 64/66 | |
+| RX Internal Data Width | 32 | |
+| Use DRP | Disabled | |
+| DRP Clock Frequency | 100MHz | |
+| TX Buffer | Enabled | |
+| RX BUffer | Enabled | |
+
+### Compile the project
+
+Under Acceptance Test folder, run
+
+`$ make fmc_gtwizard`
+
+The script will generate the hardware of the project under folder hw/project/nf_sume_fmc_gtwizard_example. The synthesize and implementation procedure of both projects will start automatically. A compressed bitfile will be generated and copied to bitfiles folder after the compilation.
+
+### Test
+
+Plug-in FMC Loopback board, start vivado Design Suite and open project nf_sume_fmc_gtwizard_example under folder hw/project/nf_sume_fmc_gtwizard_example. Open Hardware Manager and start FMC GtWizard Acceptance Test.
+
 ## SATA Test
 
 SATA test utilizes Xilinx 7 series FPGAs Transceiver Wizard that exercise all 2 GTH lanes on two SATA connectors at 6Gbps (SATA-III) with 150Mhz Reference Clock. SATA Crossover cable is required to run this project.
