@@ -8,6 +8,12 @@ A: Yes. Before you begin any development work, please read the [Reference Operat
 
 A: Please read the [Reference Operating System](Reference%20Operating%20System) page, which provides a guide to setting up a development machine and installing the tools in the Xilinx ISE Design Suite.
 
+Word from our Xilinx project representative related to the ISE tool chain availability: 
+"It will be available for some time, and there is commitment to continue to support it.
+You can't buy an ISE license by itself, but if you buy (or get a donation) of Vivado, you are entitled to an ISE license. It is already included with the Vivado license now.
+After the next version of Vivado is released in April, the plan is that ISE licenses will be available on request.
+This should only be an issue for completely new users, as all existing licenses for ISE will continue to work."
+
 **Q3: My USB JTAG cable doesn't work! What can I do?**
 
 A: It seems that Xilinx JTAG cable driver doesn't always play well with Fedora (and some other Linux distributions). Please refer to [http://rmdir.de/~michael/xilinx/](http://rmdir.de/~michael/xilinx/) for installing a third-party driver.
