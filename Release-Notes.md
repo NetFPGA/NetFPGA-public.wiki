@@ -1,3 +1,28 @@
+## _NetFPGA 10G v5.0.7_
+
+* nic_naas is a contributed project based on reference_nic project with a high performance DMA and driver.
+
+   wiki : https://github.com/NetFPGA/NetFPGA-public/wiki/NiC-NaaS
+  
+   The above project includes the following new pcores:
+  
+   - a. output queues with back pressure
+
+      wiki: https://github.com/NetFPGA/NetFPGA-public/wiki/BRAM-Output-Queues-with-registers-and-back-pressure
+
+   - b. New DMA  (dma v2.10a)
+
+      wiki : https://github.com/NetFPGA/NetFPGA-public/wiki/DMA-v2.10
+ 
+   and
+
+   new device driver
+
+   wiki : https://github.com/NetFPGA/NetFPGA-public/wiki/Linux-Device-Driver---NIC-NaaS
+   
+* updated test infrastructure to run tests of contrib-projects (nic_naas)
+
+
 ## _NetFPGA 10G v5.0.6_
 
 * Patch for reference nic project to enable PCIe programming
