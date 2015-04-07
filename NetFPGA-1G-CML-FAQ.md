@@ -12,6 +12,7 @@ A: Yes.  We have adopted Fedora 20 (x86_64) and Xilinx ISE Design Suite 14.6. Al
 A: In short, you'll need to have a Xilinx ISE/EDK license. The XC7K325T FPGA device is not one of the supported parts in the freely available Xilinx webpack. For more details see the [Licensing page](NetFPGA-1G-CML-Licensing).
 
 Word from our Xilinx project representative related to the ISE tool chain availability:
+
 "It will be available for some time, and there is commitment to continue to support it.
 You can't buy an ISE license by itself, but if you buy (or get a donation) of Vivado, you are entitled to an ISE license. It is already included with the Vivado license now.
 After the next version of Vivado is released in April, the plan is that ISE licenses will be available on request.
