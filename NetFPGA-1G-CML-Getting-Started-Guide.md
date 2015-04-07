@@ -22,7 +22,7 @@ NF1-CML reference designs, the following components were used:
 
 **NetFPGA with Notebook**
 
-* [NetFPGA with Notebook](https://github.com/NetFPGA/NetFPGA-public/wiki/NetFPGA-with-Notebook)
+* [Set up the NetFPGA-1G-CML with a Notebook](https://github.com/NetFPGA/NetFPGA-public/wiki/NetFPGA-with-Notebook)
 
 ## Preparation
 ### Registration
