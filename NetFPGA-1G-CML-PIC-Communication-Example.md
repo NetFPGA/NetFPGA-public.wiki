@@ -5,6 +5,8 @@ over SPI with the PIC and instruct it to do various commands with the RTC and
 ATSHA204.  This project includes the FPGA hardware design and embedded Microblaze
 and PIC code to accomplish these tasks.
 
+## Location
+`contrib-projects/nf1_cml_pic_comm_example`
 
 ## Overview
 
