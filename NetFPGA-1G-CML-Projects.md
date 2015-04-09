@@ -14,3 +14,4 @@ The following is a list of links to the documentation for each of the reference 
 The following is a list of the contributed projects for the NetFPGA-1G-CML.
 
   * [IO Example Design](NetFPGA-1G-CML-IO-Example-Design)
+  * [Cryto Example Design](NetFPGA-1G-CML-Crypto-Example)
