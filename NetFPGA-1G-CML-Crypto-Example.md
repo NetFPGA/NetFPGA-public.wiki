@@ -1,3 +1,5 @@
+## NetFPGA-1G-CML Crypto Example Design
+
 This design demonstrates how to access the Real-Time Clock and ATSHA204 Crypto-
 Authentication chip with the FPGA.  Both the Real-Time Clock and ATSHA204 are
 connected to the PIC's I2C2 interface, so a software API was created to communicate
