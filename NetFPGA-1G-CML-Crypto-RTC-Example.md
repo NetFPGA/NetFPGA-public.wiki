@@ -15,14 +15,14 @@ applicable), preforms the commands, and sends responses back to the FPGA via
 SPI.
 
 This project demostrates how to perform the following operations:
-    - read and write the RTC
-    - read the ATSHA204 configuration zone (zone was locked during manufacturing
+    * read and write the RTC
+    * read the ATSHA204 configuration zone (zone was locked during manufacturing
       so only reads are possible)
-    - get a number used once (NONCE) from the ATSHA204's NONCE command
-    - read and write the data slots ("keys") on the ATSHA204
-    - generate a SHA256 Message Authentication Code (MAC) using the ATSHA204's
+    * get a number used once (NONCE) from the ATSHA204's NONCE command
+    * read and write the data slots ("keys") on the ATSHA204
+    * generate a SHA256 Message Authentication Code (MAC) using the ATSHA204's
       MAC command
-    - authenticate a SHA256 hash using the ATSHA204's NONCE and CheckMAC commands
+    * authenticate a SHA256 hash using the ATSHA204's NONCE and CheckMAC commands
 
 For more information on the RTC:
     http://www.st.com/web/en/resource/technical/document/datasheet/CD00019860.pdf
