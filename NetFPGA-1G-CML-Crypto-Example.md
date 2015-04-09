@@ -1,22 +1,34 @@
 NetFPGA-1G-CML Crypto Example Design
 ====================================
 
-This design demonstrates how to access access the ATSHA204 CryptAuthentication chip and M41T62 Real-Time Clock with the FPGA.  Both the Real-Time Clock and ATSHA204 are connected to the PIC's I2C2 interface, so a software API was created for the FPGA that communicates over SPI with the PIC to instruct it to do various commands with the ATSHA204 and RTC.  This project includes the FPGA hardware design and embedded Microblaze and PIC code to accomplish these tasks.
+This design demonstrates how to access access the ATSHA204 CryptAuthentication
+chip and M41T62 Real-Time Clock with the FPGA.  Both the Real-Time Clock and
+ATSHA204 are connected to the PIC's I2C2 interface, so a software API was
+created for the FPGA that communicates over SPI with the PIC to instruct it to
+do various commands with the ATSHA204 and RTC.  This project includes the FPGA
+hardware design and embedded Microblaze and PIC code to accomplish these tasks.
 
-**NOTE:** at this time, a [PICkit 3](http://www.digikey.com/product-detail/en/PG164130/PG164130-ND/2171224) is required for this project.
+**NOTE:** at this time, a [PICkit 3](http://www.digikey.com/product-detail/en/PG164130/PG164130-ND/2171224)
+is required for this project.
 
 ## Location
 `contrib-projects/nf1_cml_crypto_example`
 
 ## Overview
 
-The ATSHA204 and RTC are connected to the I2C2 hardware block in the PIC.  To perform cryptographic and authentication operations with the ATSHA204 or read and write the RTC, the FPGA sends commands and data via SPI to the PIC.  The PIC receives the commands and data (if applicable), preforms the commands, and sends responses back to the FPGA via SPI.
+The ATSHA204 and RTC are connected to the I2C2 hardware block in the PIC.  To
+perform cryptographic and authentication operations with the ATSHA204 or read
+and write the RTC, the FPGA sends commands and data via SPI to the PIC.  The PIC
+receives the commands and data (if applicable), preforms the commands, and sends
+responses back to the FPGA via SPI.
 
 This project demostrates how to perform the following operations:
-* read the ATSHA204 configuration zone (zone was locked during manufacturing so only reads are possible)
+* read the ATSHA204 configuration zone (zone was locked during manufacturing so
+  only reads are possible)
 * get a number used once (NONCE) using the ATSHA204's NONCE command
 * read and write the data slots ("keys") on the ATSHA204
-* generate a SHA256 Message Authentication Code (MAC) using the ATSHA204's MAC command
+* generate a SHA256 Message Authentication Code (MAC) using the ATSHA204's MAC
+  command
 * authenticate a SHA256 hash using the ATSHA204's NONCE and CheckMAC commands
 * read and write the RTC
 
@@ -29,13 +41,14 @@ For more information on the RTC go [here](http://www.st.com/web/en/resource/tech
 Connect one PmodUSBUART to the top row of JA, and a second to the top row of JB.
 Open both UARTs in minicom windows with 115200 baud.  Connect the FPGA's USB
 PROG (J12) port to your development machine, and a PICkit 3 to the PIC PROG
-CABLE (J14) zig-zag connector using a 6-pin Pmod extension cable (the white arrow
-on the PICkit 3 should connect to pin 1 on J14).  Power the card from the PCIe power 
-connector.
+CABLE (J14) zig-zag connector using a 6-pin Pmod extension cable (the white
+arrow on the PICkit 3 should connect to pin 1 on J14).  Power the card from the
+PCIe power connector.
 
 ## Building and Running
 
-First, install Microchip's MPLAB X IDE, IPE, and XC32 compiler from [here](http://www.microchip.com/pagehandler/en-us/family/mplabx).
+First, install Microchip's MPLAB X IDE, IPE, and XC32 compiler from
+[here](http://www.microchip.com/pagehandler/en-us/family/mplabx).
 
 The PIC application was developed using MPLAB X v2.35 and XC32 v1.32.  It 
 should be possible to use the project with any version of MPLAB X, but the XC32
@@ -55,8 +68,9 @@ Then, run the "make" command in this directory to view the available make
 options.  To get started initially, run "make pic" and program the PIC with the
 hexfile generated at sw/embedded/pic/dist/default/production/pic.production.hex
 using MPLAB IPE.  Alternately, the sw/embedded/pic folder can be opened as a
-project in MPLAB X and the project can be built and programmed to the PIC within the IDE.  Finally, run "make fpga" to build the FPGA design and software and automatically download and run the
-application.
+project in MPLAB X and the project can be built and programmed to the PIC
+within the IDE.  Finally, run "make fpga" to build the FPGA design and software
+and automatically download and run the application.
 
 As the application runs, output will be generated on the UART windows that 
 provides information about the commands being run and the sequence of events
