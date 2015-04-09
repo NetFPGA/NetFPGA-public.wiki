@@ -35,9 +35,7 @@ connector.
 
 ## Building and Running
 
-First, install Microchip's MPLAB X IDE, IPE, and XC32 compiler from:
-
-    http://www.microchip.com/pagehandler/en-us/family/mplabx
+First, install Microchip's MPLAB X IDE, IPE, and XC32 compiler from [here](http://www.microchip.com/pagehandler/en-us/family/mplabx).
 
 The PIC application was developed using MPLAB X v2.35 and XC32 v1.32.  It 
 should be possible to use the project with any version of MPLAB X, but the XC32
@@ -48,7 +46,7 @@ not require a license.
 
 Once these are installed, add the XC32 compiler to your environment PATH with:
 
-    $ export PATH=/opt/microchip/xc32/v1.32/bin:$PATH
+`$ export PATH=/opt/microchip/xc32/v1.32/bin:$PATH`
 
 This command assumes the compiler was installed in its default location, modify
 the path to the compiler if it was installed at a different location.
