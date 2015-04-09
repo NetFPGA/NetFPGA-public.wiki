@@ -6,7 +6,7 @@ ATSHA204.  This project includes the FPGA hardware design and embedded Microblaz
 and PIC code to accomplish these tasks.
 
 ## Location
-`contrib-projects/nf1_cml_pic_comm_example`
+`contrib-projects/nf1_cml_crypto_example`
 
 ## Overview
 
