@@ -23,10 +23,10 @@ This project demostrates how to perform the following operations:
 * authenticate a SHA256 hash using the ATSHA204's NONCE and CheckMAC commands
 
 For more information on the RTC:
-    http://www.st.com/web/en/resource/technical/document/datasheet/CD00019860.pdf
+http://www.st.com/web/en/resource/technical/document/datasheet/CD00019860.pdf
 
 For more information on the ATSHA204:
-    http://www.atmel.com/Images/Atmel-8740-CryptoAuth-ATSHA204-Datasheet.pdf
+http://www.atmel.com/Images/Atmel-8740-CryptoAuth-ATSHA204-Datasheet.pdf
 
 
 ## Board Setup
