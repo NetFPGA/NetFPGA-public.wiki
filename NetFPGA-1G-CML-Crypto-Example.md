@@ -8,6 +8,8 @@ over SPI with the PIC and instruct it to do various commands with the RTC and
 ATSHA204.  This project includes the FPGA hardware design and embedded Microblaze
 and PIC code to accomplish these tasks.
 
+**NOTE:** at this time, a [PICkit 3](http://www.digikey.com/product-detail/en/PG164130/PG164130-ND/2171224) is required for this project.
+
 ## Location
 `contrib-projects/nf1_cml_crypto_example`
 
