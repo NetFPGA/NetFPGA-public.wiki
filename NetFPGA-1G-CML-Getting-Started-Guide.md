@@ -35,7 +35,7 @@ and following the instructions there.
 Install the necessary libraries to the proper functioning of JTAG driver and process execution step of synthesizing the projects:
 
     $ sudo yum install '*stdc*'
-    $ sudo yum install libsigc libsigc ++ ++. I686 qt.i686 qt
+    $ sudo yum install libsigc++ libsigc++.i686 qt.i686 qt
 
 There are a number of packages that should be installed in Fedora 20.  These
 can be installed via the command line using Fedora's package manager, yum.  The
