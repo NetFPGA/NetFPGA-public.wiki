@@ -169,6 +169,6 @@ One way to solve this problem is by disabling IPv6 globally for all interfaces w
 `$ sudo sysctl -w net.ipv6.conf.all.disable_ipv6=1`
 
 **Q: The Reference Router GUI build fails with:
-`"make: *** No rule to make target ../reg_defines.h ', needed by src/org/netfpga/backend/NFDeviceConsts.java'. Stop.`  How do I fix this?**
+`make: *** No rule to make target ../reg_defines.h ', needed by src/org/netfpga/backend/NFDeviceConsts.java'. Stop.`  How do I fix this?**
 
 A: Run `make regs` from `projects/reference_router_nf1_cml/hw/` before building the GUI.
