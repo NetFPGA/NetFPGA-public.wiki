@@ -6,6 +6,8 @@
 
 A: Yes.  We have adopted Fedora 20 (x86_64) and Xilinx ISE Design Suite 14.6. Also, see the [Getting Started Guide](NetFPGA-1G-CML-Getting-Started-Guide) for a list of other packages that should be installed.
 
+B. Note: in fact, the main concern that we have is as the kernel version. After several tests with Fedora versions (20, 21 and 22), several things were going on, causing the loss of time was too large. My experience with CentOS 7 - kernel 3.10.0-229.11.1.el7.x86_64 (on the site www.kernel.org they indicate the version 4.14 as stable but CentOS, even in version 7, still maintains this kernel, probably for still being the most stable) is excellent, with all projects being created with no errors, and when it occurs (happens only when the iMPACT tool does not find the driver), there is a fix to help to correct this error.
+So, avoid getting stuck the suggested version because it cost for that reality testing, okay?
 
 **Q: What about Xilinx licenses?**
 
