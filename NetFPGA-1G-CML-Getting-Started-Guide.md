@@ -184,7 +184,7 @@ and you should see nf0-3 as network devices in the output.
 ### Step 6: Making Registers
 When you do make regs, the Xilinx tool libgen, generates xparameters.h which gives a register map of the design (contains the base address and the offset). This xparameters.h is fed as input to the python file xparameters2regdefines.py, that generates reg_defines.h file which has the complete address map (baseaddress+offfset for each register). This reg_defines.h is used by the register monitoring sw system. This reg_defines.h is parsed by the python_parser.py to create reg_defines_{project_name}.py, which is a project specific python library containing the register map. So that the HW tests can reference the register by name instead of hard-coding address values.
 
-    $ cd $NF_DESIGN_DIR
+    $ cd $NF_DESIGN_DIR/hw
     $ make regs
 
 ### Step 7: Verify the Design in Hardware with the Test Infrastructure
