@@ -187,6 +187,8 @@ When you do make regs, the Xilinx tool libgen, generates xparameters.h which giv
     $ cd $NF_DESIGN_DIR/hw
     $ make regs
 
+OBS: sempre que fizer download de um projeto, o passo 6 é obrigatório; caso contrário dará erro nas simulações.
+
 ### Step 7: Verify the Design in Hardware with the Test Infrastructure
 Each reference design in the repository has a set of tests that verify the
 design both on hardware or simulation with Xilinx's Isim.  For now, we will
