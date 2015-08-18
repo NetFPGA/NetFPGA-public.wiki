@@ -43,9 +43,9 @@ We are providing this guide to setting up a Fedora 14 machine for NetFPGA-10G de
        chkconfig rpcidmapd off 
        chkconfig sendmail off 
        chkconfig ip6tables off 
-       chkconfig NetworkManager off 
+       chkconfig NetworkManager off - WARNING: This service can disable the nic of your workstation! If this happens, change the option to "on" and reboot system.
        chkconfig httpd on 
-       chkconfig network on 
+       chkconfig network on WARNING: This service can disable the nic of your workstation! If this happens, change the option to "off" and reboot system.
 ```
   * Tweak all network interface configuration files /etc/sysconfig/network-scripts/ifcfg-*:
 ```
