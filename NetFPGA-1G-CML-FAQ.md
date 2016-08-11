@@ -175,4 +175,4 @@ A: Run `make regs` from `projects/reference_router_nf1_cml/hw/` before building 
 
 **Q: After loading a reference project bitstream and rebooting, the NetFPGA-1G-CML does not enumerate on the PCIe bus (i.e. "lspci | grep Xilinx" does not return anything).  How can I fix this?**
 
-A: Some users have found that the reference project bitstreams on the "master" branch of the repository don't always work properly with PCIe 3.0 slots.  For this reason, we updated the DMA on the "develop" branch of the repository.  If you are having enumeration issues, please try checking out the "develop" branch and using the reference project bitstreams found there.
+A: Some users have found that the reference project bitstreams on the "master" branch of the repository don't always work properly with PCIe 3.0 slots.  For this reason, we updated the DMA on the "develop" branch of the repository to a version that should properly handle PCIe 3.0.  If you are having enumeration issues, please try checking out the "develop" branch and using the reference project bitstreams found there.
