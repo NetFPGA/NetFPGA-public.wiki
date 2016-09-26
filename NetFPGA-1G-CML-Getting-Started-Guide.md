@@ -82,10 +82,11 @@ necessary.
 
 ### Step 2: Build Environment Setup
 First, add the Xilinx tools to your environment PATH by sourcing the
-`settings64.sh` script in the Xilinx installation location.  By default, the
+`settings64.sh` script in the Xilinx installation location for both ISE and Vivado.  By default, the
 command is:
 
     $ source /opt/Xilinx/14.6/ISE_DS/settings64.sh
+    $ source /opt/Xilinx/Vivado/2015.3/settings64.sh
 
 Update the path as necessary if your Xilinx tools are installed in a different
 location.
