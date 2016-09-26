@@ -25,7 +25,7 @@ NF1-CML reference designs, the following components were used:
 
 **Xilinx Tools:**
 
-* [ISE Design Suite 14.6](http://www.xilinx.com/support/download/index.html/content/xilinx/en/downloadNav/design-tools/v2012_4---14_6.html) *(See the [Licensing page](NetFPGA-1G-CML-Licensing) for details on Xilinx licenses.)
+* [ISE Design Suite 14.6](http://www.xilinx.com/support/download/index.html/content/xilinx/en/downloadNav/design-tools/v2012_4---14_6.html) (See the [Licensing page](NetFPGA-1G-CML-Licensing) for details on Xilinx licenses.)
 * [Vivado Design Suite 15.3 or newer](http://www.xilinx.com/support/download.html)
 
 **NetFPGA with Notebook**
