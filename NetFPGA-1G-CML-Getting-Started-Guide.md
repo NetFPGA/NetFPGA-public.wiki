@@ -26,7 +26,9 @@ NF1-CML reference designs, the following components were used:
 **Xilinx Tools:**
 
 * [ISE Design Suite 14.6](http://www.xilinx.com/support/download/index.html/content/xilinx/en/downloadNav/design-tools/v2012_4---14_6.html) (See the [Licensing page](NetFPGA-1G-CML-Licensing) for details on Xilinx licenses.)
-* [Vivado Design Suite 15.3](http://www.xilinx.com/support/download.html)
+* [Vivado Design Suite 15.2](http://www.xilinx.com/support/download.html)
+
+Currently, only these versions of the tools are compatible with the repository without modification of source files.
 
 **NetFPGA with Notebook**
 
@@ -86,10 +88,10 @@ First, add the Xilinx tools to your environment PATH by sourcing the
 command is:
 
     $ source /opt/Xilinx/14.6/ISE_DS/settings64.sh
-    $ source /opt/Xilinx/Vivado/2015.3/settings64.sh
+    $ source /opt/Xilinx/Vivado/2015.2/settings64.sh
 
 Update the path as necessary if your Xilinx tools are installed in a different
-location.
+location.  NOTE: The sourcing order is important so the Vivado tools end up in the environment PATH before the ISE tools.
 
 Next, set up your environment with the paths required by the NetFPGA-10G-live
 build system.  In the root directory of the repository is a file
