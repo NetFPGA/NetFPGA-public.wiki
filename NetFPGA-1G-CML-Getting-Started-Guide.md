@@ -92,7 +92,7 @@ command is:
 
 NOTE: The sourcing order is important so the paths to the Vivado tools are placed before the ISE tools in the environment PATH.
 
-Update the path as necessary if your Xilinx tools are installed in a different
+Update the paths as necessary if your Xilinx tools are installed in a different
 location.
 
 Next, set up your environment with the paths required by the NetFPGA-10G-live
