@@ -90,8 +90,10 @@ command is:
     $ source /opt/Xilinx/14.6/ISE_DS/settings64.sh
     $ source /opt/Xilinx/Vivado/2015.2/settings64.sh
 
+NOTE: The sourcing order is important so the paths to the Vivado tools are placed before the ISE tools in the environment PATH.
+
 Update the path as necessary if your Xilinx tools are installed in a different
-location.  NOTE: The sourcing order is important so the Vivado tools end up in the environment PATH before the ISE tools.
+location.
 
 Next, set up your environment with the paths required by the NetFPGA-10G-live
 build system.  In the root directory of the repository is a file
