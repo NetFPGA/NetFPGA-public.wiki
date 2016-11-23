@@ -25,9 +25,8 @@ The map of important places is [here](https://www.google.com/maps/d/u/0/edit?mid
 # Design Challenge
 The NetFPGA 2017 contest has one design challenge. The design teams have
 150 days to produce a working implementation employing any HW and SW design
-methodology and targeting the NetFPGA SUME platform. The contest begins on
-November 16th, 2016. The winners will be announced at the NetFPGA
-Developers Summit (Thursday 20th - Friday, 21st April, 2017 Cambridge, UK).
+methodology and targeting the NetFPGA SUME platform. The deadline for submissions is April 13th, 2017. The winners will be announced at the NetFPGA
+Developers Summit.
 
 *Challenge: Lowest Latency Switch*
 
