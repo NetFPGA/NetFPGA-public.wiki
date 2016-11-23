@@ -151,7 +151,7 @@ However, should you want directions:
 Then take a Citi 4 bus from Bay D3 in nearby Drummer Street. Bus runs every 20 minutes.
 For this option, a Dayrider ticket from the station will save you money and can be used on any Stagecoach service in Cambridge all day.
 
-**OR:** Walk from the station up Station Road, then right and left into Bateman Street and thence to Trumpington Road (15 minute walk), and get the Uni 4 bus from outside the Leys School. Bus runs every 20 minutes. Monday to Friday only.
+**OR:** Walk from the station up Station Road, then right and left into Bateman Street and thence to Trumpington Road (15 minute walk), and get the Universal bus from outside the Leys School. Bus runs every 20 minutes. Monday to Friday only.
 
 ## By Taxi
 
@@ -172,12 +172,12 @@ There are two regular bus services from the City Centre to the William Gates Bui
 * **Citi 4**
 The Citi 4 bus runs between Kings Hedges/Arbury Park and Cambourne, via the City Centre and the West Cambridge Site. 
 
-* **Uni 4** 
-The Uni 4 bus runs between the Madingley Road Park and Ride Site and Addenbrooke's Hospital via the West Cambridge Site and the City Centre. 
+* **Universal** 
+The Universal bus runs between the Madingley Road Park and Ride Site and Addenbrooke's Hospital via the West Cambridge Site, the City Centre and the railway station. 
 
-The Uni 4 and Citi 4 buses stop on the West Cambridge Site itself. 
+The Universal and Citi 4 buses stop on the West Cambridge Site itself. 
 
-For Citi and Uni bus timetable details, visit the [Stagecoach](https://www.stagecoachbus.com) website.
+For Citi and Universal bus timetable details, visit the [Stagecoach](https://www.stagecoachbus.com) website.
 
 * **Madingley Road Park and Ride**
 
