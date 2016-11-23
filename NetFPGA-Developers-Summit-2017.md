@@ -63,7 +63,7 @@ More details can be found at:
 | 19:00         | *Dinner*          |                  
 
 
-**Plenary** times will be allocated to the individual topics; detailed agenda is below.
+**Dev Summit** times will be allocated to the individual topics; detailed agenda is below.
 
 Our social event (dinner) will be on Thursday evening in TBD. 
 
