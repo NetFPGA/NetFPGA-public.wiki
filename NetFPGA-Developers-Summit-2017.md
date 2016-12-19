@@ -79,7 +79,7 @@ Our social event (dinner) will be on Thursday evening in TBD.
 
 #### 15:30 Reserved
  
-### Tuesday, April 21
+### Friday, April 21
 
 #### 9:00 Dev Summit
 
