@@ -91,7 +91,7 @@ Our social event (dinner) will be on Thursday evening in TBD.
 |---------------:|-----------------|------------------|
 |    Andrew Moore| Cambridge       | NetFPGA Update   |
 |   Noa Zilberman| Cambridge       | TBD              |
-|  Stephen Ibanez| Stanford/Xilinx | P4->NetFPGA      |
+|  Stephen Ibanez| Stanford        | P4->NetFPGA      |
        
             
 
