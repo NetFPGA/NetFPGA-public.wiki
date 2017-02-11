@@ -92,7 +92,7 @@ Our social event (dinner) will be on Thursday evening in TBD.
 |    Andrew Moore| Cambridge       | NetFPGA Update   |
 |   Noa Zilberman| Cambridge       | TBD              |
 |  Stephen Ibanez| Stanford        | P4->NetFPGA      |
-       
+|  Yuta Tokusashi| Keio Univ.      | TBD              |
             
 
 # Travel 
