@@ -87,10 +87,11 @@ Our social event (dinner) will be on Thursday evening in TBD.
 
 ## Proposed Talks
 
-| Speaker      | Affiliation     | Topic             |
-|-------------:|-----------------|------------------|
-|  Andrew Moore| Cambridge       | NetFPGA Update   |
-|  Noa Zilberman| Cambridge      | TBD              |
+| Speaker        | Affiliation     | Topic             |
+|---------------:|-----------------|------------------|
+|    Andrew Moore| Cambridge       | NetFPGA Update   |
+|   Noa Zilberman| Cambridge       | TBD              |
+|  Stephen Ibanez| Stanford        | P4->NetFPGA      |
        
             
 
