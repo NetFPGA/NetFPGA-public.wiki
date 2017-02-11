@@ -85,6 +85,15 @@ Our social event (dinner) will be on Thursday evening in TBD.
 
 #### 13:00 Dev Summit
 
+## Proposed Talks
+
+| Speaker      | Affiliation     | Topic             |
+|-------------:|-----------------|------------------|
+|  Andrew Moore| Cambridge       | NetFPGA Update   |
+|  Noa Zilberman| Cambridge      | TBD              |
+       
+            
+
 # Travel 
 
 ## By Plane
