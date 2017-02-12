@@ -93,6 +93,7 @@ Our social event (dinner) will be on Thursday evening in TBD.
 |   Noa Zilberman| Cambridge       | TBD              |
 |  Stephen Ibanez| Stanford        | P4->NetFPGA      |
 |  Yuta Tokusashi| Keio Univ.      | TBD              |
+| Pietro Bressana| Univ. of Lugano | TBD              |
             
 
 # Travel 
