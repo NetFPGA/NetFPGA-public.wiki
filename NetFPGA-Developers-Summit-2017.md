@@ -94,6 +94,7 @@ Our social event (dinner) will be on Thursday evening in TBD.
 |  Stephen Ibanez| Stanford        | P4->NetFPGA      |
 |  Yuta Tokusashi| Keio Univ.      | TBD              |
 | Pietro Bressana| Univ. of Lugano | TBD              |
+| TBD            | IMC             | Low latency networking |
             
 
 # Travel 
