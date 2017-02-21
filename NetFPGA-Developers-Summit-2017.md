@@ -90,7 +90,7 @@ Our social event (dinner) will be on Thursday evening in TBD.
 | Speaker        | Affiliation     | Topic             |
 |---------------:|-----------------|------------------|
 |    Andrew Moore| Cambridge       | NetFPGA Update   |
-|   Noa Zilberman| Cambridge       | TBD              |
+|   Noa Zilberman| Cambridge       | High Performance Networking|
 |  Stephen Ibanez| Stanford        | P4->NetFPGA      |
 |  Yuta Tokusashi| Keio Univ.      | TBD              |
 | Pietro Bressana| Univ. of Lugano | TBD              |
