@@ -90,11 +90,13 @@ Our social event (dinner) will be on Thursday evening in TBD.
 | Speaker        | Affiliation     | Topic             |
 |---------------:|-----------------|------------------|
 |    Andrew Moore| Cambridge       | NetFPGA Update   |
+| TBD            | IMC             | Low latency networking |
 |   Noa Zilberman| Cambridge       | High Performance Networking|
 |  Stephen Ibanez| Stanford        | P4->NetFPGA      |
 |  Yuta Tokusashi| Keio Univ.      | TBD              |
 | Pietro Bressana| Univ. of Lugano | TBD              |
-| TBD            | IMC             | Low latency networking |
+| Koteswararao Kondepu | Univ. of Bristol| Programmable optical backhaul and fronthaul networks |
+
             
 
 # Travel 
