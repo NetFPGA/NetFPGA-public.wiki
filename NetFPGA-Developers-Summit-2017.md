@@ -45,6 +45,8 @@ The competition is open to students of all levels (undergraduate and
 postgraduate), as well as to non students. There is no need to own a
 NetFPGA SUME platform to take part in the competition.
 
+We thank [IMC](http://www.imc.nl) for their generous support of the 2017 NetFPGA challenge.
+
 More details can be found at:
 [http://www.cl.cam.ac.uk/research/srg/netfpga/challenge2017/](http://www.cl.cam.ac.uk/research/srg/netfpga/challenge2017/)
 
@@ -229,3 +231,8 @@ The official university [map](http://map.cam.ac.uk/?bb=52.1981,0.1120,52.2087,0.
 # Accommodation
 
 Cambridge is relatively small, all city centre hotels should be suitable. Additionally, Cambridge University colleges provide accommodation during the certain time of the year. The http://www.cambridgerooms.co.uk/ website could be useful for booking accommodation in one of the colleges.  
+
+# Supporters
+
+We thank [IMC](http://www.imc.nl) for their generous support of the 2017 NetFPGA summit.
+
