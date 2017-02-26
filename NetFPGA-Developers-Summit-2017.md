@@ -98,7 +98,7 @@ Our social event (dinner) will be on Thursday evening in TBD.
 |  Yuta Tokusashi| Keio Univ.      | TBD              |
 | Pietro Bressana| Univ. of Lugano | TBD              |
 | Koteswararao Kondepu | Univ. of Bristol| Programmable optical backhaul and fronthaul networks |
-
+| Jose Fernando Zazo | Naudit | Network filters at multigigabit rates (10GbE and beyond) |
             
 
 # Travel 
