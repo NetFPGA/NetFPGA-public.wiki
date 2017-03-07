@@ -89,6 +89,8 @@ Our social event (dinner) will be on Thursday evening in TBD.
 
 ## Proposed Talks
 
+If you are attending the summit, you can propose a talk:
+
 | Speaker        | Affiliation     | Topic             |
 |---------------:|-----------------|------------------|
 |    Andrew Moore| Cambridge       | NetFPGA Update   |
