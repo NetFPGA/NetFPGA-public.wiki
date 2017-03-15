@@ -6,7 +6,7 @@ Two-day workshop for NetFPGA Developers at the Computer Laboratory, Cambridge, U
 
 Registration fee: 120 GBP and 60 GBP for students (Students please register using your university email address, you will be required to provide a bonafide for of university identification when you arrive.). Please note that the accommodation is not included in the registration fee. 
 
-Please register [here] (http://onlinesales.admin.cam.ac.uk/browse/product.asp?compid=1&modid=2&catid=1355)
+Please register [here](http://onlinesales.admin.cam.ac.uk/browse/product.asp?compid=1&modid=2&catid=1355)
 
 # Time & Location
 
