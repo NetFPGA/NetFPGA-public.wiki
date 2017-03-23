@@ -97,7 +97,7 @@ If you are attending the summit, you can propose a talk:
 | TBD            | IMC             | Low latency networking |
 |   Noa Zilberman| Cambridge       | High Performance Networking|
 |  Stephen Ibanez| Stanford        | P4->NetFPGA      |
-|  Yuta Tokusashi| Keio Univ.      | TBD              |
+|  Yuta Tokusashi| Keio Univ.      | A Multilevel NOSQL Cache Design Combining In-NIC and In-Kernel Caches |
 | Pietro Bressana| Univ. of Lugano | TBD              |
 | Koteswararao Kondepu | Univ. of Bristol| Programmable optical backhaul and fronthaul networks |
 | Jose Fernando Zazo | Naudit | Network filters at multigigabit rates (10GbE and beyond) |
