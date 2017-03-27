@@ -106,6 +106,7 @@ If you are attending the summit, you can propose a talk:
 | Jose Fernando Zazo | Naudit | Network filters at multigigabit rates (10GbE and beyond) |
 |Marco Spaziani Brunella| Univ. of Rome Tor Vergata / CNIT | 8-issue VLIW Packet Manipulator Processor for NetFPGA |
 |      Tongyun Li| Cambridge       | Digital Distributed Antenna system over Internet protocol|
+|Valerio Bruschi| Univ. of Rome Tor Vergata / CNIT | TBD |
             
 
 # Travel 
