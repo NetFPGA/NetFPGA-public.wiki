@@ -50,6 +50,9 @@ We thank [IMC](http://www.imc.nl) for their generous support of the 2017 NetFPGA
 More details can be found at:
 [http://www.cl.cam.ac.uk/research/srg/netfpga/challenge2017/](http://www.cl.cam.ac.uk/research/srg/netfpga/challenge2017/)
 
+<a href="https://www.imc.com/eu/careers/" > <img src="http://www.cl.cam.ac.uk/research/srg/netfpga/challenge2017/img/IMC_logo.png"  width="200">
+</a>
+
 # Agenda Overview
 
 | Time          | Thursday      | Friday             |
@@ -240,3 +243,5 @@ Cambridge is relatively small, all city centre hotels should be suitable. Additi
 
 We thank [IMC](http://www.imc.nl) for their generous support of the 2017 NetFPGA summit.
 
+<a href="https://www.imc.com/eu/careers/" > <img src="http://www.cl.cam.ac.uk/research/srg/netfpga/challenge2017/img/IMC_logo.png"  width="200">
+</a>
