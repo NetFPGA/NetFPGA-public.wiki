@@ -110,7 +110,22 @@ If you are attending the summit, you can propose a talk:
             
 ## Proposed Demos
 
+| Proposer | Affiliation     | Demo Title|
+|---------------:|-----------------|------------------|
+|   Noa Zilberman | Cambridge       | Traffic control gadget   |
+|   | Cambridge       | Emu: RAPID FPGA PROTOTYPING OF NETWORK SERVICES IN C#   |
+
+
 ## Proposed Discussion Topics
+
+| Proposer | Affiliation     | Topic |
+|---------------:|-----------------|------------------|
+|   | Cambridge       | High level languages (e.g. P4, C#, HLS) on NetFPGA   |
+|   | Cambridge       | SDN and NetFPGA   |
+|   Noa Zilberman | Cambridge       | What would you like to see on NetFPGA-NG?   |
+
+
+
 
 # Travel 
 
