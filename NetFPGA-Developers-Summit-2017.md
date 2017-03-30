@@ -108,6 +108,9 @@ If you are attending the summit, you can propose a talk:
 |      Tongyun Li| Cambridge       | Digital Distributed Antenna system over Internet protocol|
 |Valerio Bruschi| Univ. of Rome Tor Vergata / CNIT | TBD |
             
+## Proposed Demos
+
+## Proposed Discussion Topics
 
 # Travel 
 
