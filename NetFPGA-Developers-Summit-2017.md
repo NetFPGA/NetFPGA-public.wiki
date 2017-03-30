@@ -71,7 +71,7 @@ More details can be found at:
 
 **Dev Summit** times will be allocated to the individual topics; detailed agenda is below.
 
-Our social event (dinner) will be on Thursday evening in TBD. 
+Our social event (dinner) will be on Thursday evening in Sidney Sussex College (the Old Library). 
 
 ## Detailed Agenda
 
