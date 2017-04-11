@@ -72,6 +72,7 @@ More details can be found at:
 **Dev Summit** times will be allocated to the individual topics; detailed agenda is below.
 
 **Social Event**
+
 Our social event (dinner) will be on Thursday evening in Sidney Sussex College (the Old Library). 
 
 Reception starts at **7:00pm**
