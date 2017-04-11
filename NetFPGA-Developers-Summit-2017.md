@@ -71,7 +71,15 @@ More details can be found at:
 
 **Dev Summit** times will be allocated to the individual topics; detailed agenda is below.
 
+**Social Event**
 Our social event (dinner) will be on Thursday evening in Sidney Sussex College (the Old Library). 
+
+Reception starts at 7:00pm 
+Dinner starts at 7:30pm
+
+[Sidney Sussex College](https://www.google.co.uk/maps/place/Sidney+Sussex+College/@52.2066172,0.1224343,16.74z/data=!4m5!3m4!1s0x47d870bdf88751d3:0x5e4958736f1c8744!8m2!3d52.2074334!4d0.1207903)
+Sidney St, 
+Cambridge CB2 3HU
 
 ## Detailed Agenda
 
