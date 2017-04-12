@@ -57,8 +57,8 @@ More details can be found at:
 
 | Time          | Thursday      | Friday             |
 |-------------:|-----------------|------------------|
-| 9:00          | *Welcome Coffee*  | *Welcome Coffee*  |
-| 9:30          | **Dev Summit**       | **Dev Summit**    |
+| 8:45          | *Welcome Coffee*  | *Welcome Coffee*  |
+| 9:15          | **Dev Summit**       | **Dev Summit**    |
 | 11:00         | *Coffee Break*    | *Coffee Break* |
 | 11:30          | **Dev Summit**       | **Dev Summit**    |
 | 13:00         | *Lunch*           | *Lunch*        |
