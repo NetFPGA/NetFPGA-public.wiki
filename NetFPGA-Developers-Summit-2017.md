@@ -120,8 +120,8 @@ If you are attending the summit, you can propose a talk:
 
 | Proposer | Affiliation     | Demo Title|
 |---------------:|-----------------|------------------|
-|   Noa Zilberman | Cambridge       | Traffic control gadget   |
-|   | Cambridge       | Emu: RAPID FPGA PROTOTYPING OF NETWORK SERVICES IN C#   |
+| Noa Zilberman  | Cambridge       | Traffic control gadget   |
+| Salvator Galea  | Cambridge       | Emu: RAPID FPGA PROTOTYPING OF NETWORK SERVICES IN C#   |
 | Stephen Gabriel Ibanez| Stanford | P4->NetFPGA |
 
 
