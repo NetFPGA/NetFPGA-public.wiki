@@ -57,14 +57,14 @@ More details can be found at:
 
 | Time          | Thursday      | Friday             |
 |-------------:|-----------------|------------------|
-| 8:45          | *Welcome Coffee*  | *Welcome Coffee*  |
-| 9:00          | **Dev Summit**       | **Dev Summit**    |
-| 10:30         | *Coffee Break*    | *Coffee Break* |
-| 11:00          | **Dev Summit**       | **Dev Summit**    |
-| 12:30         | *Lunch*           | *Lunch*        |
-| 13:00         | **Design Challenge**   | **Dev Summit**    |               
-| 15:00         | *Coffee Break*    | *Coffee Break* |               
-| 15:30         | **Reserved**      | **Dev Summit**    |               
+| 9:00          | *Welcome Coffee*  | *Welcome Coffee*  |
+| 9:30          | **Dev Summit**       | **Dev Summit**    |
+| 11:00         | *Coffee Break*    | *Coffee Break* |
+| 11:30          | **Dev Summit**       | **Dev Summit**    |
+| 13:00         | *Lunch*           | *Lunch*        |
+| 14:00         | **Design Challenge**   | **Dev Summit**    |               
+| 16:00         | *Coffee Break*    | *Coffee Break* |               
+| 16:30         | **Reserved**      | **Dev Summit**    |               
 | 18:00         | *End*             | *End*          |               
 | 19:00         | *Dinner*          |                  
 
