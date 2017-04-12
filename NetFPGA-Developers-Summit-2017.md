@@ -123,7 +123,7 @@ If you are attending the summit, you can propose a talk:
 | Noa Zilberman  | Cambridge       | Traffic control gadget   |
 | Salvator Galea  | Cambridge       | Emu: RAPID FPGA PROTOTYPING OF NETWORK SERVICES IN C#   |
 | Stephen Gabriel Ibanez| Stanford | P4->NetFPGA |
-
+| Jong Hun Han & Gianni Antichi| Cambridge | OSNT: Open Source Network Tester |
 
 ## Proposed Discussion Topics
 
