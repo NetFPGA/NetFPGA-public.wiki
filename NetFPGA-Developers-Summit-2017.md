@@ -133,6 +133,7 @@ If you are attending the summit, you can propose a talk:
 |   | Cambridge       | High level languages (e.g. P4, C#, HLS) on NetFPGA   |
 |   | Cambridge       | SDN and NetFPGA   |
 |   Noa Zilberman | Cambridge       | What would you like to see on NetFPGA-NG?   |
+| Ricardo Santos | Karlstad Univ. | Performance benchmarking on NetFPGA (e.g. when deploying programs from high level languages) |
 
 
 
