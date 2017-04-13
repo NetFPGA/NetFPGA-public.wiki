@@ -109,7 +109,6 @@ If you are attending the summit, you can propose a talk:
 |   Noa Zilberman| Cambridge       | High Performance Networking|
 |  Stephen Ibanez| Stanford        | P4->NetFPGA      |
 |  Yuta Tokusashi| Keio Univ.      | A Multilevel NOSQL Cache Design Combining In-NIC and In-Kernel Caches |
-| Pietro Bressana| Univ. of Lugano | TBD              |
 | Koteswararao Kondepu | Univ. of Bristol| Programmable optical backhaul and fronthaul networks |
 | Jose Fernando Zazo | Naudit | Network filters at multigigabit rates (10GbE and beyond) |
 |Marco Spaziani Brunella| Univ. of Rome Tor Vergata / CNIT | 8-issue VLIW Packet Manipulator Processor for NetFPGA |
