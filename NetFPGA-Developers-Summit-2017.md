@@ -124,6 +124,7 @@ If you are attending the summit, you can propose a talk:
 | Salvator Galea  | Cambridge       | Emu: RAPID FPGA PROTOTYPING OF NETWORK SERVICES IN C#   |
 | Stephen Gabriel Ibanez| Stanford | P4->NetFPGA |
 | Jong Hun Han & Gianni Antichi| Cambridge | OSNT: Open Source Network Tester |
+| Neelakandan Manihatty Bojan | Cambridge | Flow migration for hybrid networks |
 
 ## Proposed Discussion Topics
 
