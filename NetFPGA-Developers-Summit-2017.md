@@ -114,6 +114,7 @@ If you are attending the summit, you can propose a talk:
 |Marco Spaziani Brunella| Univ. of Rome Tor Vergata / CNIT | 8-issue VLIW Packet Manipulator Processor for NetFPGA |
 |      Tongyun Li| Cambridge       | Digital Distributed Antenna system over Internet protocol|
 |Valerio Bruschi| Univ. of Rome Tor Vergata / CNIT | Platform-agnostic behavioral forwarding and stateful flow processing at wire speed|
+|Truong Khoa Phan| University College London | Optimising streaming systems with SDN/P4/NetFPFA|
             
 ## Proposed Demos
 
