@@ -83,35 +83,62 @@ Dinner starts at 7:30pm
 
 ## Detailed Agenda
 
-Thursday, April 20:
+
+**Thursday, April 20:**
+
 8:45 Registration and coffee
+
 9:15 Welcome and opening remarks
+
 9:30 Introductions - a session of lightning talks (2 minutes per person)
+
 10:30 Brainstorming the daily talks plan and breakout session  
+
 11:00 Coffee break
+
 11:30 NetFPGA Updates
+
 12:00 IMC Keynote: Taylan Toygarlar
+
 13:00 Lunch
+
 14:00 Breakout session 1 + report
+
 15:00 P4->NetFPGA (Joint session with SRG Seminar)
+
 16:00 Coffee break
+
 16:30 Talks session 1 (3 talks)
+
 18:00 End of day 1
+
 19:00 Dinner 
 
-Friday, April 21:
+**Friday, April 21:**
+
 8:45 Coffee and brainstorming daily plan
+
 9:15 Talks session 2 (4 talks)
+
 11:00 Coffee break
+
 11:30 Breakout session 2 + report
+
 13:00 Lunch break
+
 14:00 Demo session
+
 15:00 Talks / Breakout session
+
 16:00 Coffee break
+
 16:30 Design challenge (TBD)
+
 17:00 Talks / Breakout session
+
 17:45 Closing remarks
-18:00 End of the summit 
+
+18:00 End of the summit  
 
 ## Proposed Talks
 
