@@ -118,7 +118,9 @@ Dinner starts at 7:30pm
 
 8:45 Coffee and brainstorming daily plan
 
-9:15 Talks session 2 (4 talks)
+9:15 Demo session (room FW11)
+
+10:30 Talks session 2 
 
 11:00 Coffee break
 
@@ -126,7 +128,7 @@ Dinner starts at 7:30pm
 
 13:00 Lunch break
 
-14:00 Demo session
+14:00 Talks 
 
 15:00 Talks / Breakout session
 
