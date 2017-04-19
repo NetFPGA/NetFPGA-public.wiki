@@ -159,6 +159,7 @@ If you are attending the summit, you can propose a talk:
 |      Tongyun Li| Cambridge       | Digital Distributed Antenna system over Internet protocol|
 |Valerio Bruschi| Univ. of Rome Tor Vergata / CNIT | Platform-agnostic behavioral forwarding and stateful flow processing at wire speed|
 |Truong Khoa Phan| University College London | Optimising streaming systems with SDN/P4/NetFPFA|
+|Vaibhawa Mishra| University College London | Disaggregated Data Centre Architecture: Switching, Networking & Re-programmability|
             
 ## Proposed Demos
 
