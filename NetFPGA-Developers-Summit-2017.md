@@ -156,7 +156,7 @@ If you are attending the summit, you can propose a talk:
 | Koteswararao Kondepu | Univ. of Bristol| Programmable optical backhaul and fronthaul networks |
 | Jose Fernando Zazo | Naudit | Network filters at multigigabit rates (10GbE and beyond) |
 |Marco Spaziani Brunella| Univ. of Rome Tor Vergata / CNIT | 8-issue VLIW Packet Manipulator Processor for NetFPGA |
-|      Tongyun Li| Cambridge       | Digital Distributed Antenna system over Internet protocol|
+|      Tongyun Li| Cambridge       | Digital Radio over Fibre for Multi-service Indoor Wireless Coverage|
 |Valerio Bruschi| Univ. of Rome Tor Vergata / CNIT | Platform-agnostic behavioral forwarding and stateful flow processing at wire speed|
 |Truong Khoa Phan| University College London | Optimising streaming systems with SDN/P4/NetFPFA|
 |Vaibhawa Mishra| University College London | Disaggregated Data Centre Architecture: Switching, Networking & Re-programmability|
