@@ -184,7 +184,9 @@ If you are attending the summit, you can propose a talk:
 |          |            | Optical 5G |
 |          |            | CPU architecting |
 
+## Media
 
+[Pictures from the summit](https://github.com/NetFPGA/NetFPGA-public/blob/master/2017-apr-summit/pictures/)
 
 # Travel 
 
