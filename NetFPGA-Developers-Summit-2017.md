@@ -99,7 +99,7 @@ Dinner starts at 7:30pm
 
 11:30 NetFPGA Updates
 
-12:00 IMC Keynote: Taylan Toygarlar
+12:00 IMC Keynote: Taylan Toygarlar  [Technology driven trading](../2017-apr-summit/IMC-2017-Taylan.pdf)
 
 13:00 Lunch
 
