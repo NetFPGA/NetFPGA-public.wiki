@@ -91,7 +91,7 @@ Dinner starts at 7:30pm
 
 9:15 Welcome and opening remarks
 
-9:30 Introductions - a session of lightning talks (2 minutes per person)
+9:30 Introductions - a session of lightning talks (2 minutes per person) [slides](../2017-apr-summit/Intro_slides.pdf)
 
 10:30 Brainstorming the daily talks plan and breakout session  
 
