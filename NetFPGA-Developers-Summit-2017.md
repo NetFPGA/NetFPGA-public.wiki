@@ -83,6 +83,7 @@ Dinner starts at 7:30pm
 
 ## Detailed Agenda
 
+**Titan Pad:** https://titanpad.com/XiXNDAC55w
 
 **Thursday, April 20:**
 
