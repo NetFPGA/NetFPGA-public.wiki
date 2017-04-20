@@ -134,9 +134,7 @@ Dinner starts at 7:30pm
 
 16:00 Coffee break
 
-16:30 Design challenge (TBD)
-
-17:00 Talks / Breakout session
+16:30 Talks / Breakout session
 
 17:45 Closing remarks
 
@@ -165,6 +163,7 @@ If you are attending the summit, you can propose a talk:
 
 | Proposer | Affiliation     | Demo Title|
 |---------------:|-----------------|------------------|
+| Noa Zilberman  | Cambridge       | Traffic Control Gadget |
 | Salvator Galea  | Cambridge       | Emu: RAPID FPGA PROTOTYPING OF NETWORK SERVICES IN C#   |
 | Stephen Gabriel Ibanez| Stanford | P4->NetFPGA |
 | Jong Hun Han & Gianni Antichi| Cambridge | OSNT: Open Source Network Tester |
@@ -178,6 +177,7 @@ If you are attending the summit, you can propose a talk:
 |   | Cambridge       | SDN and NetFPGA   |
 |   Noa Zilberman | Cambridge       | What would you like to see on NetFPGA-NG?   |
 | Ricardo Santos | Karlstad Univ. | Performance benchmarking on NetFPGA (e.g. when deploying programs from high level languages) |
+|          | Cambridge  | Contribs to NetFPGA  |
 
 
 # Travel 
