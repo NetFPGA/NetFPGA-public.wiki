@@ -147,7 +147,7 @@ If you are attending the summit, you can propose a talk:
 | Speaker        | Affiliation     | Topic             |
 |---------------:|-----------------|------------------|
 |    Andrew Moore| Cambridge       | NetFPGA Update   |
-| TBD            | IMC             | Low latency networking |
+| Taylan Toygarlar           | IMC             | Low latency networking |
 |   Noa Zilberman| Cambridge       | High Performance Networking|
 |  Stephen Ibanez| Stanford        | P4->NetFPGA      |
 |  Yuta Tokusashi| Keio Univ.      | A Multilevel NOSQL Cache Design Combining In-NIC and In-Kernel Caches |
