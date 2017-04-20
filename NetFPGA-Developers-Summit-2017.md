@@ -181,6 +181,10 @@ If you are attending the summit, you can propose a talk:
 | Ricardo Santos | Karlstad Univ. | Performance benchmarking on NetFPGA (e.g. when deploying programs from high level languages) |
 |          | Cambridge  | Contribs to NetFPGA  |
 |          |            | Getting started with NetFPGA  |
+|          |            | Optical  |
+|          |            | 5G  |
+|          |            | CPU architecting |
+
 
 
 # Travel 
