@@ -91,7 +91,7 @@ Dinner starts at 7:30pm
 
 9:15 Welcome and opening remarks
 
-9:30 Introductions - a session of lightning talks (2 minutes per person) [slides](https://github.com/NetFPGA/NetFPGA-public/blob/master/2017-apr-summit/Intro_slides.pdf)
+9:30 Introductions - a session of lightning talks (2 minutes per person) [slides](2017-apr-summit-Intro_slides.pdf)
 
 10:30 Brainstorming the daily talks plan and breakout session  
 
@@ -99,7 +99,7 @@ Dinner starts at 7:30pm
 
 11:30 NetFPGA Updates
 
-12:00 IMC Keynote: Taylan Toygarlar  [Technology driven trading](https://github.com/NetFPGA/NetFPGA-public/blob/master/2017-apr-summit/IMC-2017-Taylan.pdf)
+12:00 IMC Keynote: Taylan Toygarlar  [Technology driven trading](2017-apr-summit-IMC-2017-Taylan.pdf)
 
 13:00 Lunch
 
