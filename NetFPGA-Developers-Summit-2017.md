@@ -111,6 +111,9 @@ Dinner starts at 7:30pm
 
 16:30 Talks session 1 (3 talks)
 
+[Vaibhawa Mishra - Disaggregated Data Centre Architecture:
+Switching, Networking & Re-programmability](https://github.com/NetFPGA/NetFPGA-public/blob/master/2017-apr-summit/Mishra_disaggregated.pdf)
+
 18:00 End of day 1
 
 19:00 Dinner 
