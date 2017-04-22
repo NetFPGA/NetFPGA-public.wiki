@@ -162,7 +162,7 @@ If you are attending the summit, you can propose a talk:
 |Valerio Bruschi| Univ. of Rome Tor Vergata / CNIT | Platform-agnostic behavioral forwarding and stateful flow processing at wire speed|
 |Truong Khoa Phan| University College London | Optimising streaming systems with SDN/P4/NetFPFA|
 |Vaibhawa Mishra| University College London | Disaggregated Data Centre Architecture: Switching, Networking & Re-programmability|
-|Huynh Tu Dang| Università della Svizzera Italiana | Whippersnapper: A P4 Language Benchmark Suite (12-minutes talk) |
+| [Huynh Tu Dang](http://tudang.github.io) | Università della Svizzera Italiana | [Whippersnapper: A P4 Language Benchmark Suite](http://tudang.github.io/resources/Whippersnapper.pdf) |
             
 ## Proposed Demos
 
