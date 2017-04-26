@@ -162,7 +162,7 @@ If you are attending the summit, you can propose a talk:
 |Marco Spaziani Brunella| Univ. of Rome Tor Vergata / CNIT | 8-issue VLIW Packet Manipulator Processor for NetFPGA |
 |      Tongyun Li| Cambridge       | Digital Radio over Fibre for Multi-service Indoor Wireless Coverage|
 |Valerio Bruschi| Univ. of Rome Tor Vergata / CNIT | Platform-agnostic behavioral forwarding and stateful flow processing at wire speed|
-|[Truong Khoa Phan](https://www.ee.ucl.ac.uk/~uceetkp/)| University College London | [Optimising streaming systems with SDN/P4/NetFPFA](https://www.ee.ucl.ac.uk/~uceetkp/Xcast_NetFPGA.ppt)|
+|[Truong Khoa Phan](https://www.ee.ucl.ac.uk/~uceetkp/)| University College London | [Optimising streaming systems with SDN/P4/NetFPGA](https://www.ee.ucl.ac.uk/~uceetkp/Xcast_NetFPGA.ppt)|
 |Vaibhawa Mishra| University College London | Disaggregated Data Centre Architecture: Switching, Networking & Re-programmability|
 | [Huynh Tu Dang](http://tudang.github.io) | Università della Svizzera Italiana | [Whippersnapper: A P4 Language Benchmark Suite](http://tudang.github.io/resources/Whippersnapper.pdf) |
             
