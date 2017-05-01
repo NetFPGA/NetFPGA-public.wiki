@@ -105,7 +105,7 @@ Dinner starts at 7:30pm
 
 14:00 Breakout session 1 + report
 
-15:00 P4->NetFPGA (Joint session with SRG Seminar)
+15:00 P4->NetFPGA - Stephen Ibanez (Joint session with SRG Seminar)
 
 16:00 Coffee break
 
