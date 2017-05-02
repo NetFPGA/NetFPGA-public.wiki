@@ -126,6 +126,8 @@ Switching, Networking & Re-programmability](https://github.com/NetFPGA/NetFPGA-p
 
 10:30 Talks session 2
 
+[Open Packet Processor](https://github.com/NetFPGA/NetFPGA-public/blob/master/2017-apr-summit/Valerio%20Bruschi%20-%20OPP_VBruschi.pdf)
+
 [Packet Manipulator Processor](https://www.dropbox.com/s/shksvmqest7bnup/PMP_Cambridge.pptx?dl=0)
 
 11:00 Coffee break
@@ -161,7 +163,7 @@ If you are attending the summit, you can propose a talk:
 | Jose Fernando Zazo | Naudit | Network filters at multigigabit rates (10GbE and beyond) |
 |Marco Spaziani Brunella| Univ. of Rome Tor Vergata / CNIT | 8-issue VLIW Packet Manipulator Processor for NetFPGA |
 |      Tongyun Li| Cambridge       | Digital Radio over Fibre for Multi-service Indoor Wireless Coverage|
-|Valerio Bruschi| Univ. of Rome Tor Vergata / CNIT | Platform-agnostic behavioral forwarding and stateful flow processing at wire speed|
+|Valerio Bruschi| Univ. of Rome Tor Vergata / CNIT | [Platform-agnostic behavioral forwarding and stateful flow processing at wire speed](https://github.com/NetFPGA/NetFPGA-public/blob/master/2017-apr-summit/Valerio%20Bruschi%20-%20OPP_VBruschi.pdf)|
 |[Truong Khoa Phan](https://www.ee.ucl.ac.uk/~uceetkp/)| University College London | [Optimising streaming systems with SDN/P4/NetFPGA](https://www.ee.ucl.ac.uk/~uceetkp/Xcast_NetFPGA.ppt)|
 |Vaibhawa Mishra| University College London | Disaggregated Data Centre Architecture: Switching, Networking & Re-programmability|
 | [Huynh Tu Dang](http://tudang.github.io) | Università della Svizzera Italiana | [Whippersnapper: A P4 Language Benchmark Suite](http://tudang.github.io/resources/Whippersnapper.pdf) |
