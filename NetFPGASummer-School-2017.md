@@ -4,9 +4,9 @@ Five-day workshop for NetFPGA Developers at the Computer Laboratory, Cambridge, 
 
 # Registration
 
-Registration fee: 120 GBP and 60 GBP for students (Students please register using your university email address, you will be required to provide a bonafide for of university identification when you arrive.). Please note that the accommodation is not included in the registration fee. 
+Registration fee: TBD. For students, TBD. (Students please register using your university email address, you will be required to provide a bonafide for of university identification when you arrive.). Please note that the accommodation is not included in the registration fee. 
 
-Please register [here](http://onlinesales.admin.cam.ac.uk/browse/product.asp?compid=1&modid=2&catid=1355)
+Registrations are not yet open.
 
 # Time & Location
 
@@ -28,19 +28,7 @@ The map of important places is [here](https://www.google.com/maps/d/u/0/edit?mid
 
 # Agenda Overview
 
-| Time          | Thursday      | Friday             |
-|-------------:|-----------------|------------------|
-| 8:45          | *Welcome Coffee*  | *Welcome Coffee*  |
-| 9:15          | **Dev Summit**       | **Dev Summit**    |
-| 11:00         | *Coffee Break*    | *Coffee Break* |
-| 11:30          | **Dev Summit**       | **Dev Summit**    |
-| 13:00         | *Lunch*           | *Lunch*        |
-| 14:00         | **Design Challenge**   | **Dev Summit**    |               
-| 16:00         | *Coffee Break*    | *Coffee Break* |               
-| 16:30         | **Reserved**      | **Dev Summit**    |               
-| 18:00         | *End*             | *End*          |               
-| 19:00         | *Dinner*          |                  
-
+TBD.
 
 **Dev Summit** times will be allocated to the individual topics; detailed agenda is below.
 
@@ -48,60 +36,35 @@ The map of important places is [here](https://www.google.com/maps/d/u/0/edit?mid
 
 Our social event (dinner) will be on Thursday evening in Sidney Sussex College (the Old Library). 
 
-Reception starts at **7:00pm**
+Reception starts at TBD
 
-Dinner starts at 7:30pm
+Dinner starts at TBD
 
 [Sidney Sussex College](https://www.google.co.uk/maps/place/Sidney+Sussex+College/@52.2066172,0.1224343,16.74z/data=!4m5!3m4!1s0x47d870bdf88751d3:0x5e4958736f1c8744!8m2!3d52.2074334!4d0.1207903), Sidney St, Cambridge CB2 3HU
 
 ## Detailed Agenda
 
-**Titan Pad:** https://titanpad.com/XiXNDAC55w
+**Titan Pad:** TBD
 
-**Thursday, April 20:**
+**Monday, July 25:**
 
 8:45 Registration and coffee
 
 9:15 Welcome and opening remarks
 
-9:30 Introductions - a session of lightning talks (2 minutes per person) [slides](2017-apr-summit-Intro_slides.pdf)
-
-10:30 Brainstorming the daily talks plan and breakout session  
-
-11:00 Coffee break
-
-11:30 NetFPGA Updates
-
-12:00 IMC Keynote: Taylan Toygarlar  [Technology driven trading](2017-apr-summit-IMC-2017-Taylan.pdf)
-
-13:00 Lunch
-
-14:00 Breakout session 1 + report
-
-15:00 [P4->NetFPGA](https://github.com/NetFPGA/NetFPGA-public/blob/master/2017-apr-summit/Ibanez_P4-NetFPGA.pdf) - Stephen Ibanez (Joint session with SRG Seminar)
-
-16:00 Coffee break
-
-16:30 Talks session 1 (3 talks)
-
-[Vaibhawa Mishra - Disaggregated Data Centre Architecture:
-Switching, Networking & Re-programmability](https://github.com/NetFPGA/NetFPGA-public/blob/master/2017-apr-summit/Mishra_disaggregated.pdf)
+TBD
 
 18:00 End of day 1
 
 19:00 Dinner 
 
-**Friday, April 21:**
+**Tuesday, July 26:**
 
 8:45 Coffee and brainstorming daily plan
 
 9:15 Demo session (room FW11)
 
 10:30 Talks session 2
-
-[Open Packet Processor](https://github.com/NetFPGA/NetFPGA-public/blob/master/2017-apr-summit/Valerio%20Bruschi%20-%20OPP_VBruschi.pdf)
-
-[Packet Manipulator Processor](https://www.dropbox.com/s/shksvmqest7bnup/PMP_Cambridge.pptx?dl=0)
 
 11:00 Coffee break
 
@@ -124,45 +87,15 @@ Switching, Networking & Re-programmability](https://github.com/NetFPGA/NetFPGA-p
 ## Proposed Talks
 
 If you are attending the summit, you can propose a talk:
+TBD
 
-| Speaker        | Affiliation     | Topic             |
-|---------------:|-----------------|------------------|
-|    Andrew Moore| Cambridge       | NetFPGA Update   |
-| Taylan Toygarlar           | IMC             | Low latency networking |
-|   Noa Zilberman| Cambridge       | High Performance Networking|
-|  Stephen Ibanez| Stanford        | P4->NetFPGA      |
-|  Yuta Tokusashi| Keio Univ.      | A Multilevel NOSQL Cache Design Combining In-NIC and In-Kernel Caches |
-| Koteswararao Kondepu | Univ. of Bristol| Programmable optical backhaul and fronthaul networks |
-| Jose Fernando Zazo | Naudit | Network filters at multigigabit rates (10GbE and beyond) |
-|Marco Spaziani Brunella| Univ. of Rome Tor Vergata / CNIT | 8-issue VLIW Packet Manipulator Processor for NetFPGA |
-|      Tongyun Li| Cambridge       | Digital Radio over Fibre for Multi-service Indoor Wireless Coverage|
-|Valerio Bruschi| Univ. of Rome Tor Vergata / CNIT | [Platform-agnostic behavioral forwarding and stateful flow processing at wire speed](https://github.com/NetFPGA/NetFPGA-public/blob/master/2017-apr-summit/Valerio%20Bruschi%20-%20OPP_VBruschi.pdf)|
-|[Truong Khoa Phan](https://www.ee.ucl.ac.uk/~uceetkp/)| University College London | [Optimising streaming systems with SDN/P4/NetFPGA](https://www.ee.ucl.ac.uk/~uceetkp/Xcast_NetFPGA.ppt)|
-|Vaibhawa Mishra| University College London | Disaggregated Data Centre Architecture: Switching, Networking & Re-programmability|
-| [Huynh Tu Dang](http://tudang.github.io) | Università della Svizzera Italiana | [Whippersnapper: A P4 Language Benchmark Suite](http://tudang.github.io/resources/Whippersnapper.pdf) |
-            
+
 ## Proposed Demos
+TBD
 
-| Proposer | Affiliation     | Demo Title|
-|---------------:|-----------------|------------------|
-| Noa Zilberman  | Cambridge       | Traffic Control Gadget |
-| Salvator Galea and Pietro Bressana  | Cambridge and USI | Emu: RAPID FPGA PROTOTYPING OF NETWORK SERVICES IN C#   |
-| Stephen Gabriel Ibanez| Stanford | P4->NetFPGA |
-| Jong Hun Han & Gianni Antichi| Cambridge | OSNT: Open Source Network Tester |
-| Neelakandan Manihatty Bojan | Cambridge | Flow migration for hybrid networks |
 
 ## Proposed Discussion Topics
-
-| Proposer | Affiliation     | Topic |
-|---------------:|-----------------|------------------|
-|   | Cambridge       | High level languages (e.g. P4, C#, HLS) on NetFPGA   |
-|   | Cambridge       | SDN and NetFPGA   |
-|   Noa Zilberman | Cambridge       | What would you like to see on NetFPGA-NG?   |
-| Ricardo Santos | Karlstad Univ. | Performance benchmarking on NetFPGA (e.g. when deploying programs from high level languages) |
-|          | Cambridge  | Contribs to NetFPGA  |
-|          |            | Getting started with NetFPGA  |
-|          |            | Optical 5G |
-|          |            | CPU architecting |
+TBD
 
 ## Media
 
@@ -301,7 +234,4 @@ Cambridge is relatively small, all city centre hotels should be suitable. Additi
 
 # Supporters
 
-We thank [IMC](http://www.imc.nl) for their generous support of the 2017 NetFPGA summit.
-
-<a href="https://www.imc.com/eu/careers/" > <img src="http://www.cl.cam.ac.uk/research/srg/netfpga/challenge2017/img/IMC_logo.png"  width="200">
-</a>
+TBD
