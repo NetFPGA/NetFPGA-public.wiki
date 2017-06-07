@@ -3,10 +3,7 @@ For a travel info see instructions [below](#travel). Exact location is [here](ht
 
 The event will be held in room FW11 (first floor, west side of the building). 
 
-The map of important places is [here](https://www.google.com/maps/d/u/0/edit?mid=z_KyqZ8HPbUA.kve7_1eF4EVI)
-
-Dinner on Monday at Sidney Sussex College
-
+Dinner on Monday will be held at Sidney Sussex College, Old Library. Directions below.
 [Sidney Sussex College](https://www.google.co.uk/maps/place/Sidney+Sussex+College/@52.2066172,0.1224343,16.74z/data=!4m5!3m4!1s0x47d870bdf88751d3:0x5e4958736f1c8744!8m2!3d52.2074334!4d0.1207903), Sidney St, Cambridge CB2 3HU
 
 # Travel 
