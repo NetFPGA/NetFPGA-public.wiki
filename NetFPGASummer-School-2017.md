@@ -1,105 +1,13 @@
-# NetFPGA Summer School 2017
-
-Five-day workshop for NetFPGA Developers at the Computer Laboratory, Cambridge, UK. 
-
-# Registration
-
-Registration fee: TBD. For students, TBD. (Students please register using your university email address, you will be required to provide a bonafide for of university identification when you arrive.). Please note that the accommodation is not included in the registration fee. 
-
-Registrations are not yet open.
-
-# Time & Location
-
-The NetFPGA Workshop will take place in **Cambridge, UK** at the [Computer Laboratory](http://www.cl.cam.ac.uk) on **July 25-29, 2017**. The address is:
-
-    Computer Laboratory 
-    University of Cambridge 
-    15 JJ Thomson Avenue
-    Cambridge CB3 0FD
-    United Kingdom
 
 For a travel info see instructions [below](#travel). Exact location is [here](https://www.google.co.uk/maps/place/University+of+Cambridge+Computer+Laboratory/@52.2063056,0.0990093,15z/data=!4m2!3m1!1s0x47d8774a3f6e55cd:0xabf8227343e684c7?hl=pl).
 
-The meeting will be held in room FW11 and FW26 (first floor, west side of the building). 
+The event will be held in room FW11 (first floor, west side of the building). 
 
 The map of important places is [here](https://www.google.com/maps/d/u/0/edit?mid=z_KyqZ8HPbUA.kve7_1eF4EVI)
 
-
-
-# Agenda Overview
-
-TBD.
-
-**Dev Summit** times will be allocated to the individual topics; detailed agenda is below.
-
-**Social Event**
-
-Our social event (dinner) will be on Thursday evening in Sidney Sussex College (the Old Library). 
-
-Reception starts at TBD
-
-Dinner starts at TBD
+Dinner on Monday at Sidney Sussex College
 
 [Sidney Sussex College](https://www.google.co.uk/maps/place/Sidney+Sussex+College/@52.2066172,0.1224343,16.74z/data=!4m5!3m4!1s0x47d870bdf88751d3:0x5e4958736f1c8744!8m2!3d52.2074334!4d0.1207903), Sidney St, Cambridge CB2 3HU
-
-## Detailed Agenda
-
-**Titan Pad:** TBD
-
-**Monday, July 25:**
-
-8:45 Registration and coffee
-
-9:15 Welcome and opening remarks
-
-TBD
-
-18:00 End of day 1
-
-19:00 Dinner 
-
-**Tuesday, July 26:**
-
-8:45 Coffee and brainstorming daily plan
-
-9:15 Demo session (room FW11)
-
-10:30 Talks session 2
-
-11:00 Coffee break
-
-11:30 Breakout session 2 + report
-
-13:00 Lunch break
-
-14:00 Talks 
-
-15:00 Talks / Breakout session
-
-16:00 Coffee break
-
-16:30 Talks / Breakout session
-
-17:45 Closing remarks
-
-18:00 End of the summit  
-
-## Proposed Talks
-
-If you are attending the summit, you can propose a talk:
-TBD
-
-
-## Proposed Demos
-TBD
-
-
-## Proposed Discussion Topics
-TBD
-
-## Media
-
-[Pictures from the summit](https://github.com/NetFPGA/NetFPGA-public/blob/master/2017-apr-summit/pictures/)
 
 # Travel 
 
