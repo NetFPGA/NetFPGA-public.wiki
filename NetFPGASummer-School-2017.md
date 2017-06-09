@@ -137,6 +137,10 @@ The official university [map](http://map.cam.ac.uk/?bb=52.1981,0.1120,52.2087,0.
 
 Cambridge is relatively small, all city centre hotels should be suitable. Additionally, Cambridge University colleges provide accommodation during the certain time of the year. The http://www.cambridgerooms.co.uk/ website could be useful for booking accommodation in one of the colleges.  
 
+There is a variety of Bed & Breakfasts, guesthouses & serviced apartments available in Cambridge. http://www.accommodation.cam.ac.uk/VisitingCambridge/Listings.aspx allows making enquiries directly from the website.
+
+http://www.visitcambridge.org/accommodation allows booking of accommodation online as well.
+
 # Supporters
 
-TBD
+University of Cambridge, Xilinx, Stanford University, Micron, Cypress
