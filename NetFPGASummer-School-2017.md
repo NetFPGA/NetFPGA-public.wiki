@@ -141,6 +141,15 @@ There is a variety of Bed & Breakfasts, guesthouses & serviced apartments availa
 
 http://www.visitcambridge.org/accommodation allows booking of accommodation online as well.
 
+# Preparing for the Summer School
+
+
+There are two information sources that may prove useful in your preparation for the summer school.
+The first is a online training system with two distinct parts. First is a gentle introduction to Verilog. If you are familiar with Verilog, you can proceed to the NetFPGA specific sections directly. Here is the url for the training system - https://www-netfpga.cl.cam.ac.uk
+Email us at ms2453 at cam.ac.uk to get an account created at this website. 
+
+The second is an introduction to P4. P4 is an open source, domain specific language to describe packet processing. It can be used to explicitly describe the data-plane of programmable packet processing devices such as CPUs, NPUs, FPGAs, and programmable ASICs. Please review the following slides for an introduction to the P4 programming language: http://p4.org/wp-content/uploads/2017/05/p4_d2_2017_p4_16_tutorial.pdf (Slides 27-66)
+
 # Supporters
 
 University of Cambridge, Xilinx, Stanford University, Micron, Cypress
