@@ -21,7 +21,7 @@ NF1-CML reference designs, the following components were used:
 
 * [Fedora 20 64-bit](http://fedoraproject.org/en/get-fedora) (kernel version 3.14.7 at the time of writing)
 
-    NOTE: Visit [Reference Operating System] (https://github.com/NetFPGA/NetFPGA-public/wiki/Reference%20Operating%20System) for proper preparation for the environment that receive the NetFPGA board.
+    NOTE: Visit [Reference Operating System](https://github.com/NetFPGA/NetFPGA-public/wiki/Reference%20Operating%20System) for proper preparation for the environment that receive the NetFPGA board.
 
 **Xilinx Tools:**
 
