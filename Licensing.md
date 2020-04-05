@@ -5,7 +5,7 @@ Anybody can get an [evaluation license](https://www.xilinx.com/products/intellec
 
 To obtain a free full hardware license for academic end-users, please visit the [Xilinx University Program](https://www.xilinx.com/support/university/donation-program.html) and submit a donation request for the following part number: EF-DI-25GEMAC-SITE
 
-This [webpage](http://www.xilinx.com/products/ipcenter/ipaccess_fee.htm) explains how to install the license.
+This [webpage](https://www.xilinx.com/member/forms/license-form.html) explains how to install the license.
 
 ### Xilinx XAUI
 Xilinx XAUI core is included in Xilinx ISE installation at no additional charge. The "make cores" script handles the core generation automatically. Please refer to "Installation" section of [Getting Started Guide](Getting-Started-Guide).
