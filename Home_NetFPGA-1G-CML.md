@@ -9,6 +9,7 @@ The NetFPGA-1G-CML shares the same code base as the [NetFPGA-10G](Home_NetFPGA-1
   * [Getting Started Guide](NetFPGA-1G-CML-Getting-Started-Guide)
   * [Frequently Asked Questions](NetFPGA-1G-CML-FAQ)
   * [Reference Manual](NetFPGA-1G-CML-Reference-Manual) and the [schematic](https://github.com/cmlab/NetFPGA-1G-CML/blob/master/doc/NetFPGA-1G-CML_sch.PDF?raw=true)
+  * [Code Base](https://github.com/NetFPGA/NetFPGA-1G-CML-live)
   * [Code Base Organization and Use](Code-Base-Organization-and-Use)
   * [Projects](NetFPGA-1G-CML-Projects)
   * [Reference Pipeline](NetFPGA-10G-Reference-pipeline)
